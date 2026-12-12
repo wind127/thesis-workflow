@@ -1,0 +1,24 @@
+\chapter*{摘\quad 要}
+\markboth{摘要}{}
+\addcontentsline{toc}{chapter}{摘要}
+在面向任务的对话系统中，用户可用不同的措辞表达同一意图，业务相近的请求又常含有相同的词语。每类仅有少量标注例句时，分类器既要根据有限的例句区分相近意图，又要估计预测正确的可能性。针对这两个问题，本文在预训练句子编码器参数固定的条件下，研究利用标注例句建立分类规则的方法及其置信度校准效果，主要工作如下。
+
+（1）设计了少样本意图分类的配对实验。在 CLINC150 和 BANKING77 两组英文语料上，以词项原型为参照，在相同的支持集上比较单位原型、中心化原型与岭回归三种句向量读出方法。其中，单位原型由未经中心化的同类句向量取均值后归一化得到。每类四例时，单位原型在两个测试集上的平均准确率分别为 84.45\% 和 74.16\%，岭回归分别为 81.20\% 和 71.48\%。中心化带来的平均准确率增益主要出现在每类一例时。
+
+（2）分析了读出规则改变前后的误判去向。每类四例时，两组语料上岭回归的准确率在十轮抽样中均低于单位原型，但分别有 36 和 28 个意图的平均召回率提高。CLINC150 上改用岭回归后，将播放音乐误判为切换到下一首的次数由 51 次降至 21 次，原有误判仅 8 次得到纠正，另有 25 次转向其他错误类别。理论分析表明，在各类向量和非零且单位原型最高分唯一时，归一化权重的岭回归预测随惩罚增大趋于单位原型的预测。
+
+（3）评价了分数尺度与独立标注样本对置信度校准的影响。每类四条支持样本时，每类另取十条校准记录估计温度。校准前后预测类别不变，单位原型的平均负对数似然分别从 4.496 和 3.905 降至 0.535 和 0.927。无须额外标注，固定逆温度为 $\sqrt{384}$ 时两项损失已降至 0.565 和 0.935，因而不能将相对单位尺度的全部改善归因于额外标注。分箱校准误差与对数损失对同组模型的排序有时不同。上述结论限于所测编码器、已知意图和固定测试集。
+
+\noindent\textbf{关键词}\quad 少样本文本分类；预训练语言模型；意图识别；类别原型；置信度校准
+\chapter*{Abstract}
+\markboth{Abstract}{}
+\addcontentsline{toc}{chapter}{Abstract}
+Users can express one intent in many ways and use similar wording for different requests. With few labeled examples per intent, we study how classifiers distinguish related intents and estimate confidence using a frozen pretrained sentence encoder.
+
+(1) We conducted paired experiments on two English datasets, CLINC150 and BANKING77. We compared unit prototypes, centered prototypes and ridge regression on identical support sets against a lexical baseline. Unit prototypes are normalized, uncentered class means. With four examples per class, unit prototypes achieve mean accuracies of 84.45\% and 74.16\%, compared with 81.20\% and 71.48\% for ridge regression. Centering helps most at one example per class.
+
+(2) We traced changes in classification errors. At four shots, ridge regression is less accurate in all ten paired draws but improves mean recall for 36 and 28 intents, respectively. On CLINC150, unit prototypes mistake requests to play music for requests to skip a track 51 times, compared with 21 for ridge regression. Only 8 original errors are corrected and 25 shift to other wrong labels. If class sums are nonzero and the closest prototype is unique, ridge predictions with normalized weights converge to those of unit prototypes as the penalty increases.
+
+(3) We assessed temperature scaling with ten additional labeled examples per class. At four shots, mean negative log likelihood for unit prototypes falls from 4.496 and 3.905 under a unit-scale softmax to 0.535 and 0.927, respectively, without changing predicted labels. A fixed inverse temperature of $\sqrt{384}$ yields 0.565 and 0.935 without extra labels. The improvement over unit scale therefore cannot be attributed entirely to additional labels. Binned calibration error and log loss sometimes rank models differently. The findings concern one encoder, known intents and fixed test sets.
+
+\noindent\textbf{Keywords}\quad few-shot text classification, pretrained language models, intent classification, class prototypes, confidence calibration

@@ -1,0 +1,436 @@
+{
+  "sources": {
+    "tools/workflow.py": "8cc835d79ce98a28189d8665c86ea0cbdad246c74ee122818d719a5d60b15988",
+    "tools/paired.py": "4f134c955dc4027b6a6924489fba06002ffe1a63e74eb8f7dc566b58322bad66",
+    "tools/writing.py": "750e2dd6cb46d8db994f4d828eca0864f225e89a32e93fe4ec0d3af7ebdac4ef",
+    "docs/writing-standard.md": "e943752d9dd829ec25c16609d2412f21541705b16e5cf6277a98d255028d7e95",
+    "docs/writing-checklist.md": "3a07f4c8c2800e3cd1519cbe8d62d9b77415e0fc9fe713a12c822e3b0678fa92"
+  },
+  "matrix": [
+    {
+      "role": "摘要",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "110bff16e734631b3f872f8b5d447e172c58f53f2ba100667830090b97ca0d1b"
+    },
+    {
+      "role": "摘要",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "b7f768978d3f5a6c35b21c21707ce16087c45b29edf78a0a2b7c20173510fe88"
+    },
+    {
+      "role": "摘要",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "cfcdfd2a62e193c772d8b12a09b467670db2b2bfab6af56fe6a08a886dd09ca9"
+    },
+    {
+      "role": "绪论",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "f17f9bd529a1cfa3fe4c7cc3175483aab9437391fc7dd11bcdc329b3149cb5c3"
+    },
+    {
+      "role": "绪论",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "d3be29a53d106aa8e4a0bf4a3df09c8f8e3dfc524c428c71043d14d660eafda1"
+    },
+    {
+      "role": "绪论",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "a17a863c0b6d427e37b2789e8b286190e6330b4946e62c124421fa589a5febbc"
+    },
+    {
+      "role": "研究现状",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "6ca7d355ceb6a4a353ddfd1bccba58a04faf171ffd0da04f707cefc677a729e0"
+    },
+    {
+      "role": "研究现状",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "d0f1fa3024ad9f5ca6183c01ea4e5e11933d3602236cc884e991c3ada927e616"
+    },
+    {
+      "role": "研究现状",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "c78a107f12ac98a6aee703483326497a3058f6b473355d224ced990c1892a634"
+    },
+    {
+      "role": "相关技术",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "4b84fe8fd504c9d910a1638686ec0534d7ab2aa62f27beffebc449195a9c120b"
+    },
+    {
+      "role": "相关技术",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "c7ef4e07825f362784fa72067576f854b718bf724dc70ef7a0b69e0ec65d9cad"
+    },
+    {
+      "role": "相关技术",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "ae829251fb623fd5db1430bfa642eb5249e57ac2a6d33f4a3d4a32718018f375"
+    },
+    {
+      "role": "章首",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "fcc9785c9f0edb5654d3ff2251ea3e7c1da606c02ad771dc9da9837d540afc92"
+    },
+    {
+      "role": "章首",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "1ba851c31324fc910311fe0b62a90a272016fd0437ae6679b5c3d31738c64c68"
+    },
+    {
+      "role": "章首",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "7eec8266996f5e104ca281e66d7a2f59e590b12cbae2142ca2abdee141b44d2b"
+    },
+    {
+      "role": "数据与特性",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "5beccb3a1de7b9babe0a63b1aee4b368793c533ac63b2854d5d2f4d44a87312a"
+    },
+    {
+      "role": "数据与特性",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "99fa667860788ddcafe2dd1007c2944e38dc343fb9396bc5ff712b9fb7485fce"
+    },
+    {
+      "role": "数据与特性",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "7d57870718422090274d44e8c61876b727cbdea34af5887f6f12457510724a77"
+    },
+    {
+      "role": "方法设计",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "ddc9876103be2b34fea2fac899a39e361b551969e90b896353d0f53db96b4c59"
+    },
+    {
+      "role": "方法设计",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "9ad7f84eaeeaa3a0ce32863dfc9d1ea38f0eaf8e4c50e166af34d73c79030e17"
+    },
+    {
+      "role": "方法设计",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "90837e72b24d5a1f62a5c88d7dc2dec75d8a18b7fa84c5dfef1dee9757d0f215"
+    },
+    {
+      "role": "公式与算例",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "a60634ed599a1cfd59be97ecab5f5b6458113d24e89235ff7b6f381ae7615772"
+    },
+    {
+      "role": "公式与算例",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "4f7a2dbc7673a312d462e9eeaa84bbd92a05e890ca7e185d753521da771c2875"
+    },
+    {
+      "role": "公式与算例",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "93025841bfd6d7128ecc5f015255243ae85a5f0577c53a1dd5dce8fdba16f3a6"
+    },
+    {
+      "role": "实验设计",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "9d2d9f44003b66f6141b8a0de6830161362c25e9ab0dccf96e85a63d197f83c9"
+    },
+    {
+      "role": "实验设计",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "07ddbe35d3f995e814b9e8cf86ed012a29478b59ad6d033c927c16334c675f5f"
+    },
+    {
+      "role": "实验设计",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "bd10e69be6538e60c7afd524d4a1d109c7a186624b1de03be262ed938983f99e"
+    },
+    {
+      "role": "参数实验",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "1116203a9efa799156b213e0dd46c8c9f62840c6b19b3877a01a50f5eef70b41"
+    },
+    {
+      "role": "参数实验",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "c6c0784f40328865851e6376e6a478586f12bf8be2c6911fe09d7618ec95c9cb"
+    },
+    {
+      "role": "参数实验",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "8daca5cd13dd164d8445b89e6f28f03233cb53fdb87a562653e4cb7eac819c50"
+    },
+    {
+      "role": "结果分析",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "3fda977a062e26144f68f03e6d56fc7e34e1f89e1b5275021b659bba4e943be7"
+    },
+    {
+      "role": "结果分析",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "ef81905abd9d1b86b44ac76ac5d568df9b260c53bae9c245d280de6fca7399b2"
+    },
+    {
+      "role": "结果分析",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "5e7cb5ddc50c803388c13e7e84701d7753bd9f73106e98a2dcd96f6d12a4eef8"
+    },
+    {
+      "role": "系统设计",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "ca80a12819979c198b04870d9122d3a097f7adc2fde6320a3eccde0bfcafb7c8"
+    },
+    {
+      "role": "系统设计",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "af6e17af62606bf77097a7597ba0bcd9a126ecf281b6d2fe80b72decfc383d3b"
+    },
+    {
+      "role": "系统设计",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "33e451a27d20eb54632905dae4a2f91aee46b3345282092e7e51abec173c84c3"
+    },
+    {
+      "role": "本章小结",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "de61f98a54bebe38e527776ecc48e530e7fa94237b8756985041bb3b245e0ef3"
+    },
+    {
+      "role": "本章小结",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "a36af72d3fe02b541b39b3ea057764bb344282078c08ccefcde81e9cce143eb5"
+    },
+    {
+      "role": "本章小结",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "11aec4652353e27221365a03c96d5cda1c5a40c5c950ef70e2114e0b2e887c68"
+    },
+    {
+      "role": "总结与展望",
+      "mode": "起草",
+      "ok": true,
+      "sha256": "52579b30384c46345e2e24d580afd28af86f6abe0cee95de741a8a332f1a9be6"
+    },
+    {
+      "role": "总结与展望",
+      "mode": "改稿",
+      "ok": true,
+      "sha256": "b0875c3e4aa0d5140b5c41db747e796232f6884c209ed794b7d6086e4022c26e"
+    },
+    {
+      "role": "总结与展望",
+      "mode": "复核",
+      "ok": true,
+      "sha256": "12b5959f3bc46a1e76a523c1c1e1c5a54fa1ecdce449e3d5ee4a532f66d4b635"
+    }
+  ],
+  "trials": [
+    {
+      "id": "C01",
+      "purpose": "默认改稿",
+      "ok": true,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "C02",
+      "purpose": "合法备注",
+      "ok": true,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "C03",
+      "purpose": "任务换序",
+      "ok": true,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "C04",
+      "purpose": "创建新目录",
+      "ok": true,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "C05",
+      "purpose": "已存在的工作区应受保护",
+      "ok": true,
+      "status": 1,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F01",
+      "purpose": "重复任务",
+      "ok": true,
+      "status": 1,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F02",
+      "purpose": "不合法编号",
+      "ok": true,
+      "status": 1,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F03",
+      "purpose": "清单缺项",
+      "ok": true,
+      "status": 1,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F04",
+      "purpose": "重复检查项",
+      "ok": true,
+      "status": 1,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F05",
+      "purpose": "任务丢失但仍覆盖全部编号",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": true
+    },
+    {
+      "id": "F06",
+      "purpose": "去掉必需核对项且总覆盖不变",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F07",
+      "purpose": "两项任务互换编号",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F08",
+      "purpose": "缺少语体规则标题时初始化",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": true
+    },
+    {
+      "id": "F09",
+      "purpose": "只剩空白的检查动作",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F10",
+      "purpose": "只剩空白的任务说明",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F11",
+      "purpose": "无效模式不应回显误贴的文字",
+      "ok": false,
+      "status": 2,
+      "echoed": true,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F12",
+      "purpose": "未知任务",
+      "ok": true,
+      "status": 1,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    },
+    {
+      "id": "F13",
+      "purpose": "任务被替换成陌生名称",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": true
+    },
+    {
+      "id": "F14",
+      "purpose": "重复的行文要求标题",
+      "ok": false,
+      "status": 0,
+      "echoed": false,
+      "crash": false,
+      "partial": false
+    }
+  ]
+}

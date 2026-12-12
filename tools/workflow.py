@@ -65,7 +65,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     task = commands.add_parser("brief", help="列出写作任务或打印对应的起草、改稿与复核指令")
     task.add_argument("role", nargs="?", help="例如 结果分析、本章小结")
-    task.add_argument("--mode", choices=tuple(writing.MODES), default="起草")
+    task.add_argument("--mode", metavar="{起草,改稿,复核}", default="起草")
     for name, help_text in [
         ("init", "创建带写作约定、清单和工作表的本地工作区"),
         ("demo", "运行仓库中的合成零件示例"),

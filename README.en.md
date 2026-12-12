@@ -6,10 +6,12 @@ New workspaces include a [Chinese thesis writing standard](docs/writing-standard
 
 Follow a research question from the experiment plan through individual predictions, figures, review and a revised manuscript. Both demonstrations are 85-page Chinese research drafts with English abstracts, editable XeLaTeX sources and executable checks.
 
-| Study | Read | Rebuild | Inspect the evidence |
+The table links to the **revised editions**. The rebuild guides and v1.0.0 checksums cover the original experiments and papers. [Compare both editions](editions/README.md), [inspect paired AI readings](evaluation/writing/reading.md) or [plan a section](docs/long-form.md). The new editions reuse the public measurements. These are learning materials and have no degree approval.
+
+| Study | Revised papers | Original build | Inspect the evidence |
 |---|---|---|---|
-| Long-tailed image classification | [PDF](vision/showcase/main.pdf) · [TeX](vision/showcase/latex-source.zip) | [Guide](vision/README.md) | [480 runs](vision/showcase/metrics.csv) · [Independent review](evaluation/vision/README.md) |
-| Few-shot intent classification | [PDF](study/showcase/thesis.pdf) · [TeX](study/showcase/latex-source.zip) | [Guide](study/README.md) | [400 runs](study/showcase/metrics.csv) · [Regression tests](evaluation/report.md) |
+| Long-tailed image classification | [PDF](editions/vision/thesis.pdf) · [TeX](editions/vision/latex-source.zip) | [Guide](vision/README.md) | [480 runs](vision/showcase/metrics.csv) · [Independent review](evaluation/vision/README.md) |
+| Few-shot intent classification | [PDF](editions/study/thesis.pdf) · [TeX](editions/study/latex-source.zip) | [Guide](study/README.md) | [400 runs](study/showcase/metrics.csv) · [Regression tests](evaluation/report.md) |
 
 ## Try a project without downloading a model
 

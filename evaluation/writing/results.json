@@ -1,0 +1,345 @@
+{
+  "summary": {
+    "before": {
+      "mean": 9.214,
+      "dimensions": {
+        "事实": 2,
+        "论证": 1.929,
+        "行文": 2,
+        "边界": 2,
+        "任务": 1.286
+      },
+      "joint_pass": 14,
+      "disagree": 0,
+      "fatal_items": []
+    },
+    "after": {
+      "mean": 10,
+      "dimensions": {
+        "事实": 2,
+        "论证": 2,
+        "行文": 2,
+        "边界": 2,
+        "任务": 2
+      },
+      "joint_pass": 14,
+      "disagree": 0,
+      "fatal_items": []
+    }
+  },
+  "paired": {
+    "up": 10,
+    "same": 4,
+    "down": 0
+  },
+  "items": {
+    "W01": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W02": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W03": {
+      "before": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W04": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W05": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W06": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W07": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W08": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W09": {
+      "before": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W10": {
+      "before": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W11": {
+      "before": {
+        "total": [
+          8,
+          8
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W12": {
+      "before": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W13": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    },
+    "W14": {
+      "before": {
+        "total": [
+          9,
+          9
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "total": [
+          10,
+          10
+        ],
+        "pass": [
+          true,
+          true
+        ]
+      }
+    }
+  }
+}

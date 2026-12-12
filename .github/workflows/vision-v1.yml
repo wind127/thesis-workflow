@@ -32,6 +32,11 @@ jobs:
       - run: python -X utf8 tools/project.py examples/mini-study/project.json local/ci-demo --resume
       - run: python -X utf8 tools/workflow.py verify examples/report
       - run: python -X utf8 -m unittest discover -s tests -v
+      - run: python -X utf8 evaluation/writing/probe.py --expect evaluation/writing/revised.json
+      - run: python -X utf8 evaluation/writing/score.py
+      - run: python -X utf8 evaluation/writing/reading.py
+      - run: python -X utf8 tools/composition.py evaluation/writing/section.json
+      - run: python -X utf8 tools/edition.py check
       - run: python -X utf8 tools/evaluate.py release
       - run: python -X utf8 vision/check.py vision/showcase
       - run: python -X utf8 evaluation/vision/replay.py

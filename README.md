@@ -2,20 +2,24 @@
 
 **两篇 85 页中文论文，从原始数据到评审修订。** 先看一次研究问题怎样被检验，再把流程接到自己的题目上。每个示范都附可编辑的 LaTeX 源码、实验记录和复核命令。
 
-[下载 v1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [校验下载](evaluation/vision/reproduction.md#附件指纹) · [快速开始](#五分钟试跑) · [安装可选 Skill](docs/skill.md) · [接入新课题](docs/project.md) · [分阶段工具表](docs/08-tools.md) · [English](README.en.md) · [MIT](LICENSE)
+[原版 v1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [校验原版](evaluation/vision/reproduction.md#附件指纹) · [快速开始](#五分钟试跑) · [安装可选 Skill](docs/skill.md) · [接入新课题](docs/project.md) · [分阶段工具表](docs/08-tools.md) · [English](README.en.md) · [MIT](LICENSE)
 
-| 选择一篇看实测 | 论文 | 源码与实验 | 为什么修改 |
+| 选择一篇看实测 | 修订稿 | 修订源码与原实验 | 原版评审 |
 |---|---|---|---|
-| **计算机视觉**　少数类别识别不好，只是训练图像太少吗？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/vision/showcase/main.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/vision/showcase/latex-source.zip) · [480 组结果](vision/showcase/metrics.csv) · [从图片重建](vision/README.md) | [盲测与复审](evaluation/vision/README.md) |
-| **自然语言处理**　每类只有四条例句，模型有多可靠？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [400 组结果](study/showcase/metrics.csv) · [从文本重建](study/README.md) | [评测与修订](evaluation/report.md) |
+| **计算机视觉**　少数类别识别不好，只是训练图像太少吗？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/editions/vision/thesis.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/editions/vision/latex-source.zip) · [480 组结果](vision/showcase/metrics.csv) · [从图片重建原版](vision/README.md) | [盲测与复审](evaluation/vision/README.md) |
+| **自然语言处理**　每类只有四条例句，模型有多可靠？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/editions/study/thesis.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/editions/study/latex-source.zip) · [400 组结果](study/showcase/metrics.csv) · [从文本重建原版](study/README.md) | [评测与修订](evaluation/report.md) |
 
-**[匿名重建通过](evaluation/vision/reproduction.md)**　视觉案例在新克隆中从四份原始输入重新编码和训练。主实验与补充对照共 520 万个预测位置逐一相同，85 页文字、书签与 120 dpi 渲染均一致。
+**为什么要对读两版论文？** 两种训练策略的宏平均 F1 只差 0.26 个百分点，逐图核对却发现 8,814 次判决不同。修订稿第 46–47 页把均分、分轮差异和逐图结果放在一起，说明平均分能回答什么。两篇修订稿沿用原实验，原版保留供比较。页码从封面算起。
+
+[两篇论文改前与改后](editions/README.md) · [学习如何安排一节的论证和图表](docs/long-form.md) · [14 道换题测试与长文对读](evaluation/writing/README.md) · [用八项量表复核自己的论文](evaluation/writing/reading.md)
+
+**[原版匿名重建通过](evaluation/vision/reproduction.md)**　视觉案例在新克隆中从四份原始输入重新编码和训练。主实验与补充对照共 520 万个预测位置逐一相同，85 页文字、书签与 120 dpi 渲染均一致。
 
 [![Windows 和 Linux 自动检查](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml) · [本地检查方法](CONTRIBUTING.md#本地检查)
 
 ## 少数类别识别不好，只是训练图像太少吗？
 
-[![长尾图像分类论文封面、逐轮效果和等总量对照](vision/showcase/preview.png)](vision/showcase/main.pdf)
+[![长尾图像分类论文封面、逐轮效果和等总量对照](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
 如果训练预算只有 **12,406 张图像**，是总量不足，还是名额分配影响了得分？初稿把这两个因素混在一起。评阅后，AI 助手增加了 40 个新的训练对照。以 CIFAR-10 上的冻结 ResNet-18 表征为例，保持普通交叉熵和更新次数相同，按近均衡方式分配名额时宏 F1 为 **81.66%**，按 100 倍长尾分配时为 **63.65%**。这是同预算下的五轮均值，分配改变也会更换部分训练图像。[附录 C 的实验设计](vision/book/matched-study.tex) · [逐轮复算数据](vision/showcase/extension.json)
 
@@ -40,11 +44,11 @@ python -X utf8 tools/project.py examples/mini-study/project.json local/first --r
 
 ## 少样本文本分类示范
 
-**[下载 85 页论文 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) · [下载可直接编译的 LaTeX 源码包](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [复算指南](study/README.md) · [查看 400 组结果](study/showcase/metrics.csv) · [对照审稿前后](study/showcase/review.md) · [获取完整任务书](study/goal.md)**
+**[下载 85 页论文 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/editions/study/thesis.pdf) · [下载可直接编译的 LaTeX 源码包](https://raw.githubusercontent.com/wind127/thesis-workflow/main/editions/study/latex-source.zip) · [复算指南](study/README.md) · [查看 400 组结果](study/showcase/metrics.csv) · [对照审稿前后](study/showcase/review.md) · [获取完整任务书](study/goal.md)**
 
-[![《少样本文本分类中预训练语言模型的表示适配与置信度校准研究》封面、学习曲线与可靠性曲线](study/showcase/preview.png)](study/showcase/thesis.pdf)
+[![《少样本文本分类中预训练语言模型的表示适配与置信度校准研究》封面、学习曲线与可靠性曲线](editions/study/preview.png)](editions/study/thesis.pdf)
 
-**[匿名克隆复测通过](study/README.md#匿名复现实测)**　从空缓存下载公开数据和模型，重新得到相同的 151.6 万次分类预测、400 组指标、85 页逐页文字和书签。
+**[原版匿名克隆复测通过](study/README.md#匿名复现实测)**　从空缓存下载公开数据和模型，重新得到相同的 151.6 万次分类预测、400 组指标、85 页逐页文字和书签。
 
 ### 论文里抄错一个数字，能发现吗？
 
@@ -56,6 +60,7 @@ python -X utf8 tools/project.py examples/mini-study/project.json local/first --r
 
 ~~~shell
 python -X utf8 tools/evaluate.py release
+python -X utf8 tools/edition.py check
 ~~~
 
 ### 每种意图只有四条例句，怎样判断模型有没有进步？
@@ -67,7 +72,7 @@ python -X utf8 tools/evaluate.py release
 | CLINC150 | 84.45% | 81.20% | 872 次 | 2,336 次 |
 | BANKING77 | 74.16% | 71.48% | 1,444 次 | 2,271 次 |
 
-**一项误判减少了，整个类别却更差了。** 把“播放音乐”错判成“下一首”的次数由 51 次降到 21 次，但该类判对总数也从 170 次降到 129 次。沿[第五章的逐条对照](study/manuscript/results.tex)可以查到错误去了哪里。上表次数为相同测试集十轮合计。置信度校准另外使用每类 10 条标注。
+**一项误判减少了，整个类别却更差了。** 把“播放音乐”错判成“下一首”的次数由 51 次降到 21 次，但该类判对总数也从 170 次降到 129 次。沿[第五章的逐条对照](editions/study/manuscript/results.tex)可以查到错误去了哪里。上表次数为相同测试集十轮合计。置信度校准另外使用每类 10 条标注。
 
 装好 [Python 依赖和 XeLaTeX](study/README.md#从空目录复算) 后，在仓库根目录运行一条命令。
 

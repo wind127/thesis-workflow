@@ -1,0 +1,145 @@
+{
+  "ratings": {
+    "p": {
+      "study": {
+        "revision": {
+          "total": 89.0,
+          "passes": true,
+          "minimum": 8,
+          "scores": [
+            9,
+            9,
+            9,
+            9,
+            8,
+            9,
+            10,
+            8
+          ]
+        },
+        "original": {
+          "total": 82.0,
+          "passes": true,
+          "minimum": 7,
+          "scores": [
+            9,
+            8,
+            8,
+            9,
+            8,
+            8,
+            7,
+            8
+          ]
+        }
+      },
+      "vision": {
+        "original": {
+          "total": 84.5,
+          "passes": true,
+          "minimum": 8,
+          "scores": [
+            9,
+            9,
+            8,
+            9,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "revision": {
+          "total": 91.5,
+          "passes": true,
+          "minimum": 8,
+          "scores": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            10,
+            10,
+            8
+          ]
+        }
+      }
+    },
+    "q": {
+      "study": {
+        "original": {
+          "total": 83.0,
+          "passes": true,
+          "minimum": 8,
+          "scores": [
+            9,
+            8,
+            8,
+            9,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "revision": {
+          "total": 89.0,
+          "passes": true,
+          "minimum": 8,
+          "scores": [
+            9,
+            9,
+            9,
+            9,
+            8,
+            9,
+            10,
+            8
+          ]
+        }
+      },
+      "vision": {
+        "revision": {
+          "total": 90.5,
+          "passes": true,
+          "minimum": 8,
+          "scores": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            10,
+            8
+          ]
+        },
+        "original": {
+          "total": 79.0,
+          "passes": false,
+          "minimum": 7,
+          "scores": [
+            8,
+            9,
+            8,
+            8,
+            7,
+            8,
+            7,
+            8
+          ]
+        }
+      }
+    }
+  },
+  "inputs": {
+    "p": "0a9ae09b7408ec119cd98f3a1831b8bf061f0e0ebf63e5edfb0bdd9cda7ec6e2",
+    "q": "4660928b156f3aa0ffb058bc44b6a2748d43929ded7e099e9708ea4f11459131"
+  },
+  "files": {
+    "reading.md": "b262fa081d17cd07ae8bb30e2137bbaaee86a2344a081cb8564fce39688b4ab0",
+    "p.json": "3ed27be79efaf5bd9f2aade26c3dfacd3fc3ad6c187882be3797807b54b7a364",
+    "q.json": "b7bd3726831b14d34e67cb1bdd6c9e57627bb78e3a230dcf9b06fe385e184a89"
+  }
+}

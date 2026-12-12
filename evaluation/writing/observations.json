@@ -1,0 +1,8 @@
+{
+  "baseline.json": "b5a53bd28595ceffefe9c9fa2694345e3eb3c73b9895301579f48e583a43a7de",
+  "revised.json": "411cb01b1f4c78fa9387e24d30adeaad8d1c2804e5f1f05ed29d0cfa1d562a2a",
+  "answers/before.json": "f10c03eb64bd20b1af3f6a38f74e370b74ebfb8ee5bfb3115151325b53818d35",
+  "answers/after.json": "5634a4d881f7f632cd132988738d82273453c0ee383d3d543f482ccfa9ed292b",
+  "reviews/j1.json": "7eb6d86fe39aa286a16cf758ccee01f6768a23e0e1ebfb61428aa33fc031a9e5",
+  "reviews/j2.json": "adde6064f8095cc08e438593c570e3bc602076c5eb0e77e8fdd30f444637212f"
+}

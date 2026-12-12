@@ -1,0 +1,26 @@
+\chapter*{摘\quad 要}
+\markboth{摘要}{摘要}
+\addcontentsline{toc}{chapter}{摘要}
+
+在物种识别等图像分类任务中，不同类别的图像数量受目标出现频率和采集条件的影响，训练样本的类别分布往往呈现长尾特征。尾部类别参与训练的机会较少，样本涵盖的外观变化也较为有限。增加低频类别的预测有助于减少漏报，但同时可能将其他类别的图像误判为低频类别。针对这一问题，本文固定视觉表征，研究样本分配与分类判决对长尾图像识别性能的影响，主要工作如下。
+
+（1）分析了训练类别先验对图像分类判决的影响。利用预训练的 ResNet-18 和 MobileNetV2 提取 CIFAR-10 与 CIFAR-100 的图像特征，按五组随机类序构造平衡及两档长尾训练集。在首末两类样本数之比为 100 时，从普通交叉熵训练的线性分类头得分中减去训练先验的对数，两种表征在 CIFAR-10 平衡测试集上的宏平均 F1 五轮均值分别提高 15.57 和 14.14 个百分点，在 CIFAR-100 上分别提高 12.78 和 12.85 个百分点。
+
+（2）比较了频次加权、均衡重采样和焦点损失对分类头训练的影响。在上述强长尾条件下，均衡重采样与逆频次加权的宏平均 F1 均值相近，均高于焦点损失。与先验校正相比，均衡重采样在十类任务上的得分较低，在百类任务上的得分较高。在事后补充的等总量对照中，采用普通交叉熵时，两组数据在强长尾分配下的宏平均 F1 均低于近均衡分配。
+
+（3）考察了测试样本构成对分类结果的影响。剔除与训练池像素完全相同的图像及测试集内重复组的全部成员后，CIFAR-100 剩余 9\,986 条记录，先验校正的宏平均 F1 增量分别为 12.79 和 12.84 个百分点。在原平衡测试集上，先验校正使两组数据与两种表征组合下的准确率均有所提高。保持逐幅判决不变，按强长尾训练集的类别比例加权逐类召回率后，四种条件下校正后的准确率均低于校正前。
+
+\par\medskip\noindent\textbf{关键词}\quad 长尾图像分类；迁移学习；类别先验；重采样；宏平均 F1
+\chapter*{Abstract}
+\markboth{Abstract}{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+In image classification tasks such as species recognition, variation in observation frequency and acquisition conditions can produce long-tailed training sets. Rare classes occur less often during training, and the available images may capture little of their visual diversity. Predicting rare classes more often can recover missed examples but also introduce false positives. We examine how training allocation and decision rules affect classification with frozen image features.
+
+(1) We analyze the effect of training class priors on predictions. We extract CIFAR-10 and CIFAR-100 features with pretrained ResNet-18 and MobileNetV2 encoders and use five random class orders to construct training sets with balanced, moderately imbalanced and severely imbalanced class frequencies. At a maximum-to-minimum class size ratio of 100, subtracting the log training prior from the scores of a linear classifier trained with ordinary cross-entropy increases five-run mean macro F1 on balanced test sets by 15.57 and 14.14 percentage points on CIFAR-10 and by 12.78 and 12.85 points on CIFAR-100, in encoder order.
+
+(2) We compare frequency weighting, class-balanced sampling and focal loss. Under severe imbalance, class-balanced sampling and inverse-frequency weighting yield similar mean macro F1 scores and both outperform focal loss. Class-balanced sampling trails prior adjustment on CIFAR-10 but leads on CIFAR-100. In a post hoc control, ordinary cross-entropy yields lower macro F1 under severe imbalance than under near-uniform allocation at matched sample counts on both datasets.
+
+(3) We examine how test composition affects the comparison. Removing exact pixel matches to the training pool and all members of duplicate test pairs leaves 9,986 CIFAR-100 images. Macro F1 gains from adjustment remain 12.79 and 12.84 points. Adjustment improves accuracy on the original balanced test sets in all four settings. With the same predictions, weighting class recalls by the training frequencies under severe imbalance reverses the accuracy comparison in every setting.
+
+\par\medskip\noindent\textbf{Keywords}\quad long-tailed image classification, transfer learning, class priors, resampling, macro F1
