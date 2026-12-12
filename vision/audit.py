@@ -100,6 +100,16 @@ def document(root, rows):
         pages = [re.sub(r"\s+", "", page.get_text()) for page in book]
         require(TITLE in pages[0] and "摘要" in pages[1] and
                 "Abstract" in "".join(pages[2:5]), "title or abstracts")
+        # Page headings are independent of the running header, TOC and bookmarks.
+        for page_no, wanted in [(1, "摘要"), (2, "Abstract")]:
+            page = book[page_no]
+            spans = [s for block in page.get_text("dict")["blocks"]
+                     for line in block.get("lines",[]) for s in line["spans"]]
+            def words(top, bottom, minimum):
+                return re.sub(r"\s+", "", "".join(s["text"] for s in spans
+                    if top <= s["bbox"][1]/page.rect.height < bottom and s["size"]>=minimum))
+            require(wanted in words(0,.11,9), "abstract running header")
+            require(wanted == words(.11,.25,14), "abstract chapter heading")
         require(all(len(p)>55 and "??" not in p and "�" not in p for p in pages),
                 "empty page or unresolved reference")
         require(len(set(pages))==len(pages), "repeated page")
@@ -133,7 +143,7 @@ if __name__ == "__main__":
     a = parser.parse_args()
     try:
         audit(a.directory, a.data_only)
-    except Exception as exc:
+    except (ValueError, OSError, KeyError, StopIteration, EOFError, RuntimeError) as exc:
         print("REJECT", type(exc).__name__, str(exc) if type(exc) is ValueError else "")
         raise SystemExit(2)
     print("OK 480 conditions, 4,800,000 predictions", "" if a.data_only else "and manuscript")

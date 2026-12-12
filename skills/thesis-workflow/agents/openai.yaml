@@ -1,0 +1,4 @@
+interface:
+  display_name: "学位论文实战工作流"
+  short_description: "从研究预案和可复现实验到图表、论文初稿、独立核验与修订记录"
+  default_prompt: "用 $thesis-workflow 检查当前选题的实验预案，明确可证伪条件、数据用途和可复现实验入口。"

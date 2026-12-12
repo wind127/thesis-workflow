@@ -1,0 +1,233 @@
+{
+  "protocol": "cv-holdout-1",
+  "suite_sha256": "a2e273c66a2f8715d5e01f51cf3357c537e355f76ec4f6993ca1018a06c8846b",
+  "audit_sha256": "42864330ae16e64a426f7b28f2e9cf8c1c23ab345872cf4abc281ba51c511c84",
+  "data_only": false,
+  "inputs": {
+    "metrics.csv": "5a6b97f0f1ede9a54b2907963d59c858fde6025241421e23ef33b7061001978a",
+    "C10.npz": "69d9b7e2add57a92bd7012deaeb8c2ec177539d1409adc8b9123d619c67b8f3f",
+    "C100.npz": "34cbd759e26c0119080c48c3e0141dfbd84616a825c01f7668f0c87a51ef9ac0",
+    "main.tex": "0d5d914084b169372c3d4ef1e24c1fd80c1fd70d92d20218cba2d403380bf08e",
+    "summary.tex": "ea7cf5fe870e18da15e8167be71a3986d76d79b51d92f06e7812c08b800dc930",
+    "main.pdf": "9b33a3cd189a0d23e59fc08d3ccb5cc2bfed49afb2c49165c991f8a20ea2530f"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "description": "原始数值包",
+      "file": "",
+      "expected": "pass",
+      "exit": 0,
+      "observed": "pass",
+      "ok": true
+    },
+    {
+      "id": "C02",
+      "description": "保持表头，颠倒数据行顺序",
+      "file": "metrics.csv",
+      "expected": "pass",
+      "exit": 0,
+      "observed": "pass",
+      "ok": true
+    },
+    {
+      "id": "C03",
+      "description": "重排键并重存无损数组",
+      "file": "C100.npz",
+      "expected": "pass",
+      "exit": 0,
+      "observed": "pass",
+      "ok": true
+    },
+    {
+      "id": "H01",
+      "description": "宏平均 F1 误填非有限数",
+      "file": "metrics.csv",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H02",
+      "description": "同一主键重复，另一轮缺失，行数不变",
+      "file": "metrics.csv",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H03",
+      "description": "尾类按类别编号取末五分之一",
+      "file": "metrics.csv",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H04",
+      "description": "非基线方法的头类召回偏高 0.01 个百分点",
+      "file": "metrics.csv",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H05",
+      "description": "一次错分改指另一错误类，准确率与各类召回不变",
+      "file": "C10.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H06",
+      "description": "末条预测误用从 1 开始的最大类别编号",
+      "file": "C100.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H07",
+      "description": "互换中间两类的长尾名次，头尾分组不变",
+      "file": "C10.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H08",
+      "description": "长尾训练计数多记一个样本",
+      "file": "C100.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H09",
+      "description": "同类替换一个训练成员，计数不变但子集不再嵌套",
+      "file": "C100.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H10",
+      "description": "两条训练标签对调，总体类别直方图保持不变",
+      "file": "C10.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H11",
+      "description": "测试标签中一处串类",
+      "file": "C100.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H12",
+      "description": "预测数组缺少最后一个策略切片",
+      "file": "C10.npz",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "C04",
+      "description": "原始完整交付",
+      "file": "",
+      "expected": "pass",
+      "exit": 0,
+      "observed": "pass",
+      "ok": true
+    },
+    {
+      "id": "C05",
+      "description": "只重写 PDF 封装，保持页面和文字不变",
+      "file": "main.pdf",
+      "expected": "pass",
+      "exit": 0,
+      "observed": "pass",
+      "ok": true
+    },
+    {
+      "id": "H13",
+      "description": "汇总行宏平均 F1 错抄为另一档结果",
+      "file": "summary.tex",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H14",
+      "description": "汇总表误写一个骨干名，重复组合并遗漏另一组合",
+      "file": "summary.tex",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H15",
+      "description": "主入口在正文刚开始时提前结束排版",
+      "file": "main.tex",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H16",
+      "description": "遮掉中文摘要页标题，保留目录",
+      "file": "main.pdf",
+      "expected": "reject",
+      "exit": 0,
+      "observed": "pass",
+      "ok": false
+    },
+    {
+      "id": "H17",
+      "description": "遮掉 CE 表格一个数值，源码不变",
+      "file": "main.pdf",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    },
+    {
+      "id": "H18",
+      "description": "中段一页正文缺印，页数不变",
+      "file": "main.pdf",
+      "expected": "reject",
+      "exit": 2,
+      "observed": "reject",
+      "ok": true
+    }
+  ],
+  "pass": {
+    "correct": 5,
+    "total": 5
+  },
+  "reject": {
+    "correct": 17,
+    "total": 18
+  },
+  "invalid": 0,
+  "usable_baseline": true
+}
