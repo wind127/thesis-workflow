@@ -41,6 +41,10 @@ class WorkflowTest(unittest.TestCase):
         self.cli("init", "work")
         plan = self.path / "work" / "plan.md"
         self.assertTrue(plan.is_file())
+        for name in ("handoff.md", "figure-handoff.md", "revision-decisions.md"):
+            with self.subTest(name=name):
+                self.assertEqual((self.path / "work" / name).read_bytes(),
+                                 (ROOT / "templates" / name).read_bytes())
         plan.write_bytes(b"my notes")
         self.cli("init", "work", ok=False)
         self.assertEqual(plan.read_bytes(), b"my notes")

@@ -20,6 +20,10 @@ __pycache__/
 *.zip
 *.synctex.gz
 *.bib
+*.csv
+!/examples/paragraphs.csv
+!/examples/parts.csv
+!/examples/report/*.csv
 *.tex
 /local/
 /work/

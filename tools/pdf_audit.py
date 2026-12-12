@@ -41,6 +41,11 @@ def page_numbers(spec, total):
     return sorted(numbers)
 
 
+def internal(destination):
+    # 直接页跳转与通过文档命名目标间接跳转均需检查。
+    return destination.get("kind") in (pdf.LINK_GOTO, pdf.LINK_NAMED)
+
+
 def bad_target(destination, total):
     target = destination.get("page")
     return not isinstance(target, int) or not 0 <= target < total
@@ -63,7 +68,8 @@ def inspect_page(page, threshold):
     frame = page.rect * page.derotation_matrix
     largest = max(((pdf.Rect(i["bbox"]) & frame).get_area() for i in images), default=0)
     coverage = largest / frame.get_area() if frame.get_area() else 0
-    links = [link for link in page.get_links() if link["kind"] == pdf.LINK_GOTO]
+    all_links = page.get_links()
+    links = [link for link in all_links if internal(link)]
     broken = sum(bad_target(link, page.parent.page_count) for link in links)
     small = sum(size < threshold for size in sizes)
     checks = {
@@ -84,7 +90,9 @@ def inspect_page(page, threshold):
         "placeholder_hits": hits,
         "images": len(images),
         "largest_image_pct": round(coverage * 100, 2),
+        "total_links": len(all_links),
         "internal_links": len(links),
+        "uri_links": sum(item["kind"] == pdf.LINK_URI for item in all_links),
         "invalid_internal_links": broken,
         "flags": [key for key, active in checks.items() if active],
     }
@@ -94,7 +102,7 @@ def audit(doc, numbers, threshold):
     bookmarks = doc.get_toc(simple=False)
     invalid = [
         index for index, entry in enumerate(bookmarks, 1)
-        if entry[3].get("kind") == pdf.LINK_GOTO and bad_target(entry[3], doc.page_count)
+        if internal(entry[3]) and bad_target(entry[3], doc.page_count)
     ]
     pages = [inspect_page(doc[number - 1], threshold) for number in numbers]
     return {
@@ -104,7 +112,9 @@ def audit(doc, numbers, threshold):
         "threshold_pt": threshold,
         "checked_pages": len(pages),
         "flagged_pages": sum(bool(page["flags"]) for page in pages),
+        "total_links": sum(page["total_links"] for page in pages),
         "internal_links": sum(page["internal_links"] for page in pages),
+        "uri_links": sum(page["uri_links"] for page in pages),
         "pages": pages,
     }
 
@@ -112,7 +122,8 @@ def audit(doc, numbers, threshold):
 def print_summary(report):
     print(f"检查 {report['checked_pages']}/{report['total_pages']} 页，"
           f"{report['flagged_pages']} 页待复核。全文书签 {report['bookmarks']} 个，"
-          f"所查页内部链接 {report['internal_links']} 个。")
+          f"所查页链接 {report['total_links']} 个，含内部链接 {report['internal_links']} 个、"
+          f"URI 链接 {report['uri_links']} 个。")
     if report["invalid_internal_bookmarks"]:
         print("需核对目标页的书签序号", report["invalid_internal_bookmarks"])
     for page in report["pages"]:

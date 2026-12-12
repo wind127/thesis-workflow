@@ -34,7 +34,7 @@ python tools/pdf_audit.py thesis.pdf --json > local/audit.json
 
 - `characters` 是提取出的非空白字符数。字号统计以非空白文字片段为单位，各片段权重相同。没有文字时 `min_pt`、`median_pt` 为 `null`。阈值用未舍入字号比较，显示值保留至多两位小数。
 - `images` 按页面中出现的图像计数。`largest_image_pct` 取单张图像轴对齐边界框和页面相交的最大面积占比。旋转、透明或裁切会影响估计。多张拼合的整页图可能漏报。
-- `invalid_internal_bookmarks` 用从 1 开始的全文书签序号定位。书签和链接只检查 PyMuPDF 识别为内部页跳转的目标范围。外部网址、未解析的命名目标和跳到错误内容但页码合法的情况需要另查。
+- `invalid_internal_bookmarks` 用从 1 开始的全文书签序号定位。内部跳转包含直接目标和命名目标，缺少有效页码时列入待查。`total_links` 包括 PyMuPDF 能读取的全部链接，`internal_links` 和 `uri_links` 分别统计内部跳转与 URI。外部地址不会被访问。未被解析出来的链接以及页码合法但内容错误的落点需要另查。
 - 整页统计无法分离正文与图内字号。工具不做 OCR，也不判断字体合规、错别字、证据真实性或匿名性。即使没有标记，也需按[图表指南](03-figures.md)核对关键页及相邻页。报告本身含有文档结构和统计特征，请按研究资料管理。
 
 ## 自测

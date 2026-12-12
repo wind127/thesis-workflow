@@ -1,8 +1,10 @@
 # 学位论文实战工作流
 
-从一个研究问题出发，跑实验、画图、写成段落，再拿着评审意见回到原始记录。这里整理了一篇实验型硕士论文从开题到多轮终审的工作方法，附 **7 篇指南、8 份工作表、22 组协作提示词**和一套可以在本机复算的例子。
+从一个研究问题出发，跑实验、画图、写成段落，再拿着评审意见回到原始记录。这里整理了一篇实验型硕士论文从开题到多轮终审的工作方法，附 **8 篇指南、11 份工作表、27 组协作提示词**和一套可以在本机复算的例子。
 
 **[从你当前的进度开始](docs/00-workflow.md) · [看一次完整演练](examples/README.md) · [直接看实验报告](examples/report/report.md) · [逐条复核 31 项写作要点](docs/writing-checklist.md)**
+
+如果你已在多个会话里做过同一项工作，可以先[合并决定和证据](docs/07-handoff.md)。要沿用较早的稿件或插图时，先[对照三份材料](docs/revision-decisions.md)，以免把后来订正的数字也改回去。
 
 ## 多判对一件，论文里可以怎么写？
 
@@ -44,12 +46,16 @@ python tools/workflow.py init ../my-thesis
 | 比较参考论文、分节规划、起草与最小修订 | [分节写作](docs/04-writing.md) | [小节工作表](templates/section.md) | [写作与复读](prompts/writing.md) |
 | 复算主张、审核全文、处理旧版意见与分歧 | [独立评审](docs/05-review.md) | [意见与复审](templates/review.md) | [评审与改稿](prompts/review.md) |
 | 从源稿编译，检查送审版，准备答辩和归档 | [正式交付](docs/06-delivery.md) | [交付清单](templates/delivery.md) | [答辩预演](prompts/review.md) |
+| 跨网页、桌面端、聊天、Work 与 Codex 接续工作 | [跨会话交接](docs/07-handoff.md) | [任务](templates/handoff.md) · [单图](templates/figure-handoff.md) · [选版](templates/revision-decisions.md) | [接手与核验](prompts/handoff.md) |
 
 ## 已经有实验结果或整篇稿件？
 
 - **有两份分类预测**可按 [CSV 示例](examples/README.md)运行 `compare`。它会拒绝重复、缺失和多出的 ID，再按同一批成员计算两种方法的准确率。其他指标按自己的实验定义另行实现。
 - **要确认返修针对哪版文件**可用 [snapshot.py](docs/snapshot.md)记录选定的源稿、图表、配置和 PDF，回稿后核对内容是否变化。
 - **要定位可疑页面**可用 [pdf_audit.py](docs/pdf-audit.md)检查文字层、图片覆盖、字号、占位词和内部跳转。此项另需 PyMuPDF，检测结果供人工复查。
+- **改稿时想找到同用途的段落**可用 [paragraphs.py](docs/paragraphs.md)查已整理的本地索引，读邻段或比较各组字数。仓库附有合成段落，能直接试用。
+- **要接手一套可编辑插图**可按[单图交接指南](docs/figure-handoff.md)整理材料，用 [pptx_audit.py](docs/pptx-audit.md)找出整页图片、文字对象与组合，再抽取关键页做实际试改。
+- **收到的是原页旁批**可用 [annotation_check.py](docs/annotation-check.md)对比两份 PDF，核对隐藏批注后的页面、文字、书签、链接和新增批注页。此项另需 PyMuPDF。
 
 ## 使用边界与贡献
 

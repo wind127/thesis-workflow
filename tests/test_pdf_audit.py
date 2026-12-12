@@ -53,6 +53,7 @@ class AuditTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(report["bookmarks"], 1)
         self.assertEqual(report["internal_links"], 1)
+        self.assertEqual((report["total_links"], report["uri_links"]), (2, 1))
         self.assertEqual(report["invalid_internal_bookmarks"], [])
         text, image, blank, drawing = report["pages"]
         self.assertEqual(text["flags"], ["small_text", "placeholder"])
