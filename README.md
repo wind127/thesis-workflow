@@ -1,8 +1,10 @@
 # 学位论文实战工作流
 
-从一个研究问题出发，跑实验、画图、写成段落，再拿着评审意见回到原始记录。这里整理了一篇实验型硕士论文从开题到多轮终审的工作方法，附 **8 篇指南、11 份工作表、27 组协作提示词**和一套可以在本机复算的例子。
+从一个研究问题出发，跑实验、画图、写成段落，再拿着评审意见回到原始记录。这里整理了一篇实验型硕士论文从开题到多轮终审的工作方法，附 **9 篇指南、11 份工作表、27 组协作提示词**和一套可以在本机复算的例子。
 
 **[从你当前的进度开始](docs/00-workflow.md) · [看一次完整演练](examples/README.md) · [直接看实验报告](examples/report/report.md) · [逐条复核 31 项写作要点](docs/writing-checklist.md)**
+
+**[做论文实际用过哪些开源项目、技能和工具？](docs/08-tools.md)** 按十个阶段查选用原因、具体步骤、原项目链接及使用示例。也可以直接看[技能与调用示例](docs/tools-skills.md)、[实验与系统](docs/tools-experiments.md)、[实验图与可编辑插图](docs/tools-figures.md)、[写作、编译与评审](docs/tools-writing.md)。
 
 如果你已在多个会话里做过同一项工作，可以先[合并决定和证据](docs/07-handoff.md)。要沿用较早的稿件或插图时，先[对照三份材料](docs/revision-decisions.md)，以免把后来订正的数字也改回去。
 
@@ -47,6 +49,7 @@ python tools/workflow.py init ../my-thesis
 | 复算主张、审核全文、处理旧版意见与分歧 | [独立评审](docs/05-review.md) | [意见与复审](templates/review.md) | [评审与改稿](prompts/review.md) |
 | 从源稿编译，检查送审版，准备答辩和归档 | [正式交付](docs/06-delivery.md) | [交付清单](templates/delivery.md) | [答辩预演](prompts/review.md) |
 | 跨网页、桌面端、聊天、Work 与 Codex 接续工作 | [跨会话交接](docs/07-handoff.md) | [任务](templates/handoff.md) · [单图](templates/figure-handoff.md) · [选版](templates/revision-decisions.md) | [接手与核验](prompts/handoff.md) |
+| 想找某一步实际用过的项目、技能和软件 | [分阶段工具表](docs/08-tools.md) | [用合成数据试一次](docs/tools-experiments.md#从预测到系统独立核对两次) | [按技能查用法](docs/tools-skills.md) |
 
 ## 已经有实验结果或整篇稿件？
 
@@ -59,6 +62,6 @@ python tools/workflow.py init ../my-thesis
 
 ## 使用边界与贡献
 
-本项目公开方法和教学材料。原论文、真实数据、模型权重、参考原文及学校模板均不随仓库发布。示例数值不能作为研究结果。涉及学校格式、匿名、成果复用和 AI 使用时，按本人适用的正式要求处理。代码与文档统一采用 [MIT 许可](LICENSE)。
+本项目公开方法和教学材料。原论文、真实数据、模型权重、参考原文及学校模板均不随仓库发布。示例数值不能作为研究结果。涉及学校格式、匿名、成果复用和 AI 使用时，按本人适用的正式要求处理。本仓库代码与文档统一采用 [MIT 许可](LICENSE)。外链项目、技能、软件和服务各有自己的许可或使用条款。
 
 欢迎通过 Issue 或 Pull Request 带来其他学科的工作方法、反例和可复算工具。请先看[贡献说明](CONTRIBUTING.md)，只提交有权公开的最小示例。

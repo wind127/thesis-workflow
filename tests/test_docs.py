@@ -22,6 +22,22 @@ class DocsTest(unittest.TestCase):
                     target = (page.parent / link.split("#")[0]).resolve()
                     self.assertTrue(target.is_relative_to(ROOT))
                     self.assertTrue(target.exists())
+                    if "#" in link and target.suffix == ".md":
+                        # The linked sections use plain Chinese/Latin headings.
+                        # Ignore headings in the example AGENTS.md block.
+                        raw = re.sub(r"(?ms)^~~~.*?^~~~\s*$", "", target.read_text("utf8"))
+                        headings = re.findall(r"^#{1,6} (.+)$", raw, re.M)
+                        fragments = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
+                                     for h in headings}
+                        self.assertIn(link.split("#", 1)[1], fragments)
+
+    def test_tool_guide_python_syntax(self):
+        # Keep the offline suite independent of the optional research packages.
+        for path in (ROOT / "docs").glob("tools-*.md"):
+            for index, block in enumerate(re.findall(
+                    r"^~~~python\n(.*?)^~~~", path.read_text("utf8"), re.M | re.S), 1):
+                with self.subTest(page=path.name, block=index):
+                    compile(block, f"{path.name}#{index}", "exec")
 
     def test_readme_inventory(self):
         text = (ROOT / "README.md").read_text("utf8")
