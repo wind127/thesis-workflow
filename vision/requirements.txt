@@ -1,0 +1,6 @@
+# Python 3.10 or 3.11. Install PyTorch wheels separately as described in README.md.
+numpy==1.26.4
+matplotlib==3.9.4
+PyMuPDF==1.25.5
+torch==2.2.2
+torchvision==0.17.2

@@ -1,6 +1,40 @@
 # 学位论文实战工作流
 
-**从一个研究问题到 85 页中文论文，完整跑一次。** 在这次人工智能研究示范中，AI 助手完成了研究设计、实验、绘图、写作、独立复算、评审修订和正式编译。你可以直接读论文，也可以在普通电脑上重跑实验，核对每次预测怎样变成图表和结论。
+**两篇 85 页中文论文，从原始数据到评审修订。** 先看一次研究问题怎样被检验，再把流程接到自己的题目上。每个示范都附可编辑的 LaTeX 源码、实验记录和复核命令。
+
+[快速开始](#五分钟试跑) · [安装可选 Skill](docs/skill.md) · [接入新课题](docs/project.md) · [分阶段工具表](docs/08-tools.md) · [English](README.en.md) · [MIT](LICENSE)
+
+| 选择一篇看实测 | 论文 | 源码与实验 | 为什么修改 |
+|---|---|---|---|
+| **计算机视觉**　少数类别识别不好，只是训练图像太少吗？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/vision/showcase/main.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/vision/showcase/latex-source.zip) · [480 组结果](vision/showcase/metrics.csv) · [从图片重建](vision/README.md) | [盲测与复审](evaluation/vision/README.md) |
+| **自然语言处理**　每类只有四条例句，模型有多可靠？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [400 组结果](study/showcase/metrics.csv) · [从文本重建](study/README.md) | [评测与修订](evaluation/report.md) |
+
+## 少数类别识别不好，只是训练图像太少吗？
+
+[![长尾图像分类论文封面、逐轮效果和等总量对照](vision/showcase/preview.png)](vision/showcase/main.pdf)
+
+如果训练预算只有 **12,406 张图像**，是总量不足，还是名额分配影响了得分？初稿把这两个因素混在一起。评阅后，AI 助手增加了 40 个新的训练对照。以 CIFAR-10 上的冻结 ResNet-18 表征为例，保持普通交叉熵和更新次数相同，按近均衡方式分配名额时宏 F1 为 **81.66%**，按 100 倍长尾分配时为 **63.65%**。这是同预算下的五轮均值，分配改变也会更换部分训练图像。[附录 C 的实验设计](vision/book/matched-study.tex) · [逐轮复算数据](vision/showcase/extension.json)
+
+另一个发现来自核对原始像素。CIFAR-100 官方测试集中，10 条与训练池重合，另有两对相同图像对应不同标签。剔除全部 14 条后，主要比较方向仍成立。[独立复核与限制](evaluation/vision/method-review.md)
+
+**有一次检查真的漏掉了错误。** 独立测试人员封存了 18 个错误和 5 个正常操作。初版发现 17 个，修复页眉和正文章标题的混淆后，同题回归发现 18 个。两次正常对照均通过。[查看逐项记录与七维审阅](evaluation/vision/README.md)
+
+## 五分钟试跑
+
+只需 Python 3.10+ 与 Git。无需模型、API 密钥或 LaTeX。先用含已知解析解的能耗计算示例体验从计算、成文到独立核对的过程。
+
+~~~shell
+git clone https://github.com/wind127/thesis-workflow.git
+cd thesis-workflow
+python -X utf8 tools/project.py examples/mini-study/project.json local/first
+python -X utf8 tools/project.py examples/mini-study/project.json local/first --resume
+~~~
+
+第二次执行会检查已完成工作的输入和结果，只重新执行末尾验证。准备换题时，先运行 `python -X utf8 tools/workflow.py init local/my-thesis` 创建研究工作表。参考[通用项目配置](docs/project.md)接入自己的实验、写作和审核脚本。
+
+两次研究的选题拆解、程序编写、文献阅读、写作和评审由 AI 助手在任务中完成。仓库命令会重新计算实验并编译已经写好的章节。**换题仍需为新问题设计实验和撰写正文。** 稿件供学习与复核，没有学位授予或人类评委背书。
+
+## 少样本文本分类示范
 
 **[下载 85 页论文 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) · [下载可直接编译的 LaTeX 源码包](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [复算指南](study/README.md) · [查看 400 组结果](study/showcase/metrics.csv) · [对照审稿前后](study/showcase/review.md) · [获取完整任务书](study/goal.md)**
 

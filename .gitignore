@@ -38,7 +38,12 @@ __pycache__/
 /private/
 /output/
 !/vision/book/*.tex
+/vision/showcase/*
 !/vision/showcase/main.pdf
-!/vision/showcase/*.tex
+!/vision/showcase/main.tex
+!/vision/showcase/summary.tex
 !/vision/showcase/metrics.csv
 !/vision/showcase/latex-source.zip
+!/vision/showcase/*.npz
+!/vision/showcase/*.json
+!/vision/showcase/preview.png

@@ -2,6 +2,17 @@
   "version": 1,
   "stages": [
     {
+      "name": "sources",
+      "script": "vision/fetch.py",
+      "cache": {
+        "dir": "local/vision-cache",
+        "manifest": "vision/assets.json"
+      },
+      "outputs": [
+        "assets.json"
+      ]
+    },
+    {
       "name": "train",
       "script": "vision/train.py",
       "cache": {
@@ -57,8 +68,12 @@
     },
     {
       "name": "audit",
-      "script": "vision/audit.py",
-      "outputs": []
+      "script": "vision/check.py",
+      "outputs": [],
+      "inputs": [
+        "vision/audit.py",
+        "evaluation/vision/extra.py"
+      ]
     }
   ]
 }

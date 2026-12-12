@@ -83,7 +83,7 @@ def digest(out):
             writer.writerow([D[d], B[b], R[j], 41+s, M[m]]+[f"{v:.6f}" for v in runs[d,b,j,s,m]])
     extra = dict(moves=moves.tolist(), per_decile=byrank.tolist(), train_prior_acc=target.tolist(),
                  excluded=overlap, clean_macro=clean.tolist(), strict_macro=strict.tolist(), case=classcase)
-    (out/"detail.json").write_text(json.dumps(extra,ensure_ascii=False,indent=1)+"\n",encoding="utf8")
+    (out/"detail.json").write_text(json.dumps(extra,ensure_ascii=False,indent=1)+"\n",encoding="utf8",newline="\n")
     return runs, moves, byrank, target, clean, classcase
 
 
@@ -97,7 +97,7 @@ def tab(out, key, cols, body):
     for row in body:
         text.append(" & ".join(str(x) for x in row)+r" \\")
     text.extend([r"\bottomrule",r"\end{tabular}"])
-    (out/(key+".tex")).write_text("\n".join(text)+"\n",encoding="utf8")
+    (out/(key+".tex")).write_text("\n".join(text)+"\n",encoding="utf8",newline="\n")
 
 
 def spread(v):
@@ -275,10 +275,13 @@ def additional(out):
     tab(out,"members",["数据集","比例","总数","基数","余数","共有","替换","重合率"],splitrows)
     label = ["数据集","骨干","比例","全量","近均衡","长尾 CE","长尾 RS","长尾 LA"]
     tab(out,"matched",label,effect)
+    tab(out,"byseed",["数据集","骨干","比例","41","42","43","44","45"],
+        [[D[d],B[b],R[j+1],*map(fmt,row[:,1]-row[:,2])]
+         for d,b in PANELS for j,row in enumerate(mat[d,b])])
     tab(out,"cleancontrol",label,clean_effect[4:])
     tab(out,"parts",["数据集","骨干","比例","全量减近均衡","减 CE","减 RS","减 LA"],decomposition)
     (out/"extension.json").write_text(json.dumps(dict(coverage=coverage, members=splitrows,
-        macro=mat.tolist(),filtered=clean_effect),indent=1,default=int)+"\n",encoding="utf8")
+        macro=mat.tolist(),filtered=clean_effect),indent=1,default=int)+"\n",encoding="utf8",newline="\n")
     fig,axes = panels(height=4.8)
     for d,b in PANELS:
         ax = axes[d,b]

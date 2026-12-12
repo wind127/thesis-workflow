@@ -1,0 +1,95 @@
+\documentclass[UTF8,oneside,openany,11pt,fontset=fandol,zihao=-4]{ctexbook}
+\usepackage[a4paper,textwidth=151mm,textheight=230mm,centering,headheight=18pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,multirow,graphicx,xcolor,tikz,longtable,enumitem,siunitx}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{fancyhdr,caption,hyperref}
+\definecolor{ink}{HTML}{192E44}
+\definecolor{sea}{HTML}{14635C}
+\definecolor{rust}{HTML}{B54325}
+\definecolor{pale}{HTML}{E8F2F0}
+\colorlet{navy}{ink}
+\colorlet{teal}{sea}
+\hypersetup{unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
+  colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={长尾分布下图像分类模型的训练策略与泛化性能研究},
+  pdfauthor={Thesis Workflow},pdfsubject={开源研究示范，AI 辅助生成，不作学位申请}}
+\urlstyle{same}
+\ctexset{chapter={format=\raggedright\heiti\color{ink}\zihao{3},beforeskip=2pt,afterskip=19pt,
+    nameformat=\color{sea},number=\chinese{chapter}},
+ section={format=\raggedright\heiti\zihao{4}\color{ink},beforeskip=14pt,afterskip=7pt},
+ subsection={format=\raggedright\heiti\zihao{-4}\color{sea},beforeskip=10pt,afterskip=5pt}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\def\pagesetup{
+  \fancyhf{}
+  \fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+  \fancyhead[R]{\small\color{sea}\sffamily THESIS WORKFLOW}
+  \fancyfoot[L]{\footnotesize\color{ink!78}\sffamily 开源示范论文\quad /\quad AI 辅助生成}
+  \fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+  \renewcommand\headrulewidth{.35pt}}
+\pagestyle{fancy}\pagesetup
+\fancypagestyle{plain}{\pagesetup}
+\renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter\quad #1}{}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 1pt}
+\setlength{\intextsep}{12pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.78}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\linespread{1.29}
+
+\newcommand{\vtable}[2]{\begin{table}[htbp]\centering\small\caption{#2}\label{tab:#1}\input{#1}\end{table}}
+\newcommand{\vplot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]
+\fill[ink] (0,0) rectangle (210,10);
+\fill[rust] (0,0) rectangle (48,10);
+\node[anchor=west,inner sep=0pt,text=sea,font=\sffamily\bfseries\large] at (25,33) {THESIS WORKFLOW\enspace / \enspace COMPUTER VISION};
+\node[anchor=east,text=ink,font=\large\heiti] at (185,33) {研究示范\quad 02};
+\draw[ink!40] (25,42)--(185,42);
+\node[anchor=west,inner sep=0pt,text=ink,font=\heiti\fontsize{28}{39}\selectfont] at (25,72) {长尾分布下图像分类模型的};
+\node[anchor=west,inner sep=0pt,text=ink,font=\heiti\fontsize{28}{39}\selectfont] at (25,89) {训练策略与泛化性能研究};
+\node[anchor=west,inner sep=0pt,text=sea,font=\sffamily\Large] at (25,110) {Training Strategies and Generalization of};
+\node[anchor=west,inner sep=0pt,text=sea,font=\sffamily\Large] at (25,119) {Image Classifiers under Long-Tailed Distributions};
+\foreach \j in {0,...,99}{
+  \pgfmathsetmacro{\hbarx}{59*exp(-4.60517*\j/99)}
+  \pgfmathtruncatemacro{\pc}{\j<20 ? 1 : (\j<80 ? 2 : 3)}
+  \ifnum\pc=1 \colorlet{barc}{sea}\else\ifnum\pc=2 \colorlet{barc}{ink!58}\else\colorlet{barc}{rust}\fi\fi
+  \fill[barc] ({25+1.60*\j},215) rectangle ({26.17+1.60*\j},{215-\hbarx});
+}
+\draw[ink!60] (25,217)--(185,217);
+\node[anchor=west,inner sep=0pt,text=sea,font=\small] at (25,224) {头部};
+\node[text=ink,font=\small] at (105,224) {类别频次秩};
+\node[anchor=east,inner sep=0pt,text=rust,font=\small] at (185,224) {尾部};
+\node[anchor=west,inner sep=0pt,text=ink,font=\large\heiti] at (25,253) {开源学位论文示范\qquad 计算机视觉与迁移学习};
+\draw[ink!35] (25,261)--(185,261);
+\node[anchor=west,inner sep=0pt,text=ink,font=\small] at (25,270) {AI 辅助生成\quad 仅供研究训练与复核，不用于学位申请};
+\node[anchor=east,inner sep=0pt,text=sea,font=\sffamily\bfseries] at (185,270) {2026.12};
+\end{tikzpicture}
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\input{abstract}
+{\linespread{1.14}\selectfont\tableofcontents\clearpage}
+\input{notation}
+\mainmatter
+\input{intro}
+\input{method}
+\input{results}
+\input{analysis}
+\input{discussion}
+\input{refs}
+\appendix
+\ctexset{chapter={name={附录,},number=\Alph{chapter}}}
+\input{supplement}
+\input{matched-study}
+\end{document}
