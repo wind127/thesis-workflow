@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from paired import build, demo_inputs
+import writing
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ("truth.csv", "a.csv", "b.csv")
@@ -26,9 +27,12 @@ def init(directory):
     files = {p.name: p.read_bytes() for p in sorted((ROOT / "templates").glob("*.md"))}
     if not files:
         raise ValueError("找不到 templates 目录下的工作表")
+    files.update(writing.workspace_files())
     files[".gitignore"] = b"private/\nruns/\nbuild/\n.env*\n*.key\n*.pem\n"
     files["README.md"] = (
         "# 我的研究记录\n\n从 [plan.md](plan.md) 开始。先写一个问题和一条可能推翻判断的证据。\n"
+        "写作先读 [写作约定](AGENTS.md)，按任务选用 [31 项清单](writing-checklist.md)。\n"
+        "用 [分节工作表](section.md) 记录原段、保留范围和证据，按 [审核单](review.md) 复核。\n"
         "按实验、图表和章节复制对应的记录表。首次使用前确认本目录和 Git 远端的可见范围。\n"
         "原始资料放在 private/，逐项运行放在 runs/，预览放在 build/。这些目录默认忽略。\n"
         "正式源稿放在 manuscript/，保留唯一入口。大改前后分别登记版本和证据位置。\n"
@@ -59,8 +63,11 @@ def verify(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    task = commands.add_parser("brief", help="列出写作任务或打印对应的起草、改稿与复核指令")
+    task.add_argument("role", nargs="?", help="例如 结果分析、本章小结")
+    task.add_argument("--mode", choices=tuple(writing.MODES), default="起草")
     for name, help_text in [
-        ("init", "复制工作表，创建本地工作区"),
+        ("init", "创建带写作约定、清单和工作表的本地工作区"),
         ("demo", "运行仓库中的合成零件示例"),
         ("compare", "比较两份单标签预测，会在新目录保存三份输入的副本"),
         ("verify", "复算并逐字节核对报告与清单"),
@@ -75,11 +82,14 @@ def main():
                              help="公开输入和句向量缓存，默认 local/nlp")
         sub.add_argument("directory", type=Path, help="核对目录" if name == "verify" else "新目录")
     args = parser.parse_args()
-    directory = args.directory
     try:
+        if args.command == "brief":
+            print(writing.brief(args.role, args.mode))
+            return 0
+        directory = args.directory
         if args.command == "init":
             init(directory)
-            print(f"工作表已复制到 {directory}")
+            print(f"写作约定、复核清单与工作表已复制到 {directory}")
         elif args.command == "thesis":
             sys.path.insert(0, str(ROOT))
             sys.path.insert(0, str(ROOT / "study"))

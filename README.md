@@ -79,6 +79,19 @@ python -X utf8 tools/workflow.py thesis local/paper
 
 ## 用在自己的论文上
 
+**[默认写作约定](docs/writing-standard.md) · [一节中文论文怎样写](docs/draft-to-section.md) · [31 项复核清单](docs/writing-checklist.md)**
+
+已有底稿时，先查原段和上下文，保留仍然准确的原句。新写时，先确定本节承接哪个问题、图表或公式提供什么证据、这一节能得到什么判断。项目按 14 类任务分别给出起草、改稿和只读复核指令。
+
+~~~shell
+python -X utf8 tools/workflow.py brief
+python -X utf8 tools/workflow.py brief 章首
+python -X utf8 tools/workflow.py brief 结果分析 --mode 改稿
+python -X utf8 tools/workflow.py brief 本章小结 --mode 复核
+~~~
+
+`brief` 只读取仓库里的公开规则并把指令打印到终端，无需提交论文、联网或调用模型。可以把选中的指令交给获准处理材料的写作助手。
+
 从一个研究问题出发，跑实验、画图、写成段落，再拿着评审意见回到原始记录。这里整理了一篇实验型硕士论文从开题到多轮终审的工作方法，附 **9 篇指南、11 份工作表、27 组协作提示词**和一套可以在本机复算的例子。
 
 **[从你当前的进度开始](docs/00-workflow.md) · [看一次完整演练](examples/README.md) · [直接看实验报告](examples/report/report.md) · [逐条复核 31 项写作要点](docs/writing-checklist.md)**
@@ -116,7 +129,7 @@ python tools/workflow.py verify local/demo
 python tools/workflow.py init ../my-thesis
 ~~~
 
-先打开 `../my-thesis/plan.md`，写下一个问题、已有证据和一个可能推翻结论的结果。工具只创建本地目录并复制工作表。它不会初始化远端或上传材料。已有论文可按需挑选一行开始。
+先打开 `../my-thesis/plan.md`，写下一个问题、已有证据和一个可能推翻结论的结果。新目录还会带上可独立阅读的 `AGENTS.md` 与 `writing-checklist.md`。初始化不会覆盖已有目录，也不会上传文件。已有项目可按[迁移说明](docs/04-writing.md#已有工作区怎样采用这些规则)选用部分规则。已有论文可按需挑选一行开始。
 
 | 目前的任务 | 操作指南 | 工作表 | 可复制指令 |
 | --- | --- | --- | --- |
