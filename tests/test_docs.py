@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class DocsTest(unittest.TestCase):
     def test_local_links(self):
         pages = list(ROOT.glob("*.md"))
-        for name in ("docs", "templates", "prompts", "examples"):
+        for name in ("docs", "templates", "prompts", "examples", "study"):
             pages.extend((ROOT / name).rglob("*.md"))
         for page in pages:
             content = page.read_text(encoding="utf-8")

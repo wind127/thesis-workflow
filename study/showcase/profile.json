@@ -1,0 +1,1262 @@
+{
+  "CLINC150": {
+    "splits": {
+      "pool": {
+        "rows": 15000,
+        "class_sizes": {
+          "min": 100,
+          "median": 100.0,
+          "max": 100,
+          "mean": 100.0
+        },
+        "lengths": {
+          "min": 3,
+          "median": 11.0,
+          "max": 33,
+          "mean": 11.0378,
+          "le_12": 10638,
+          "gt_32": 1,
+          "gt_256": 0
+        },
+        "hashing": {
+          "distinct_terms": 30848,
+          "occupied_columns": 29032,
+          "multi_term_columns": 1749,
+          "largest_bucket": 4
+        }
+      },
+      "dev": {
+        "rows": 1500,
+        "class_sizes": {
+          "min": 10,
+          "median": 10.0,
+          "max": 10,
+          "mean": 10.0
+        },
+        "lengths": {
+          "min": 3,
+          "median": 11.0,
+          "max": 29,
+          "mean": 11.01,
+          "le_12": 1094,
+          "gt_32": 0,
+          "gt_256": 0
+        },
+        "hashing": {
+          "distinct_terms": 6755,
+          "occupied_columns": 6669,
+          "multi_term_columns": 84,
+          "largest_bucket": 3
+        }
+      },
+      "test": {
+        "rows": 4500,
+        "class_sizes": {
+          "min": 30,
+          "median": 30.0,
+          "max": 30,
+          "mean": 30.0
+        },
+        "lengths": {
+          "min": 3,
+          "median": 10.0,
+          "max": 30,
+          "mean": 10.875777777777778,
+          "le_12": 3274,
+          "gt_32": 0,
+          "gt_256": 0
+        },
+        "hashing": {
+          "distinct_terms": 13673,
+          "occupied_columns": 13340,
+          "multi_term_columns": 324,
+          "largest_bucket": 3
+        }
+      }
+    },
+    "overlap": {
+      "original": {
+        "cross_split": {
+          "pool_dev": {
+            "distinct_keys": 3,
+            "disjoint_labels": 2
+          },
+          "pool_test": {
+            "distinct_keys": 2,
+            "disjoint_labels": 2
+          },
+          "dev_test": {
+            "distinct_keys": 0,
+            "disjoint_labels": 0
+          }
+        },
+        "within_split": {
+          "pool": {
+            "distinct_keys": 15000,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "dev": {
+            "distinct_keys": 1500,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "test": {
+            "distinct_keys": 4500,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          }
+        }
+      },
+      "lower_space": {
+        "cross_split": {
+          "pool_dev": {
+            "distinct_keys": 3,
+            "disjoint_labels": 2
+          },
+          "pool_test": {
+            "distinct_keys": 2,
+            "disjoint_labels": 2
+          },
+          "dev_test": {
+            "distinct_keys": 0,
+            "disjoint_labels": 0
+          }
+        },
+        "within_split": {
+          "pool": {
+            "distinct_keys": 15000,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "dev": {
+            "distinct_keys": 1500,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "test": {
+            "distinct_keys": 4500,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          }
+        }
+      },
+      "word_sequence": {
+        "cross_split": {
+          "pool_dev": {
+            "distinct_keys": 16,
+            "disjoint_labels": 2
+          },
+          "pool_test": {
+            "distinct_keys": 33,
+            "disjoint_labels": 2
+          },
+          "dev_test": {
+            "distinct_keys": 6,
+            "disjoint_labels": 1
+          }
+        },
+        "within_split": {
+          "pool": {
+            "distinct_keys": 14930,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "dev": {
+            "distinct_keys": 1498,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "test": {
+            "distinct_keys": 4490,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          }
+        }
+      }
+    },
+    "original_train_class_sizes": {
+      "min": 100,
+      "median": 100.0,
+      "max": 100,
+      "mean": 100.0
+    },
+    "support": {
+      "1": {
+        "labels_support": 150,
+        "labels_total": 1650,
+        "pair_intersection": {
+          "min": 0,
+          "median": 1.0,
+          "max": 5,
+          "mean": 1.1333333333333333
+        },
+        "expected_pair_intersection": 1.5,
+        "union": 1449,
+        "expected_union": 1434.2688748679338,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.4
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 660.3,
+          "no_match": 32.9,
+          "all_classes_match": 0.0,
+          "mean_class_matches": 64.07884444444444
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            758,
+            699,
+            619,
+            626,
+            692,
+            617,
+            671,
+            604,
+            628,
+            689
+          ],
+          "no_match": [
+            33,
+            38,
+            35,
+            34,
+            25,
+            27,
+            33,
+            36,
+            38,
+            30
+          ],
+          "all_classes_match": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_class_matches": [
+            64.46666666666667,
+            61.02711111111111,
+            67.04511111111111,
+            64.45133333333334,
+            62.58555555555556,
+            63.294,
+            64.36911111111111,
+            62.232,
+            64.89533333333334,
+            66.42222222222222
+          ]
+        }
+      },
+      "2": {
+        "labels_support": 300,
+        "labels_total": 1800,
+        "pair_intersection": {
+          "min": 2,
+          "median": 5.0,
+          "max": 13,
+          "mean": 5.5777777777777775
+        },
+        "expected_pair_intersection": 6.0,
+        "union": 2756,
+        "expected_union": 2743.907896686799,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 0.0,
+            "max": 2,
+            "mean": 0.5
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 279.0,
+          "no_match": 24.0,
+          "all_classes_match": 0.0,
+          "mean_class_matches": 87.78575555555554
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            278,
+            252,
+            303,
+            295,
+            338,
+            265,
+            289,
+            284,
+            210,
+            276
+          ],
+          "no_match": [
+            23,
+            30,
+            24,
+            24,
+            21,
+            24,
+            22,
+            25,
+            24,
+            23
+          ],
+          "all_classes_match": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_class_matches": [
+            89.17066666666666,
+            86.28266666666667,
+            88.6571111111111,
+            88.25,
+            86.0128888888889,
+            87.43622222222223,
+            87.37222222222222,
+            86.48133333333334,
+            90.69444444444444,
+            87.5
+          ]
+        }
+      },
+      "4": {
+        "labels_support": 600,
+        "labels_total": 2100,
+        "pair_intersection": {
+          "min": 15,
+          "median": 23.0,
+          "max": 37,
+          "mean": 22.57777777777778
+        },
+        "expected_pair_intersection": 24.0,
+        "union": 5068,
+        "expected_union": 5027.510460127489,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 1.5,
+            "max": 3,
+            "mean": 1.3
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 112.9,
+          "no_match": 19.5,
+          "all_classes_match": 3.5,
+          "mean_class_matches": 107.3313111111111
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            109,
+            95,
+            133,
+            128,
+            111,
+            100,
+            110,
+            114,
+            98,
+            131
+          ],
+          "no_match": [
+            18,
+            22,
+            22,
+            19,
+            19,
+            20,
+            19,
+            22,
+            18,
+            16
+          ],
+          "all_classes_match": [
+            1,
+            1,
+            2,
+            8,
+            4,
+            6,
+            5,
+            2,
+            6,
+            0
+          ],
+          "mean_class_matches": [
+            106.86355555555555,
+            106.90644444444445,
+            107.25044444444444,
+            105.88866666666667,
+            107.31711111111112,
+            108.16711111111111,
+            108.28933333333333,
+            106.36533333333334,
+            108.764,
+            107.50111111111111
+          ]
+        }
+      },
+      "8": {
+        "labels_support": 1200,
+        "labels_total": 2700,
+        "pair_intersection": {
+          "min": 79,
+          "median": 92.0,
+          "max": 117,
+          "mean": 93.15555555555555
+        },
+        "expected_pair_intersection": 96.0,
+        "union": 8571,
+        "expected_union": 8484.173186645516,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.1
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.1
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 2.5,
+            "max": 5,
+            "mean": 2.3
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 47.6,
+          "no_match": 14.1,
+          "all_classes_match": 120.3,
+          "mean_class_matches": 122.24866666666665
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            39,
+            44,
+            50,
+            53,
+            46,
+            50,
+            48,
+            45,
+            45,
+            56
+          ],
+          "no_match": [
+            18,
+            13,
+            14,
+            17,
+            13,
+            11,
+            12,
+            17,
+            12,
+            14
+          ],
+          "all_classes_match": [
+            71,
+            162,
+            74,
+            127,
+            101,
+            134,
+            87,
+            203,
+            144,
+            100
+          ],
+          "mean_class_matches": [
+            122.198,
+            122.46777777777778,
+            120.86177777777777,
+            121.63755555555555,
+            123.02066666666667,
+            122.5231111111111,
+            122.46222222222222,
+            122.57622222222223,
+            122.52222222222223,
+            122.21711111111111
+          ]
+        }
+      },
+      "16": {
+        "labels_support": 2400,
+        "labels_total": 3900,
+        "pair_intersection": {
+          "min": 350,
+          "median": 387.0,
+          "max": 414,
+          "mean": 383.0
+        },
+        "expected_pair_intersection": 384.0,
+        "union": 12390,
+        "expected_union": 12376.481568510286,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.2
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.2
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 6.0,
+            "max": 8,
+            "mean": 5.0
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 24.4,
+          "no_match": 9.3,
+          "all_classes_match": 676.9,
+          "mean_class_matches": 132.25497777777778
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            24,
+            28,
+            21,
+            23,
+            29,
+            24,
+            24,
+            23,
+            24,
+            24
+          ],
+          "no_match": [
+            14,
+            12,
+            7,
+            8,
+            8,
+            9,
+            8,
+            12,
+            7,
+            8
+          ],
+          "all_classes_match": [
+            720,
+            567,
+            735,
+            756,
+            416,
+            978,
+            428,
+            615,
+            916,
+            638
+          ],
+          "mean_class_matches": [
+            132.32244444444444,
+            132.31155555555554,
+            132.2888888888889,
+            131.5611111111111,
+            131.79533333333333,
+            132.88066666666666,
+            132.12844444444445,
+            132.36444444444444,
+            132.92244444444444,
+            131.97444444444446
+          ]
+        }
+      }
+    }
+  },
+  "BANKING77": {
+    "splits": {
+      "pool": {
+        "rows": 9233,
+        "class_sizes": {
+          "min": 25,
+          "median": 117.0,
+          "max": 177,
+          "mean": 119.9090909090909
+        },
+        "lengths": {
+          "min": 4,
+          "median": 13.0,
+          "max": 98,
+          "mean": 16.25798765298386,
+          "le_12": 3755,
+          "gt_32": 656,
+          "gt_256": 0
+        },
+        "hashing": {
+          "distinct_terms": 22575,
+          "occupied_columns": 21660,
+          "multi_term_columns": 895,
+          "largest_bucket": 3
+        }
+      },
+      "dev": {
+        "rows": 770,
+        "class_sizes": {
+          "min": 10,
+          "median": 10.0,
+          "max": 10,
+          "mean": 10.0
+        },
+        "lengths": {
+          "min": 5,
+          "median": 13.0,
+          "max": 77,
+          "mean": 15.683116883116883,
+          "le_12": 331,
+          "gt_32": 45,
+          "gt_256": 0
+        },
+        "hashing": {
+          "distinct_terms": 4782,
+          "occupied_columns": 4729,
+          "multi_term_columns": 52,
+          "largest_bucket": 3
+        }
+      },
+      "test": {
+        "rows": 3080,
+        "class_sizes": {
+          "min": 40,
+          "median": 40.0,
+          "max": 40,
+          "mean": 40.0
+        },
+        "lengths": {
+          "min": 4,
+          "median": 13.0,
+          "max": 82,
+          "mean": 15.06948051948052,
+          "le_12": 1400,
+          "gt_32": 134,
+          "gt_256": 0
+        },
+        "hashing": {
+          "distinct_terms": 10746,
+          "occupied_columns": 10525,
+          "multi_term_columns": 217,
+          "largest_bucket": 3
+        }
+      }
+    },
+    "overlap": {
+      "original": {
+        "cross_split": {
+          "pool_dev": {
+            "distinct_keys": 0,
+            "disjoint_labels": 0
+          },
+          "pool_test": {
+            "distinct_keys": 0,
+            "disjoint_labels": 0
+          },
+          "dev_test": {
+            "distinct_keys": 0,
+            "disjoint_labels": 0
+          }
+        },
+        "within_split": {
+          "pool": {
+            "distinct_keys": 9233,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "dev": {
+            "distinct_keys": 770,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "test": {
+            "distinct_keys": 3080,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          }
+        }
+      },
+      "lower_space": {
+        "cross_split": {
+          "pool_dev": {
+            "distinct_keys": 0,
+            "disjoint_labels": 0
+          },
+          "pool_test": {
+            "distinct_keys": 5,
+            "disjoint_labels": 0
+          },
+          "dev_test": {
+            "distinct_keys": 2,
+            "disjoint_labels": 0
+          }
+        },
+        "within_split": {
+          "pool": {
+            "distinct_keys": 9229,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "dev": {
+            "distinct_keys": 770,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "test": {
+            "distinct_keys": 3079,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          }
+        }
+      },
+      "word_sequence": {
+        "cross_split": {
+          "pool_dev": {
+            "distinct_keys": 6,
+            "disjoint_labels": 0
+          },
+          "pool_test": {
+            "distinct_keys": 26,
+            "disjoint_labels": 2
+          },
+          "dev_test": {
+            "distinct_keys": 6,
+            "disjoint_labels": 0
+          }
+        },
+        "within_split": {
+          "pool": {
+            "distinct_keys": 9196,
+            "conflicting_keys": 1,
+            "minimum_errors": 1
+          },
+          "dev": {
+            "distinct_keys": 770,
+            "conflicting_keys": 0,
+            "minimum_errors": 0
+          },
+          "test": {
+            "distinct_keys": 3074,
+            "conflicting_keys": 1,
+            "minimum_errors": 1
+          }
+        }
+      }
+    },
+    "original_train_class_sizes": {
+      "min": 35,
+      "median": 127.0,
+      "max": 187,
+      "mean": 129.9090909090909
+    },
+    "support": {
+      "1": {
+        "labels_support": 77,
+        "labels_total": 847,
+        "pair_intersection": {
+          "min": 0,
+          "median": 1.0,
+          "max": 3,
+          "mean": 0.7777777777777778
+        },
+        "expected_pair_intersection": 0.7294496549272117,
+        "union": 736,
+        "expected_union": 738.213026646605,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.1
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.2
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 275.4,
+          "no_match": 0.2,
+          "all_classes_match": 0.5,
+          "mean_class_matches": 47.83798701298701
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            269,
+            296,
+            266,
+            290,
+            243,
+            240,
+            303,
+            250,
+            309,
+            288
+          ],
+          "no_match": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "all_classes_match": [
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_class_matches": [
+            48.683766233766235,
+            46.33311688311688,
+            49.82694805194805,
+            47.234415584415586,
+            45.702597402597405,
+            48.97337662337662,
+            47.80941558441558,
+            49.31525974025974,
+            47.920779220779224,
+            46.58019480519481
+          ]
+        }
+      },
+      "2": {
+        "labels_support": 154,
+        "labels_total": 924,
+        "pair_intersection": {
+          "min": 0,
+          "median": 3.0,
+          "max": 7,
+          "mean": 3.0444444444444443
+        },
+        "expected_pair_intersection": 2.917798619708847,
+        "union": 1407,
+        "expected_union": 1416.7534007421052,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.3
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1,
+            "mean": 0.4
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 81.3,
+          "no_match": 0.0,
+          "all_classes_match": 40.6,
+          "mean_class_matches": 59.99834415584415
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            75,
+            70,
+            94,
+            99,
+            80,
+            64,
+            84,
+            94,
+            76,
+            77
+          ],
+          "no_match": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_classes_match": [
+            75,
+            28,
+            14,
+            28,
+            14,
+            26,
+            60,
+            93,
+            41,
+            27
+          ],
+          "mean_class_matches": [
+            60.5301948051948,
+            60.00876623376623,
+            59.71785714285714,
+            58.60584415584415,
+            58.98896103896104,
+            60.43961038961039,
+            61.111363636363635,
+            61.624350649350646,
+            60.387337662337664,
+            58.569155844155844
+          ]
+        }
+      },
+      "4": {
+        "labels_support": 308,
+        "labels_total": 1078,
+        "pair_intersection": {
+          "min": 6,
+          "median": 10.0,
+          "max": 21,
+          "mean": 11.0
+        },
+        "expected_pair_intersection": 11.671194478835387,
+        "union": 2635,
+        "expected_union": 2615.559364920322,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 0.5,
+            "max": 2,
+            "mean": 0.6
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 1.0,
+            "max": 3,
+            "mean": 1.2
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 14.6,
+          "no_match": 0.0,
+          "all_classes_match": 428.1,
+          "mean_class_matches": 68.67688311688312
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            15,
+            16,
+            18,
+            21,
+            15,
+            10,
+            23,
+            9,
+            9,
+            10
+          ],
+          "no_match": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_classes_match": [
+            562,
+            443,
+            383,
+            167,
+            556,
+            362,
+            620,
+            522,
+            405,
+            261
+          ],
+          "mean_class_matches": [
+            69.38506493506493,
+            68.8487012987013,
+            68.44383116883117,
+            67.4224025974026,
+            69.00876623376624,
+            68.28571428571429,
+            69.2961038961039,
+            68.99025974025975,
+            68.48344155844156,
+            68.60454545454546
+          ]
+        }
+      },
+      "8": {
+        "labels_support": 616,
+        "labels_total": 1386,
+        "pair_intersection": {
+          "min": 33,
+          "median": 46.0,
+          "max": 56,
+          "mean": 46.022222222222226
+        },
+        "expected_pair_intersection": 46.68477791534155,
+        "union": 4500,
+        "expected_union": 4495.98380838135,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 1.0,
+            "max": 2,
+            "mean": 0.8
+          },
+          "word_sequence": {
+            "min": 0,
+            "median": 2.0,
+            "max": 4,
+            "mean": 2.0
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 1.8,
+          "no_match": 0.0,
+          "all_classes_match": 1434.1,
+          "mean_class_matches": 73.54211038961039
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            1,
+            1,
+            5,
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "no_match": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_classes_match": [
+            1354,
+            1393,
+            1467,
+            1289,
+            1628,
+            1508,
+            1668,
+            1462,
+            1302,
+            1270
+          ],
+          "mean_class_matches": [
+            73.70292207792208,
+            73.54512987012987,
+            73.40584415584415,
+            73.4396103896104,
+            73.65876623376623,
+            73.49123376623376,
+            73.65422077922078,
+            73.62922077922077,
+            73.33181818181818,
+            73.56233766233767
+          ]
+        }
+      },
+      "16": {
+        "labels_support": 1232,
+        "labels_total": 2002,
+        "pair_intersection": {
+          "min": 164,
+          "median": 189.0,
+          "max": 207,
+          "mean": 187.06666666666666
+        },
+        "expected_pair_intersection": 186.7391116613662,
+        "union": 6838,
+        "expected_union": 6832.517064501033,
+        "shared_test_rows": {
+          "original": {
+            "min": 0,
+            "median": 0.0,
+            "max": 0,
+            "mean": 0.0
+          },
+          "lower_space": {
+            "min": 0,
+            "median": 1.5,
+            "max": 3,
+            "mean": 1.5
+          },
+          "word_sequence": {
+            "min": 3,
+            "median": 3.5,
+            "max": 7,
+            "mean": 4.0
+          }
+        },
+        "lexical_means": {
+          "no_true_class_match": 0.2,
+          "no_match": 0.0,
+          "all_classes_match": 2182.6,
+          "mean_class_matches": 75.46905844155845
+        },
+        "lexical_per_seed": {
+          "no_true_class_match": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "no_match": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "all_classes_match": [
+            2248,
+            2214,
+            2191,
+            1974,
+            2202,
+            2163,
+            2371,
+            2159,
+            2259,
+            2045
+          ],
+          "mean_class_matches": [
+            75.60909090909091,
+            75.56233766233767,
+            75.46720779220779,
+            75.3435064935065,
+            75.48961038961039,
+            75.34772727272727,
+            75.54837662337663,
+            75.3987012987013,
+            75.49383116883116,
+            75.4301948051948
+          ]
+        }
+      }
+    }
+  }
+}

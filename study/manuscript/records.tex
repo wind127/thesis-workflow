@@ -1,0 +1,36 @@
+\chapter{逐轮预测记录与复算方法}
+\label{app:records}
+
+\section{公开输入与运行条件}
+
+本附录给出从一次预测还原主比较结果的办法。复算所需的文本来自 CLINC150 的完整数据文件和 BANKING77 的训练、测试文件\cite{clincrepo,bankingrepo}。句向量来自 \texttt{all-MiniLM-L6-v2} 的 ONNX 模型和配套分词器\cite{model,onnx}。仓库中的 \texttt{study/assets.json} 记录以上五个输入的下载地址和 SHA-256 摘要。若本地同名文件与摘要不符，应先核对版本。模型名称相同不能保证文件内容相同。
+
+实验采用 \texttt{study/protocol.json} 中的支持量、抽样种子、类别读出顺序和校准设置。依赖版本列在 \texttt{study/requirements.txt} 中。NumPy 用于数组运算与抽样\cite{numpy}，scikit-learn 提供词项哈希和分类指标的实现\cite{sklearn}，SciPy 用于稀疏矩阵运算、线性方程求解及逆温度的一维求根\cite{scipy}。实验结果图由 Matplotlib 绘制\cite{matplotlib}，正文采用 XeLaTeX 编译。
+
+在仓库根目录使用已安装上述依赖的 Python 环境，并为本次运行指定一个新目录。下列命令以 \texttt{local/paper} 为输出位置。
+\begin{quote}
+\small\ttfamily python tools/workflow.py thesis local/paper
+\end{quote}
+首次运行需要取得公开输入。\texttt{run.json} 保存运行记录，文件清单见 \texttt{manifest.json}。核对这两项资料后，再查阅 \texttt{metrics.csv}。表中每行对应一个数据集、一次支持集抽样、一档支持量和一种方法，主实验共 $2\times10\times5\times4=400$ 行指标。以四项条件共同定位，可以找到与某次预测相对应的准确率和校准结果。
+
+\section{由单条预测恢复分类差值}
+
+两个数据集分别生成 \texttt{CLINC150.npz} 和 \texttt{BANKING77.npz}。其中 \texttt{test} 保存测试记录在合并语料中的编号，\texttt{labels} 按测试顺序保存参考类别，\texttt{pred} 的四个轴依次为轮次、支持量、方法和测试位置。轮次按种子 127 至 136 排列，支持量按 1、2、4、8、16 排列，方法按 W、P、C、R 排列。数组下标从零开始。另可用 \texttt{support} 查看每轮各类抽入的有序记录编号，取最后一维的前 $k$ 项即为相应支持样本。
+
+以 CLINC150、种子 127、每类四例为例，测试位置 88 对应合并记录 18088。参考类别为 122，\texttt{pred[0,2,1,88]} 给出 P 的预测 121，\texttt{pred[0,2,3,88]} 给出 R 的预测 122。这一次由错转对。测试位置 2 对应合并记录 18002，参考类别为 131，P 预测为 131，R 预测为 114，形成一次由对转错。这两个编号都指向固定测试记录，换一轮支持集后还应使用原来的参考类别重新判断对错。
+
+不读取数组也可以从 \texttt{CLINC150-pairs.csv} 或 \texttt{BANKING77-pairs.csv} 逐行核查四例条件下的主比较。表内 \texttt{id} 将种子和合并记录编号用短横线连接，例如第一条算例的键为 \texttt{127-18088}。列 \texttt{A} 对应 P，列 \texttt{B} 对应 R，分别与 \texttt{label} 比较。分组 \texttt{a} 为都对，\texttt{b} 为只有 P 对，\texttt{c} 为只有 R 对，\texttt{d} 为都错。两个方法都错时，预测到的错误意图仍可能不同。
+
+按上述方法汇总 CLINC150 第 127 号种子的全部 4500 条测试记录，四组依次有 3561、239、83、617 条。P 判对 $3561+239=3800$ 条，R 判对 $3561+83=3644$ 条。只用两种方法对错状态不同的组即可还原两者的准确率差，按百分点计为
+\[
+   100\times\frac{83-239}{4500}=-3.4666\ldots .
+\]
+表~\ref{tab:trials}末列将这一差值记为 $-3.47$。若直接用表中两个已经舍入的百分数 $80.98$ 与 $84.44$ 相减，会得到 $-3.46$。复算时应先用原始计数作差，再将结果保留两位小数。十轮平均也遵循这一顺序。
+
+\mtable{trials}{每类四例时的逐轮准确率（\%，差值为百分点）}{5}
+
+\section{概率指标与生成记录的核查}
+
+预测类别足以复算准确率，无法单独恢复每类概率。仍以同一轮的 R 为例，在 \texttt{metrics.json} 中按数据集、种子、支持量和方法选出对应记录。逆温度约为 $37.2277$，\texttt{raw} 与 \texttt{cal} 中的负对数似然分别约为 $4.7353$ 和 $0.7249$，两者的判对数均为 3644。若要核查分箱误差，可将 \texttt{cal} 下 \texttt{bins} 中各箱的正确数 \texttt{hits} 与置信度之和 \texttt{mass} 相减，逐箱取绝对值后求和，再除以 4500，所得误差约为 $0.0381$。若要重算某条请求的全部概率，则需用相同的输入、支持样本和分类规则重新计算分数。
+
+本示范稿的实验设计、程序、图表和章节写作使用了人工智能辅助。运行入口依据公开输入重新求取预测和指标，按既定规则核对配对计数并生成结果说明。输出目录的 \texttt{review.md} 记录自动检查与文字调整，\texttt{gen/} 下的图表和各章 \texttt{.tex} 文件共同生成 \texttt{main.pdf}。自动检查所覆盖的是可由记录核对的项目。研究问题是否充分、依据是否恰当、结论能否推广，仍需读者结合原始材料作出独立判断。

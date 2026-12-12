@@ -1,0 +1,94 @@
+\documentclass[UTF8,oneside,openany,11pt,fontset=fandol,zihao=-4]{ctexbook}
+\usepackage[a4paper,textwidth=151mm,textheight=230mm,centering,headheight=18pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,multirow,graphicx,xcolor,tikz,longtable,enumitem,siunitx}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{fancyhdr,caption,hyperref}
+\definecolor{ink}{HTML}{182F49}
+\definecolor{sea}{HTML}{006960}
+\definecolor{rust}{HTML}{AA4725}
+\definecolor{pale}{HTML}{E8F2F0}
+\colorlet{navy}{ink}
+\colorlet{teal}{sea}
+\hypersetup{unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
+  colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={少样本文本分类中预训练语言模型的表示适配与置信度校准研究},
+  pdfauthor={Thesis Workflow},pdfsubject={开源研究示范，AI 辅助生成，不作学位申请}}
+\urlstyle{same}
+\ctexset{chapter={format=\raggedright\heiti\color{ink}\zihao{3},beforeskip=2pt,afterskip=19pt,
+    nameformat=\color{sea},number=\chinese{chapter}},
+ section={format=\raggedright\heiti\zihao{4}\color{ink},beforeskip=14pt,afterskip=7pt},
+ subsection={format=\raggedright\heiti\zihao{-4}\color{sea},beforeskip=10pt,afterskip=5pt}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\def\pagesetup{
+  \fancyhf{}
+  \fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+  \fancyhead[R]{\small\color{sea}\sffamily THESIS WORKFLOW}
+  \fancyfoot[L]{\footnotesize\color{ink!78}\sffamily 开源示范论文\quad /\quad AI 辅助生成}
+  \fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+  \renewcommand\headrulewidth{.35pt}}
+\pagestyle{fancy}\pagesetup
+\fancypagestyle{plain}{\pagesetup}
+\renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter\quad #1}{}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 1pt}
+\setlength{\intextsep}{12pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.78}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\linespread{1.29}
+\newcommand{\mtable}[3]{\begin{table}[htbp]\centering\small
+\caption{#2}\label{tab:#1}\setlength{\tabcolsep}{#3pt}\input{gen/#1}\end{table}}
+\newcommand{\mfigure}[3]{\begin{figure}[htbp]\centering
+\includegraphics[width=#3\linewidth]{gen/#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]
+\fill[ink] (0,0) rectangle (210,9);
+\fill[sea] (0,0) rectangle (66,9);
+\node[anchor=west,inner sep=0pt,text=sea,font=\sffamily\bfseries\large] at (29,31) {THESIS WORKFLOW};
+\node[anchor=east,inner sep=0pt,text=ink,font=\heiti] at (181,31) {开放研究示范\quad 01};
+\draw[ink!35] (29,38)--(181,38);
+\node[anchor=west,inner sep=0pt,text=ink,font=\heiti\fontsize{22}{31}\selectfont] at (29,67) {少样本文本分类中预训练语言模型的};
+\node[anchor=west,inner sep=0pt,text=ink,font=\heiti\fontsize{22}{31}\selectfont] at (29,83) {表示适配与置信度校准研究};
+\node[anchor=west,inner sep=0pt,text=sea,font=\sffamily\large] at (29,104) {Representation Adaptation and Confidence Calibration};
+\node[anchor=west,inner sep=0pt,text=sea,font=\sffamily\large] at (29,112) {of Pretrained Language Models for Few-Shot Text Classification};
+\input{gen/cover}
+\node[anchor=west,inner sep=0pt,text=ink,font=\heiti\large] at (29,221) {学位论文全流程测试\quad ·\quad 人工智能与自然语言处理};
+\node[anchor=west,inner sep=0pt,text=ink,font=\small] at (29,235) {实验数据\quad CLINC150\quad /\quad BANKING77};
+\node[anchor=west,inner sep=0pt,text=ink,font=\small] at (29,244) {研究与写作\quad Thesis Workflow 项目\quad /\quad AI 辅助生成};
+\draw[ink!35] (29,257)--(181,257);
+\node[anchor=west,inner sep=0pt,text=ink,font=\small] at (29,267) {仅供研究训练与复核，不用于学位申请};
+\node[anchor=east,inner sep=0pt,text=sea,font=\sffamily\bfseries] at (181,267) {OPEN STUDY\quad 1.0};
+\end{tikzpicture}
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\input{gen/abstract}
+\tableofcontents
+\input{notation}
+\mainmatter
+\input{intro}
+\input{theory}
+\input{data}
+\input{method}
+\input{results}
+\input{calibration}
+\input{discussion}
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{参考文献}
+\markboth{参考文献}{}
+\input{refs}
+\appendix
+\ctexset{chapter={name={附录,},number=\Alph{chapter}}}
+\input{sensitivity}
+\input{records}
+\end{document}

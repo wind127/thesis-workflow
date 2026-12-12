@@ -25,6 +25,9 @@ __pycache__/
 !/examples/parts.csv
 !/examples/report/*.csv
 *.tex
+!/study/manuscript/*.tex
+!/study/showcase/thesis.pdf
+!/study/showcase/metrics.csv
 /local/
 /work/
 /tmp/

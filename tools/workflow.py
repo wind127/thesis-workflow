@@ -1,4 +1,4 @@
-"""生成工作区、演示配对实验或复算已有结果。Python 3.10+，仅标准库。"""
+"""生成工作区、复算配对实验或重建 NLP 示范论文。仅 thesis 子命令需要额外依赖。"""
 
 import argparse
 import csv
@@ -64,11 +64,15 @@ def main():
         ("demo", "运行仓库中的合成零件示例"),
         ("compare", "比较两份单标签预测，会在新目录保存三份输入的副本"),
         ("verify", "复算并逐字节核对报告与清单"),
+        ("thesis", "在新目录完整复算与编译少样本文本分类示范论文"),
     ]:
         sub = commands.add_parser(name, help=help_text)
         if name == "compare":
             for field in ("truth", "a", "b"):
                 sub.add_argument(field, type=Path)
+        if name == "thesis":
+            sub.add_argument("--cache", type=Path, default=ROOT / "local" / "nlp",
+                             help="公开输入和句向量缓存，默认 local/nlp")
         sub.add_argument("directory", type=Path, help="核对目录" if name == "verify" else "新目录")
     args = parser.parse_args()
     directory = args.directory
@@ -76,6 +80,13 @@ def main():
         if args.command == "init":
             init(directory)
             print(f"工作表已复制到 {directory}")
+        elif args.command == "thesis":
+            sys.path.insert(0, str(ROOT / "study"))
+            try:
+                from pipeline import run
+            except ImportError as exc:
+                raise ValueError(f"请在独立环境中安装 study/requirements.txt。{exc}") from exc
+            run(args.cache.resolve(), directory.resolve(), init)
         elif args.command == "verify":
             verify(directory)
             print("逐条计数、图表、报告和 SHA-256 清单一致。")

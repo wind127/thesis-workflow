@@ -1,0 +1,150 @@
+{
+  "CLINC150": {
+    "arrays": {
+      "pred": "4d839ea11f8551da103538665422ab8bcb24fe61966849b04ee614b06d220682",
+      "support": "974a335d987fe40945cd2d144d7e6a8f47867ccd6286c3650423ce588fad7dd2",
+      "labels": "5029ca7538acab8eb5d9f21407dbc98ef679a6fb14043164f15df0b3be265055",
+      "test": "fc03ce6b17fb08a8662b3fdcc602a0a0c609d0e53c3f819ef9fb7e52fb8fb35f",
+      "dev": "1faa76c1d12aa07059b3928dab08f2427545686fd54d1e01602087a931a5798f",
+      "pool": "73d295ca909190595400dc80767ceb22ae3ed0f6d9f4ec3ed32947d5c2c788a3",
+      "lengths": "9928416f311db231ba03a9ae27d0337fc5a1c5ebaa248cfa9d602e4c449dca27"
+    },
+    "paths": [
+      [
+        86,
+        75,
+        "play_music",
+        "next_song",
+        51,
+        21
+      ],
+      [
+        134,
+        141,
+        "travel_suggestion",
+        "what_are_your_hobbies",
+        19,
+        51
+      ]
+    ],
+    "excluded": 2,
+    "sweep": [
+      [
+        79.43,
+        79.07,
+        16.89,
+        14.56
+      ],
+      [
+        81.2,
+        81.29,
+        12.45,
+        9.66
+      ],
+      [
+        81.72,
+        83.31,
+        7.21,
+        4.15
+      ],
+      [
+        80.99,
+        84.27,
+        2.42,
+        0.93
+      ],
+      [
+        80.43,
+        84.44,
+        0.35,
+        0.12
+      ]
+    ],
+    "primary": [
+      52.4,
+      84.45,
+      84.65,
+      81.2
+    ],
+    "nll": [
+      2.163,
+      0.535,
+      0.533,
+      0.739
+    ]
+  },
+  "BANKING77": {
+    "arrays": {
+      "pred": "ff85bc3df6a8580a0b0a1f2407cd488df345336e5a79d34f29b51dbf46a4ddf5",
+      "support": "f711554330b94c833f7835cbe7cf69225007d53f613bb4189d10c831f1284f17",
+      "labels": "e7faa772ac3b7481ff0ebe08aeeee5d69b99363020653650b0b1964daf08bec7",
+      "test": "1b09d6e3a30d10dfb02bc37f489dbd01520ca71d3a96bda95ef1985c97058c7c",
+      "dev": "61b1ca119a976269cf0ded4973e656160e22406766797a12e3d341b8a8763c59",
+      "pool": "1922726668b1bf2dd2d85d7bac2d52430064fea57302fc235957d0dcc01bb4e2",
+      "lengths": "2b13083631e8b18357bdd29c5af1071d63639e88ccede7ed90adbca229b9bf80"
+    },
+    "paths": [
+      [
+        25,
+        44,
+        "country_support",
+        "order_physical_card",
+        68,
+        14
+      ],
+      [
+        26,
+        28,
+        "declined_card_payment",
+        "declined_transfer",
+        22,
+        120
+      ]
+    ],
+    "excluded": 7,
+    "sweep": [
+      [
+        69.68,
+        69.34,
+        27.91,
+        24.53
+      ],
+      [
+        71.48,
+        71.66,
+        22.43,
+        17.75
+      ],
+      [
+        71.31,
+        73.71,
+        15.29,
+        8.12
+      ],
+      [
+        70.25,
+        73.95,
+        6.45,
+        2.82
+      ],
+      [
+        69.06,
+        74.16,
+        1.04,
+        0.49
+      ]
+    ],
+    "primary": [
+      42.49,
+      74.16,
+      74.15,
+      71.48
+    ],
+    "nll": [
+      2.326,
+      0.927,
+      0.911,
+      1.083
+    ]
+  }
+}
