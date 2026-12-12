@@ -1,24 +1,51 @@
 {
-  "id": "nbaiot-device-holdout-v1",
-  "source": "https://archive.ics.uci.edu/dataset/442/detection+of+iot+botnet+attacks+n+baiot",
-  "unit": "device",
-  "fold_count": 9,
-  "sample": "floor grid midpoint on half-open spans in file order",
-  "normal": {"fit": [0,40,2048], "early": [20,40,1024], "cal": [40,60,1024], "test": [60,100,2048]},
-  "abnormal": {"gafgyt_fit": [0,50,400], "gafgyt_test": [50,100,400], "mirai_test": [50,100,400]},
-  "models": ["IF", "PCA", "RF"],
-  "seed": 127,
-  "trees": 128,
-  "if_sample": 256,
-  "pca_energy": 0.95,
-  "rf_min_leaf": 2,
-  "primary": "macro FPR change on held-out devices, target versus pooled source calibration",
-  "recall": "separate Gafgyt and Mirai, averaged over devices with records for that family",
-  "calibration": "1-based ceil(0.99*(n+1)), alarm above threshold, scores rounded to 12 places",
-  "sensitivity": [128, 256, 512, 1024],
+  "id": "intent-adaptation-v1",
+  "title": "少样本文本分类中预训练语言模型的表示适配与置信度校准研究",
+  "datasets": [
+    "CLINC150",
+    "BANKING77"
+  ],
+  "scenarios": [
+    "closed-set English intent classification"
+  ],
+  "shots": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "seeds": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136
+  ],
+  "calibration_per_class": 10,
+  "calibration_seed": 2026,
+  "methods": [
+    "W",
+    "P",
+    "C",
+    "R"
+  ],
+  "ridge": 1,
+  "primary": "4-shot accuracy: R minus P on fixed official tests, paired across 10 support draws",
+  "score_digits": 12,
+  "temperature_inverse": [
+    0.01,
+    200
+  ],
+  "ece_bins": 15,
   "questions": [
-    "源端阈值在未见设备上的误报率是否仍接近标定水平？",
-    "加入目标设备的正常记录校准后，误报和两类异常检出发生哪些变化？",
-    "标定样本数量、选段与异常基率如何影响阈值和复核负担？"
+    "固定编码器时，原型、中心化和线性读出对少样本分类有何影响？",
+    "各类的收益、损失和对支持集抽样的敏感性是否相同？",
+    "使用独立标注样本调节置信度后，分类风险估计是否更可靠？"
   ]
 }
