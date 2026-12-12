@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "name": "train",
+      "script": "vision/train.py",
+      "cache": {
+        "dir": "local/vision-cache",
+        "manifest": "vision/assets.json"
+      },
+      "outputs": [
+        "C10.npz",
+        "C100.npz",
+        "training.json"
+      ]
+    },
+    {
+      "name": "pixels",
+      "script": "vision/overlap.py",
+      "inputs": [
+        "vision/overlap.json"
+      ],
+      "cache": {
+        "dir": "local/vision-cache",
+        "manifest": "vision/assets.json"
+      },
+      "outputs": [
+        "overlap.json"
+      ]
+    },
+    {
+      "name": "control",
+      "script": "vision/control.py",
+      "inputs": [
+        "vision/train.py"
+      ],
+      "outputs": [
+        "control.npz"
+      ]
+    },
+    {
+      "name": "build",
+      "script": "vision/build.py",
+      "inputs": [
+        "vision/book/*.tex",
+        "vision/overlap.json"
+      ],
+      "outputs": [
+        "metrics.csv",
+        "main.pdf",
+        "summary.tex",
+        "main.tex",
+        "latex-source.zip",
+        "detail.json",
+        "extension.json"
+      ]
+    },
+    {
+      "name": "audit",
+      "script": "vision/audit.py",
+      "outputs": []
+    }
+  ]
+}

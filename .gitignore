@@ -37,3 +37,8 @@ __pycache__/
 /build/
 /private/
 /output/
+!/vision/book/*.tex
+!/vision/showcase/main.pdf
+!/vision/showcase/*.tex
+!/vision/showcase/metrics.csv
+!/vision/showcase/latex-source.zip

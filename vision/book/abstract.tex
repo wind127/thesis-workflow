@@ -1,0 +1,25 @@
+\chapter*{摘\quad 要}
+\markboth{摘要}{摘要}
+\addcontentsline{toc}{chapter}{摘要}
+
+图像分类器在高频类别上积累了较多的训练样本，也有更多机会在判决时偏向这些类别。把高频类别的优势消除到何种程度，取决于少数类别还能提供多少可辨认的图像信息，也取决于待分类图像中各类所占的比例。本文固定视觉表征，考察训练时改变样本贡献和推断时改变判决依据对分类结果的影响。
+
+在 CIFAR-10 与 CIFAR-100 上，分别以预训练的 ResNet-18 和 MobileNetV2 提取特征，按五组随机类序构造平衡及两档指数长尾训练集。对同一批图像，比较普通交叉熵、频次加权、均衡重采样和焦点损失训练的线性分类头，并对普通交叉熵的得分作三档先验修正。每轮按类别逐一计算 F1 后取平均，同时记录头尾类别召回率及同一图像上的判决变化。
+
+在头尾样本数之比为 100 的条件下，从分类得分中减去训练先验的对数，平衡测试集上宏平均 F1 的五轮均值在 CIFAR-10 的两种骨干上分别提高 15.57、14.14 个百分点，在 CIFAR-100 上分别提高 12.78、12.85 个百分点。前者的修正结果高于均衡重采样，后者则低于均衡重采样。剔除与训练池像素相同的图像及测试内部重复项后，百类任务的比较方向不变。
+
+对测试集中逐类召回率重新加权，使类别比例与长尾训练集一致时，普通交叉熵的准确率在四种条件下均超过上述修正结果。由此，平衡评价下的宏平均得分增益不能直接解释为任意类别构成下总体正确率的提高。以上结果限于冻结表征、给定训练预算与人工构造的长尾分布。
+
+\par\medskip\noindent\textbf{关键词}\quad 长尾图像分类；迁移学习；类别先验；重采样；宏平均 F1
+\chapter*{Abstract}
+\markboth{Abstract}{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+A frequent class offers a classifier both more examples and more opportunities to predict that class when the image is ambiguous. We isolate the decision stage by holding image features fixed and comparing changes to training weights, sampling probabilities and inference scores.
+
+We extract features from CIFAR-10 and CIFAR-100 with pretrained ResNet-18 and MobileNetV2 encoders. Five random class orders define balanced training sets and two degrees of exponential imbalance. Linear heads use ordinary cross-entropy, two frequency weighting schemes, class-balanced sampling or focal loss. Three inference rules adjust the scores of the same ordinary head. We report macro F1, recall by frequency group and changes in individual predictions.
+
+At a head-to-tail size ratio of 100, subtracting the log training prior improves mean macro F1 on the balanced test sets by 15.57 and 14.14 percentage points on CIFAR-10 and by 12.78 and 12.85 points on CIFAR-100, in encoder order. This correction outperforms class-balanced sampling on CIFAR-10 but falls behind it on CIFAR-100. Removing exact pixel matches to the training pool and repeated test images preserves the direction of the comparisons on CIFAR-100.
+
+When class recalls are weighted by the training frequencies, ordinary cross-entropy achieves higher accuracy than unit-strength correction in all four settings. Gains in balanced-test macro F1 therefore do not imply gains in accuracy under arbitrary class proportions. These findings concern frozen representations, a fixed training budget and constructed class distributions.
+
+\par\medskip\noindent\textbf{Keywords}\quad long-tailed image classification, transfer learning, class priors, resampling, macro F1
