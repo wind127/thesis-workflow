@@ -115,7 +115,7 @@ def summary(out, sets, metrics):
             ax.set(ylabel="Accuracy change (pp)", title=ds)
             ax.legend(frameon=False, fontsize=8)
         ax3[j].set(xticks=[127,130,133,136], xlabel="Draw seed", ylim=(-6,1.7))
-        ax4[j].set(xlabel="Class percentile")
+        ax4[j].set(xlabel="Class percentile", ylabel="Recall change (pp)", ylim=(-30,20))
         for r, seed in enumerate(CFG["seeds"]):
             trials.append([ds if not r else "", seed, *[f"{v:.2f}" for v in acc[r, 2]],
                            f"{acc[r,2,3]-acc[r,2,1]:+.2f}"])

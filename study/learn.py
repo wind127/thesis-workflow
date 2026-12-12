@@ -65,7 +65,8 @@ def execute(cache, out):
                 trial_k = []
                 for method, scores in readouts(vec, words, support, query):
                     if k == 1 and method == "P":
-                        np.testing.assert_allclose(scores[:12], vec[query[:12]] @ normalize(vec[support[:, 0]]).T, atol=1e-12)
+                        np.testing.assert_allclose(scores, vec[query] @ normalize(vec[support[:, 0]]).T,
+                                                   rtol=0, atol=1e-12)
                     scores = scores.round(CFG["score_digits"])
                     yhat = scores[m:].argmax(1)
                     item = calibration.evaluate(ds, seed, k, method, scores[:m], y[d["dev"]],
@@ -87,6 +88,11 @@ def execute(cache, out):
 
 
 def run(cache, out):
+    if (list(calibration.DATASETS) != CFG["datasets"] or list(calibration.SHOTS) != CFG["shots"]
+            or list(calibration.METHODS) != CFG["methods"] or calibration.BINS != CFG["ece_bins"]
+            or max(calibration.BUDGETS) != CFG["calibration_per_class"]
+            or [calibration.BETA_MIN, calibration.BETA_MAX] != CFG["temperature_inverse"]):
+        raise ValueError("校准实现与已锁定的实验协议不符")
     with threadpool_limits(limits=2, user_api="blas"):
         return execute(cache, out)
 

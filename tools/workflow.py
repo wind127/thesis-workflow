@@ -81,6 +81,7 @@ def main():
             init(directory)
             print(f"工作表已复制到 {directory}")
         elif args.command == "thesis":
+            sys.path.insert(0, str(ROOT))
             sys.path.insert(0, str(ROOT / "study"))
             try:
                 from pipeline import run

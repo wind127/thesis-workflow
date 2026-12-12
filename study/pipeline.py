@@ -15,6 +15,7 @@ import learn
 import profile_data
 from corpus import CFG, HERE, LOCK, acquire, encode, load, save, sha
 from pdf_audit import audit
+from evaluation import artifacts, sensitivity
 
 TOOLS = HERE.parent/"tools"
 
@@ -87,6 +88,7 @@ def run(cache, out, init):
     t0 = time.perf_counter()
     inputs = [*HERE.glob("*.py"), *HERE.glob("*.json"), *HERE.glob("*.txt"),
               *(HERE/"manuscript").glob("*.tex"),
+              *(HERE.parent/"evaluation"/n for n in ["artifacts.py","metrics.py","sensitivity.py"]),
               *(TOOLS/n for n in ["workflow.py","pdf_audit.py","snapshot.py","paired.py"])]
     packages = [l.split("==")[0] for l in (HERE/"requirements.txt").read_text().splitlines() if l]
     timings = {}
@@ -106,6 +108,9 @@ def run(cache, out, init):
     stage("audit_splits", profile_data.run, cache, out)
     scores, extra = stage("paired_and_exploratory", findings.run, cache, out, packs, rows)
     cal = stage("calibration_figures", calibration.run, rows, out)
+    stamp = dict(inputs={k:v[1] for k,v in LOCK.items()}, source_sha256=code)
+    post = stage("sensitivity", sensitivity.analyze, cache, out, stamp)
+    save(out/"sensitivity.json", post)
     compose.export(rows, out)
     stage("draft_review_and_revision", compose.review, out, scores, cal, packs, extra)
     compose.cover(scores, out/"gen")
@@ -113,7 +118,18 @@ def run(cache, out, init):
     for tex in (HERE/"manuscript").glob("*.tex"):
         shutil.copyfile(tex, out/tex.name)
     references = check_sources(out)
+    gates = {}
+    def validate(group):
+        checks = artifacts.evaluate(out, group)
+        gates[group] = checks
+        save(out/"validation.json", gates)
+        errors = artifacts.failures(checks)
+        if errors:
+            raise ValueError("评测未通过，详见 validation.json。" + "、".join(errors))
+    for part in ("numbers","paper"):
+        stage("validate_"+part, validate, part)
     pdf = stage("compile_and_audit", compile_pdf, out)
+    stage("validate_pdf", validate, "pdf")
     if any(sha(HERE.parent/k) != v for k,v in code.items()):
         raise ValueError("运行期间源文件发生改动，请在稳定版本下重试")
     result = dict(protocol=CFG["id"], started_utc=started, seconds=timings,
@@ -122,7 +138,7 @@ def run(cache, out, init):
                   packages={n:version(n) for n in packages}, encoder_provider="CPUExecutionProvider",
                   xelatex=subprocess.check_output(["xelatex","--version"]).decode(errors="replace").splitlines()[0],
                   rows=len(rows), references=references, pdf=pdf, sha256=sha(out/"main.pdf"),
-                  inputs={k:v[1] for k,v in LOCK.items()}, source_sha256=code)
+                  checks={k:len(v) for k,v in gates.items()}, **stamp)
     save(out/"run.json", result)
     snapshot(out)
     print(f"{pdf['total_pages']} 页，{len(rows)} 组结果。请查阅 {out/'main.pdf'}")

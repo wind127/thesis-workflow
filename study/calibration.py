@@ -74,6 +74,8 @@ def _evaluate(z, y, beta, details=False):
     total = w.sum(axis=1)
     nll = np.log(total) - beta * z[rows, y]
     w /= total[:, None]
+    _check(np.array_equal(np.argmax(w, axis=1), labels),
+           "probability argmax differs from the unscaled prediction")
     prob_y = w[rows, y]
     conf = w[rows, labels]
     brier = 1.0 + np.einsum("ij,ij->i", w, w) - 2 * prob_y

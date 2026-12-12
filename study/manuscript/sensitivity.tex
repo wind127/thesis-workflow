@@ -7,7 +7,7 @@
 
 为把两项操作分开，记 $X$ 为按行堆叠的单位支持向量矩阵，$Y$ 为独热标签矩阵。定义
 \begin{equation}
- S=X^\top Y=[s_1,\ldots,s_L], \qquad
+ S=X^\top Y=[s_0,\ldots,s_{L-1}], \qquad
  G=X^\top X,\qquad A_\lambda=(G+\lambda I_d)^{-1}.
 \end{equation}
 $S$ 的第 $c$ 列是支持集中类别 $c$ 的全部向量之和。对矩阵 $B$ 记 $\mathcal{U}(B)$ 为将各非零列分别除以自身欧氏范数的操作，零列保持为零。对同一单位查询向量 $z$，取 $z^\top B$ 中最大值所在列。由是否左乘 $A_\lambda$ 和是否归一化两种选择可得
@@ -35,17 +35,17 @@ M 直接使用类向量和。由于各类有相同的支持样本数，换成均
 
 \section{强惩罚条件下的预测极限}
 
-设 $G=V\operatorname{diag}(\sigma_1,\ldots,\sigma_d)V^\top$，其特征值非负。对任一有限支持集，在精确算术下
+设 $G=V\operatorname{diag}(\gamma_1,\ldots,\gamma_d)V^\top$，其特征值非负。对任一有限支持集，在精确算术下
 \begin{equation}
  \lambda A_\lambda
- =V\operatorname{diag}\left(\frac{\lambda}{\sigma_1+\lambda},\ldots,
- \frac{\lambda}{\sigma_d+\lambda}\right)V^\top
+ =V\operatorname{diag}\left(\frac{\lambda}{\gamma_1+\lambda},\ldots,
+ \frac{\lambda}{\gamma_d+\lambda}\right)V^\top
  \longrightarrow I_d,\quad \lambda\longrightarrow\infty .
 \end{equation}
 直接考察 $A_\lambda S$ 会看到全部分数都趋近于零。要判断预测类别，应先乘以不改变排序的正数 $\lambda$，再考察缩放后分数之间的差。对于任一单位查询 $z$，利用谱范数可得
 \begin{equation}
  \left|z^\top(\lambda A_\lambda-I)s_c\right|
- \leq \frac{\sigma_{\max}}{\lambda+\sigma_{\max}}\|s_c\| .
+ \leq \frac{\gamma_{\max}}{\lambda+\gamma_{\max}}\|s_c\| .
  \label{eq:uniform-bound}
 \end{equation}
 若 M 第一名与第二名的差大于式~\eqref{eq:uniform-bound}右端对类别取最大值的两倍，R 的第一名必与 M 相同。对任一具有唯一最高分的固定查询，随着惩罚增大，这个充分条件最终会成立。对于最高分并列的查询，任意小的扰动仍可能改变由并列处理规则选出的类别。
@@ -76,4 +76,4 @@ M 直接使用类向量和。由于各类有相同的支持样本数，换成均
 
 表~\ref{tab:remove}中两组语料分别排除 2 行和 7 行。CLINC150 上 P 与 R 分别得到 84.46\% 和 81.21\%，BANKING77 上分别为 74.14\% 和 71.43\%。经过这种排除，主比较的方向没有改变。该计算沿用原先的预测，不用保留清单重新拟合分类器或温度。
 
-这一检查只覆盖大小写与空白处理后相同的文本。同义改写、模板替换、翻译及预训练阶段可能见过的内容均不在检查范围内。进一步处理近似重复时，应在观察测试错误之前确定相似度规则，并用独立标注核对被合并的文本是否仍表达相同的意图。否则，过度合并措辞相近但对象不同的请求可能恰好删除最有助于检验细粒度分类能力的样本。
+另按编码器分词后完整且未补齐的词元编号序列判断重合。两组语料分别排除 2 行和 10 行，BANKING77 中有 8 行与支持候选重合，2 行与校准集重合。排除后该库 P 与 R 的十轮平均准确率分别为 74.12\% 和 71.42\%。这项事后复算同样不覆盖同义改写、翻译或预训练阶段可能见过的内容。处理近似重复时还需独立核对语义，以免合并措辞相近但意图不同的请求。
