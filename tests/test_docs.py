@@ -1,5 +1,6 @@
 """Check local documentation targets and reproducible examples without a network."""
 
+import hashlib
 import re
 import unittest
 from pathlib import Path
@@ -11,15 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 class DocsTest(unittest.TestCase):
     def test_local_links(self):
         pages = list(ROOT.glob("*.md"))
-        for name in ("docs", "templates", "prompts", "examples", "study", "evaluation"):
+        for name in ("docs", "templates", "prompts", "examples", "study", "evaluation", "vision", "skills"):
             pages.extend((ROOT / name).rglob("*.md"))
         for page in pages:
             content = page.read_text(encoding="utf-8")
             for link in re.findall(r"\]\(([^)\s]+)\)", content):
-                if link.startswith(("http:", "https:", "#")):
+                if link.startswith(("http:", "https:")):
                     continue
                 with self.subTest(page=page.name, link=link):
-                    target = (page.parent / link.split("#")[0]).resolve()
+                    target = page if link.startswith("#") else (page.parent / link.split("#")[0]).resolve()
                     self.assertTrue(target.is_relative_to(ROOT))
                     self.assertTrue(target.exists())
                     if "#" in link and target.suffix == ".md":
@@ -30,6 +31,23 @@ class DocsTest(unittest.TestCase):
                         fragments = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
                                      for h in headings}
                         self.assertIn(link.split("#", 1)[1], fragments)
+
+    def test_release_checksums(self):
+        assets = {
+            "vision-thesis.pdf": "vision/showcase/main.pdf",
+            "vision-source.zip": "vision/showcase/latex-source.zip",
+            "nlp-thesis.pdf": "study/showcase/thesis.pdf",
+            "nlp-source.zip": "study/showcase/latex-source.zip",
+        }
+        notes = (ROOT / "evaluation/vision/reproduction.md").read_text("utf8")
+        checked = []
+        for line in (ROOT / "SHA256SUMS").read_text("ascii").splitlines():
+            digest, name = line.split("  ", 1)
+            self.assertIn(name, assets)
+            self.assertEqual(hashlib.sha256((ROOT / assets[name]).read_bytes()).hexdigest(), digest)
+            self.assertIn(f"| {name} | `{digest}` |", notes)
+            checked.append(name)
+        self.assertCountEqual(checked, list(assets))
 
     def test_tool_guide_python_syntax(self):
         # Keep the offline suite independent of the optional research packages.

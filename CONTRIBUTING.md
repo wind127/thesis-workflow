@@ -10,13 +10,31 @@
 
 ## 本地检查
 
-在仓库根目录执行。测试在临时目录中创建合成输入。未安装 PyMuPDF 会跳过可选 PDF 测试，平台缺少的链接类型也会跳过。
+只改指南时，在仓库根目录用 Python 3.10 或更高版本运行以下命令即可。它们检查本地链接、发布件摘要、指南中的脚本和小型报告。
 
 ~~~shell
-python -m unittest discover -s tests -v
-python tools/workflow.py verify examples/report
+python -X utf8 -m unittest discover -s tests -p test_docs.py -v
+python -X utf8 tools/workflow.py verify examples/report
 git diff --check
 ~~~
+
+提交前建议在独立的 Python 3.11 虚拟环境中按下列顺序复查。首次安装依赖需要联网。安装后，检查使用随仓库提供的预测、论文和合成输入，无须下载数据集、训练模型、调用 API 或安装 TeX。若已运行过小算例，请将前两条项目命令中的 `local/ci-demo` 同时改成新的目录名。
+
+~~~shell
+python -m pip install -r study/requirements.txt
+python -X utf8 tools/project.py examples/mini-study/project.json local/ci-demo
+python -X utf8 tools/project.py examples/mini-study/project.json local/ci-demo --resume
+python -X utf8 tools/workflow.py verify examples/report
+python -X utf8 -m unittest discover -s tests -v
+python -X utf8 tools/evaluate.py release
+python -X utf8 vision/check.py vision/showcase
+python -X utf8 evaluation/vision/replay.py
+git diff --check
+~~~
+
+缺少 NumPy、SciPy 或 PyMuPDF 等依赖时，部分单元测试会跳过。系统不支持的链接类型也会跳过，请核对日志中的原因。最后三项分别复核文本案例、视觉发布件与封存故障。重训方法另见[文本指南](study/README.md)和[视觉指南](vision/README.md)。
+
+[持续集成](.github/workflows/vision-v1.yml)在 Windows 和 Linux 上检查主分支推送及拉取请求，也可手动运行。流程只读，不会更新标签或发布附件。
 
 如果改了配对逻辑，补充手算案例，覆盖持平、反向和缺失。若报告格式或统计定义确需调整，先在**新目录**运行 `demo`，检查每个文件的差异，确认原始计数、图、表、说明和手算相符后再同步更新示例及相关测试。不要只改摘要清单来通过检查。
 

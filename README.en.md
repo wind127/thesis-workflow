@@ -1,6 +1,6 @@
 # Thesis Workflow
 
-[简体中文](README.md) · [Release 1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [Reproduction log](evaluation/vision/reproduction.md) · [MIT](LICENSE) · [Optional Codex skill](skills/thesis-workflow/SKILL.md)
+[简体中文](README.md) · [Release 1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [Reproduction log](evaluation/vision/reproduction.md) · [SHA-256 checksums](SHA256SUMS) · [CI](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml) · [MIT](LICENSE) · [Optional Codex skill](skills/thesis-workflow/SKILL.md)
 
 Follow a research question from the experiment plan through individual predictions, figures, review and a revised manuscript. Both demonstrations are 85-page Chinese research drafts with English abstracts, editable XeLaTeX sources and executable checks.
 

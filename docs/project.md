@@ -53,7 +53,7 @@ python -X utf8 tools/project.py examples/mini-study/project.json local/power-01 
 }
 ~~~
 
-保存为 `case/project.json` 后，运行 `python -X utf8 tools/project.py case/project.json local/first`。按下列约定编写阶段脚本。
+保存为 `case/project.json` 后，运行 `python -X utf8 tools/project.py case/project.json local/case-01`。按下列约定编写阶段脚本。
 
 - 名称以英文字母起始，可加数字、下划线或连字符，且不能重复。脚本、输入、缓存路径相对仓库根目录，使用正斜杠。输入支持指定目录下的单层通配，如 `case/chapters/*.md`。请列全影响结果的模块、模板、参数和数据。入口不推断 import 关系。
 - 入口以当前 Python 解释器从仓库根目录按序直接调用各脚本，传入绝对输出目录。脚本从 `Path(sys.argv[1])` 读取上游文件，在同一目录中生成自己的产物。配置的 `outputs` 均相对于这次输出目录。上游文件保持只读，所有阶段不得重复声明同一路径。

@@ -2,7 +2,7 @@
 
 **两篇 85 页中文论文，从原始数据到评审修订。** 先看一次研究问题怎样被检验，再把流程接到自己的题目上。每个示范都附可编辑的 LaTeX 源码、实验记录和复核命令。
 
-[下载 v1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [快速开始](#五分钟试跑) · [安装可选 Skill](docs/skill.md) · [接入新课题](docs/project.md) · [分阶段工具表](docs/08-tools.md) · [English](README.en.md) · [MIT](LICENSE)
+[下载 v1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [校验下载](evaluation/vision/reproduction.md#附件指纹) · [快速开始](#五分钟试跑) · [安装可选 Skill](docs/skill.md) · [接入新课题](docs/project.md) · [分阶段工具表](docs/08-tools.md) · [English](README.en.md) · [MIT](LICENSE)
 
 | 选择一篇看实测 | 论文 | 源码与实验 | 为什么修改 |
 |---|---|---|---|
@@ -10,6 +10,8 @@
 | **自然语言处理**　每类只有四条例句，模型有多可靠？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [400 组结果](study/showcase/metrics.csv) · [从文本重建](study/README.md) | [评测与修订](evaluation/report.md) |
 
 **[匿名重建通过](evaluation/vision/reproduction.md)**　视觉案例在新克隆中从四份原始输入重新编码和训练。主实验与补充对照共 520 万个预测位置逐一相同，85 页文字、书签与 120 dpi 渲染均一致。
+
+[![Windows 和 Linux 自动检查](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml) · [本地检查方法](CONTRIBUTING.md#本地检查)
 
 ## 少数类别识别不好，只是训练图像太少吗？
 
@@ -19,7 +21,7 @@
 
 另一个发现来自核对原始像素。CIFAR-100 官方测试集中，10 条与训练池重合，另有两对相同图像对应不同标签。剔除全部 14 条后，主要比较方向仍成立。[独立复核与限制](evaluation/vision/method-review.md)
 
-**有一次检查真的漏掉了错误。** 独立测试人员封存了 18 个错误和 5 个正常操作。初版发现 17 个，修复页眉和正文章标题的混淆后，同题回归发现 18 个。两次正常对照均通过。[查看逐项记录与七维审阅](evaluation/vision/README.md)
+**遮掉中文摘要的页眉，为什么还能通过检查？** 正文中还留着同名的章标题。独立 AI 测试者事先封存了 18 个故障和 5 个正常操作。首轮检出 17 个故障，漏掉了这处页眉。改为分别检查页眉与章标题的位置后，同一组故障检出 18 个。两轮各 5 个正常操作均通过。[逐项记录与七维审阅](evaluation/vision/README.md)
 
 ## 五分钟试跑
 
@@ -73,7 +75,7 @@ python -X utf8 tools/evaluate.py release
 python -X utf8 tools/workflow.py thesis local/paper
 ~~~
 
-打开 `local/paper/main.pdf`。这条命令从公开输入重新编码、分类、校准、出图，生成摘要与主结果段，结合[已写好的章节](study/manuscript/)完成审查和编译。复算固定案例无需模型 API 或 GPU。要换课题，请从[研究任务书](study/goal.md)开始。示范稿供学习和复核，未经人类学术评审，不用于学位申请。
+打开 `local/paper/main.pdf`。这条命令从公开输入重新编码、分类、校准、出图，生成摘要与主结果段，结合[已写好的章节](study/manuscript/)完成审查和编译。复算固定案例无需模型 API 或 GPU。要换课题，请按[项目接入指南](docs/project.md)配置新的实验与写作步骤。示范稿供学习和复核，未经人类学术评审，不用于学位申请。
 
 ## 用在自己的论文上
 
@@ -139,6 +141,6 @@ python tools/workflow.py init ../my-thesis
 
 ## 使用边界与贡献
 
-本项目公开研究方法、教学材料和独立的 NLP 复算案例。个人论文、私有数据、原始语料、模型权重、参考原文及学校模板均不随仓库发布。合成演练数值仅作讲解，实测结果的适用范围见[实验说明](study/README.md)。涉及学校格式、匿名、成果复用和 AI 使用时，按本人适用的正式要求处理。本仓库代码与文档统一采用 [MIT 许可](LICENSE)。外链项目、技能、软件和服务各有自己的许可或使用条款。
+本项目公开研究方法、教学材料和两项独立的人工智能研究示范。个人论文、私有数据、原始语料和图像数据集、模型权重、参考原文及学校模板均不随仓库发布。合成演练数值仅作讲解。实测结果的适用范围见[计算机视觉](vision/README.md)与[自然语言处理](study/README.md)实验说明。涉及学校格式、匿名、成果复用和 AI 使用时，按本人适用的正式要求处理。本仓库代码与文档统一采用 [MIT 许可](LICENSE)。外链项目、技能、软件和服务各有自己的许可或使用条款。
 
 欢迎通过 Issue 或 Pull Request 带来其他学科的工作方法、反例和可复算工具。请先看[贡献说明](CONTRIBUTING.md)，只提交有权公开的最小示例。

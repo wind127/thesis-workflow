@@ -27,6 +27,17 @@ Windows 与 Linux 各运行 79 项测试，各 78 项通过、1 项跳过。Wind
 
 ## 附件指纹
 
+将[校验清单](../../SHA256SUMS)与 [v1.0.0 的四个附件](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0)放在同一目录，保留原文件名。Linux 上执行 `sha256sum -c SHA256SUMS`，macOS 上执行 `shasum -a 256 -c SHA256SUMS`。在 Windows PowerShell 中可运行以下命令。GitHub 自动生成的仓库归档不在清单内。
+
+~~~powershell
+Get-Content -LiteralPath .\SHA256SUMS | ForEach-Object {
+    $expected, $file = $_ -split '  ', 2
+    $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $file -ErrorAction Stop).Hash
+    if ($actual -ne $expected) { throw "SHA-256 mismatch for $file" }
+    "OK  $file"
+}
+~~~
+
 | 文件 | SHA-256 |
 |---|---|
 | vision-thesis.pdf | `2ce9c6f88925504997b5131be2d9776521872b9522e31bd29c7f678ce1507b39` |

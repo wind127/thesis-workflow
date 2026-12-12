@@ -1,61 +1,37 @@
-name: Verify and publish Thesis Workflow 1.0
+name: Verify Thesis Workflow
 
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/vision-v1.yml']
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 env:
-  VERSION_COMMIT: 1268da89254dc8f782076506476edbec79de2180
+  PYTHONUTF8: '1'
 
 jobs:
   verify:
-    if: github.repository == 'wind127/thesis-workflow'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.VERSION_COMMIT }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install -r study/requirements.txt
-      - run: python -X utf8 -m unittest discover -s tests
+      - run: python -X utf8 tools/project.py examples/mini-study/project.json local/ci-demo
+      - run: python -X utf8 tools/project.py examples/mini-study/project.json local/ci-demo --resume
+      - run: python -X utf8 tools/workflow.py verify examples/report
+      - run: python -X utf8 -m unittest discover -s tests -v
       - run: python -X utf8 tools/evaluate.py release
       - run: python -X utf8 vision/check.py vision/showcase
       - run: python -X utf8 evaluation/vision/replay.py
-
-  publish:
-    needs: verify
-    # One fixed, reviewed tree; no release from a PR or a later push.
-    if: github.event.before == '1268da89254dc8f782076506476edbec79de2180'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            CHANGELOG.md
-            study/showcase/thesis.pdf
-            study/showcase/latex-source.zip
-            vision/showcase/main.pdf
-            vision/showcase/latex-source.zip
-          sparse-checkout-cone-mode: false
-      - name: Attach both manuscripts and editable archives
-        run: |
-          cp study/showcase/latex-source.zip nlp-source.zip
-          cp study/showcase/thesis.pdf nlp-thesis.pdf
-          cp vision/showcase/latex-source.zip vision-source.zip
-          cp vision/showcase/main.pdf vision-thesis.pdf
-          gh release create v1.0.0 nlp-source.zip nlp-thesis.pdf vision-source.zip vision-thesis.pdf \
-            --target "$VERSION_COMMIT" --title "Thesis Workflow 1.0 · 两篇 85 页可复现研究" --notes-file CHANGELOG.md
-        env:
-          GH_TOKEN: ${{ github.token }}
