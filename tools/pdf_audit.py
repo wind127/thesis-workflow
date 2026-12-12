@@ -132,31 +132,38 @@ def print_summary(report):
             print(f"PDF 第 {page['page']} 页　{issues}")
 
 
+class PrivateParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse 的默认错误会原样打印误放在字号等选项后的文件名。
+        self.print_usage(sys.stderr)
+        self.exit(2, "请检查文件路径引号、页码和字号参数。\n")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="pdf_audit.py", description=__doc__)
+    parser = PrivateParser(prog="pdf_audit.py", description=__doc__, allow_abbrev=False)
     parser.add_argument("pdf", help="本地 PDF 文件")
     parser.add_argument("--pages", help="文件页码，例如 1,3-5")
     parser.add_argument("--min-font", type=float, default=8.0, help="小字提示阈值，默认 8 pt")
     parser.add_argument("--json", action="store_true", help="向标准输出写出每个所查页的统计")
     args = parser.parse_args(argv)
     if not math.isfinite(args.min_font) or args.min_font <= 0:
-        parser.error("字号阈值必须为正的有限数")
+        parser.exit(2, "字号阈值必须为正的有限数。\n")
     if pdf is None:
-        parser.error("缺少可选依赖 PyMuPDF，请阅读 docs/pdf-audit.md")
+        parser.exit(2, "缺少可选依赖 PyMuPDF，请阅读 docs/pdf-audit.md。\n")
     # 不回显底层库可能带有文件名、路径或文档内容的诊断。
     pdf.TOOLS.mupdf_display_errors(False)
     pdf.TOOLS.mupdf_display_warnings(False)
     try:
         with pdf.open(args.pdf) as doc:
             if not doc.is_pdf or doc.needs_pass:
-                parser.error("需要未加密、可读取的 PDF")
+                parser.exit(2, "需要未加密、可读取的 PDF。\n")
             try:
                 numbers = page_numbers(args.pages, doc.page_count)
             except ValueError:
-                parser.error(f"页码必须在 1 到 {doc.page_count} 之间，格式如 1,3-5")
+                parser.exit(2, f"页码必须在 1 到 {doc.page_count} 之间，格式如 1,3-5。\n")
             report = audit(doc, numbers, args.min_font)
     except Exception:
-        parser.error("PDF 读取或解析失败，请检查文件与 PyMuPDF 环境")
+        parser.exit(2, "PDF 读取或解析失败，请检查文件与 PyMuPDF 环境。\n")
     if args.json:
         print(json.dumps(report, indent=2, allow_nan=False))
     else:

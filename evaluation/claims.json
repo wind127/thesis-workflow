@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "csv": "study/showcase/metrics.csv",
+  "key": ["dataset", "seed", "k", "method"],
+  "metrics": {
+    "clincP": {"where": {"dataset":"CLINC150","k":"4","method":"P"}, "op":"mean", "field":"accuracy", "n":10, "scale":100, "digits":2},
+    "clincR": {"where": {"dataset":"CLINC150","k":"4","method":"R"}, "op":"mean", "field":"accuracy", "n":10, "scale":100, "digits":2},
+    "bankP": {"where": {"dataset":"BANKING77","k":"4","method":"P"}, "op":"mean", "field":"accuracy", "n":10, "scale":100, "digits":2},
+    "bankR": {"where": {"dataset":"BANKING77","k":"4","method":"R"}, "op":"mean", "field":"accuracy", "n":10, "scale":100, "digits":2}
+  },
+  "contexts": [
+    {
+      "file": "README.md",
+      "template": "| 四例分类的十轮均值 | 单位原型 | 岭回归 | 换用岭回归后纠正 | 同时新增错误 |\n| --- | ---: | ---: | ---: | ---: |\n| CLINC150 | [[clincP]]% | [[clincR]]% | 872 次 | 2,336 次 |\n| BANKING77 | [[bankP]]% | [[bankR]]% |"
+    },
+    {
+      "file": "study/manuscript/discussion.tex",
+      "template": "每类四例时，单位原型在 CLINC150 和 BANKING77 上分别得到 [[clincP]]\\% 和 [[bankP]]\\% 的平均准确率，固定惩罚的岭回归对应结果为 [[clincR]]\\% 和 [[bankR]]\\%。"
+    }
+  ]
+}

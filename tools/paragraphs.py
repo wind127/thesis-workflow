@@ -53,12 +53,15 @@ def select(docs, args):
 
 
 def display(docs, args):
+    # 先定位文档，再按节或用途筛选。否则这些条件可能让跨文档重号只剩一条。
+    if args.key and not args.doc:
+        owners = sum(any(p["id"] == args.key for p in items) for items in docs.values())
+        if owners > 1:
+            raise ValueError("同一段号出现在多篇文档，请用 --doc 指定一篇")
     selected = list(select(docs, args))
     if not selected:
         raise ValueError("无匹配段落。检查文档代号、节号和用途")
     if args.key:
-        if len(selected) != 1:
-            raise ValueError("同一段号出现在多篇文档，请用 --doc 指定一篇")
         doc, index, _ = selected[0]
         selected = [(doc, i, docs[doc][i])
                     for i in range(max(0, index - args.context),
