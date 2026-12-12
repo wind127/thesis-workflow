@@ -31,3 +31,8 @@ class DocsTest(unittest.TestCase):
         self.assertIn(f"{len(guides)} 篇指南", text)
         self.assertIn(f"{len(forms)} 份工作表", text)
         self.assertIn(f"{prompts} 组协作提示词", text)
+
+    def test_review_numbers(self):
+        checks = (ROOT / "docs" / "writing-checklist.md").read_text("utf8")
+        ids = re.findall(r"^\| (\d\d) \|", checks, re.M)
+        self.assertEqual(ids, [f"{i:02d}" for i in range(1, 32)])

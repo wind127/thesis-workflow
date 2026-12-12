@@ -2,7 +2,7 @@
 
 从一个研究问题出发，跑实验、画图、写成段落，再拿着评审意见回到原始记录。这里整理了一篇实验型硕士论文从开题到多轮终审的工作方法，附 **7 篇指南、8 份工作表、22 组协作提示词**和一套可以在本机复算的例子。
 
-**[从你当前的进度开始](docs/00-workflow.md) · [看一次完整演练](examples/README.md) · [直接看实验报告](examples/report/report.md)**
+**[从你当前的进度开始](docs/00-workflow.md) · [看一次完整演练](examples/README.md) · [直接看实验报告](examples/report/report.md) · [逐条复核 31 项写作要点](docs/writing-checklist.md)**
 
 ## 多判对一件，论文里可以怎么写？
 
