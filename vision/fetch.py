@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
@@ -26,19 +27,21 @@ def fetch(url, target, expected):
     tmp = target.with_suffix(target.suffix+".download")
     if tmp.is_symlink():
         raise ValueError("unexpected download path")
+    restart = False
     for i in range(6):
-        pos = tmp.stat().st_size if tmp.exists() else 0
+        pos = tmp.stat().st_size if not restart and tmp.exists() else 0
         if pos and digest(tmp) == expected:
             tmp.replace(target)
             return
         req = Request(url,headers={"Range":f"bytes={pos}-"} if pos else {})
         try:
             with urlopen(req, timeout=180) as response:
-                if response.status == 206:
+                if response.status == 206 and pos:
                     if not response.headers.get("Content-Range","").startswith(f"bytes {pos}-"):
                         raise ValueError("range mismatch")
                 elif response.status == 200:
                     pos = 0
+                    restart = False
                 else:
                     raise OSError(response.status)
                 with tmp.open("ab" if pos else "wb") as f:
@@ -47,7 +50,13 @@ def fetch(url, target, expected):
             if digest(tmp) == expected:
                 tmp.replace(target)
                 return
-        except (HTTPException, OSError):
+        except (HTTPException, OSError) as exc:
+            if isinstance(exc, HTTPError):
+                if exc.fp is not None:
+                    exc.close()
+                if exc.code == 416 and pos:
+                    # Keep the stale partial until a full response is available.
+                    restart = True
             if i==5:
                 raise
         time.sleep(1+i)

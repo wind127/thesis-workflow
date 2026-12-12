@@ -1,19 +1,93 @@
 """Small, offline checks. The full independently sealed replay lives in evaluation/vision/."""
+from hashlib import sha256
 import importlib.util
+from io import BytesIO
 import json
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from vision import fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT/"evaluation/vision"
 DATA = ROOT/"vision/showcase"
 
 
+class Downloads(unittest.TestCase):
+    url = "https://example.invalid/asset"
+    payload = b"abcdefgh"
+    expected = sha256(payload).hexdigest()
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.target = Path(folder.name) / "asset.bin"
+        self.partial = self.target.with_suffix(".bin.download")
+        request = patch.object(fetch, "urlopen")
+        self.urlopen = request.start()
+        self.addCleanup(request.stop)
+        timer = patch.object(fetch, "time")
+        timer.start()
+        self.addCleanup(timer.stop)
+
+    @staticmethod
+    def response(data, status=200, headers=None):
+        stream = BytesIO(data)
+        stream.status = status
+        stream.headers = headers or {}
+        return stream
+
+    def ranges(self):
+        return [call.args[0].get_header("Range") for call in self.urlopen.call_args_list]
+
+    def test_restart_after_unsatisfiable_range(self):
+        self.partial.write_bytes(b"obsolete")
+
+        def serve(request, timeout):
+            self.assertEqual(self.partial.read_bytes(), b"obsolete")
+            if self.urlopen.call_count == 1:
+                raise HTTPError(self.url, 416, "Range Not Satisfiable", {}, None)
+            if self.urlopen.call_count == 2:
+                raise OSError("temporary disconnect")
+            return self.response(self.payload)
+
+        self.urlopen.side_effect = serve
+        fetch.fetch(self.url, self.target, self.expected)
+        self.assertEqual(self.ranges(), ["bytes=8-", None, None])
+        self.assertEqual(self.target.read_bytes(), self.payload)
+        self.assertFalse(self.partial.exists())
+
+    def test_repeated_416_is_bounded(self):
+        self.partial.write_bytes(b"obsolete")
+        self.urlopen.side_effect = HTTPError(self.url, 416, "Range Not Satisfiable", {}, None)
+        with self.assertRaises(HTTPError):
+            fetch.fetch(self.url, self.target, self.expected)
+        self.assertEqual(self.ranges(), ["bytes=8-"] + [None] * 5)
+        self.assertEqual(self.partial.read_bytes(), b"obsolete")
+        self.assertFalse(self.target.exists())
+
+    def test_existing_asset_mismatch_is_preserved(self):
+        self.target.write_bytes(b"other")
+        with self.assertRaisesRegex(ValueError, "Existing file"):
+            fetch.fetch(self.url, self.target, self.expected)
+        self.urlopen.assert_not_called()
+        self.assertEqual(self.target.read_bytes(), b"other")
+
+    def test_resume_valid_range(self):
+        self.partial.write_bytes(self.payload[:3])
+        self.urlopen.return_value = self.response(
+            self.payload[3:], 206, {"Content-Range": "bytes 3-7/8"})
+        fetch.fetch(self.url, self.target, self.expected)
+        self.assertEqual(self.ranges(), ["bytes=3-"])
+        self.assertEqual(self.target.read_bytes(), self.payload)
+
+
 class Protocol(unittest.TestCase):
     def test_two_passes(self):
-        from hashlib import sha256
         def digest(p):
             return sha256(p.read_bytes()).hexdigest()
         before, after = [json.loads((SUITE/(name+".json")).read_text("utf8"))
