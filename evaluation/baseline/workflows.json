@@ -1,0 +1,116 @@
+[
+  {
+    "id": "workspace_new",
+    "kind": "clean",
+    "passed": true,
+    "detail": "新建工作区，检查十一张表与私有目录忽略项"
+  },
+  {
+    "id": "workspace_existing",
+    "kind": "fault",
+    "passed": true,
+    "detail": "已有工作区拒绝覆盖，保留原计划"
+  },
+  {
+    "id": "demo_counts",
+    "kind": "clean",
+    "passed": true,
+    "detail": "逐项核对十二个零件的四组归属与复算结果"
+  },
+  {
+    "id": "demo_sign",
+    "kind": "fault",
+    "passed": true,
+    "detail": "识别报告中准确率净差的符号反转"
+  },
+  {
+    "id": "compare_rows",
+    "kind": "clean",
+    "passed": true,
+    "detail": "乱序配对，保留前导零和负差"
+  },
+  {
+    "id": "compare_duplicate",
+    "kind": "fault",
+    "passed": true,
+    "detail": "拒绝重复编号且不创建成品"
+  },
+  {
+    "id": "compare_members",
+    "kind": "fault",
+    "passed": true,
+    "detail": "总数相同但成员被替换时拒绝配对"
+  },
+  {
+    "id": "snapshot_same",
+    "kind": "clean",
+    "passed": true,
+    "detail": "独立核对中文文件名、字节数与摘要"
+  },
+  {
+    "id": "snapshot_change",
+    "kind": "fault",
+    "passed": true,
+    "detail": "识别文件长度不变的数值改动"
+  },
+  {
+    "id": "paragraph_stats",
+    "kind": "clean",
+    "passed": true,
+    "detail": "分组只计汉字，统计输出不含段落"
+  },
+  {
+    "id": "paragraph_context",
+    "kind": "clean",
+    "passed": true,
+    "detail": "邻段检索不跨文档"
+  },
+  {
+    "id": "paragraph_collision",
+    "kind": "fault",
+    "passed": false,
+    "detail": "跨文档同号即使用途不同也须指定文档（输出回显了合成文件名、内容或目录标识）"
+  },
+  {
+    "id": "slides_objects",
+    "kind": "clean",
+    "passed": true,
+    "detail": "识别可编辑文字对象与连接线"
+  },
+  {
+    "id": "slides_flattened",
+    "kind": "fault",
+    "passed": true,
+    "detail": "检测整张位图覆盖的幻灯片"
+  },
+  {
+    "id": "pdf_clean",
+    "kind": "clean",
+    "passed": true,
+    "detail": "正常两页无误报，书签标题不回显"
+  },
+  {
+    "id": "pdf_marker",
+    "kind": "fault",
+    "passed": true,
+    "detail": "准确定位含小字和占位符的页面"
+  },
+  {
+    "id": "pdf_arguments",
+    "kind": "fault",
+    "passed": false,
+    "detail": "误将文件名填入字号参数时不得回显（输出回显了合成文件名、内容或目录标识）"
+  },
+  {
+    "id": "annotation_added",
+    "kind": "clean",
+    "passed": true,
+    "detail": "只新增可见批注且页码符合约定"
+  },
+  {
+    "id": "annotation_edit",
+    "kind": "fault",
+    "passed": true,
+    "detail": "仅预期首页批注时仍能识别第二页正文改动"
+  }
+]

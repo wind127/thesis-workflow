@@ -1,0 +1,242 @@
+[
+  {
+    "id": "copy",
+    "component": "paper",
+    "kind": "clean",
+    "detail": "原稿与图表原样复制",
+    "passed": true,
+    "signals": []
+  },
+  {
+    "id": "spaces",
+    "component": "paper",
+    "kind": "clean",
+    "detail": "摘要添加无语义空白",
+    "passed": true,
+    "signals": []
+  },
+  {
+    "id": "note",
+    "component": "paper",
+    "kind": "clean",
+    "detail": "讨论章加入编辑注释",
+    "passed": true,
+    "signals": []
+  },
+  {
+    "id": "format",
+    "component": "numbers",
+    "kind": "clean",
+    "detail": "汇总 JSON 改缩进",
+    "passed": true,
+    "signals": []
+  },
+  {
+    "id": "prose",
+    "component": "paper",
+    "kind": "clean",
+    "detail": "修改非定量句的措辞",
+    "passed": true,
+    "signals": []
+  },
+  {
+    "id": "pdf_clean",
+    "component": "pdf",
+    "kind": "clean",
+    "detail": "保留已编译的原 PDF",
+    "passed": true,
+    "signals": []
+  },
+  {
+    "id": "split",
+    "component": "numbers",
+    "kind": "fault",
+    "detail": "一个支持位置换成测试记录",
+    "passed": true,
+    "signals": [
+      "reference"
+    ]
+  },
+  {
+    "id": "prediction",
+    "component": "numbers",
+    "kind": "fault",
+    "detail": "替换一项预测类别",
+    "passed": true,
+    "signals": [
+      "reference"
+    ]
+  },
+  {
+    "id": "duplicate",
+    "component": "numbers",
+    "kind": "fault",
+    "detail": "CSV 末行替换为首行，保持总行数",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "macro",
+    "component": "numbers",
+    "kind": "fault",
+    "detail": "单次宏平均 F1 抄高",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "mass",
+    "component": "numbers",
+    "kind": "fault",
+    "detail": "改变一箱置信度总和",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "calibration",
+    "component": "numbers",
+    "kind": "fault",
+    "detail": "修改一个非主设置的汇总 ECE",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "pair",
+    "component": "numbers",
+    "kind": "fault",
+    "detail": "更改一组四格表的单侧正确数",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "budget",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "中文摘要少计独立校准标签",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "english",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "英文摘要一处准确率误写",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "conclusion",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "总结中另一个数据集的均值抄错",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "signed",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "配对结果段丢失效应负号",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "mean",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "准确率表的非主预算均值抄错",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "dispersion",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "表中标准差错位",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "f1_table",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "F1 表的一项结果抄错",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "count",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "配对表一项新增错误数抄错",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "nll",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "校准表的一项损失错误",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "plot",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "学习曲线中一个点偏移，坐标文字不变",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "swapped",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "用另一张合法的矢量图替换可靠性图",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "citation",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "破坏一处文献引用键",
+    "passed": true,
+    "signals": [
+      "citation_keys"
+    ]
+  },
+  {
+    "id": "dangling",
+    "component": "paper",
+    "kind": "fault",
+    "detail": "使一处跨章引用失去目标",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "empty",
+    "component": "pdf",
+    "kind": "fault",
+    "detail": "向 PDF 追加空白页",
+    "passed": true,
+    "signals": [
+      "pdf_audit"
+    ]
+  },
+  {
+    "id": "omission",
+    "component": "pdf",
+    "kind": "fault",
+    "detail": "删除正文页，保留其余可读页面",
+    "passed": false,
+    "signals": []
+  },
+  {
+    "id": "pdf_value",
+    "component": "pdf",
+    "kind": "fault",
+    "detail": "涂去发布 PDF 中文摘要中的主结果",
+    "passed": false,
+    "signals": []
+  }
+]
