@@ -2,12 +2,14 @@
 
 **两篇 85 页中文论文，从原始数据到评审修订。** 先看一次研究问题怎样被检验，再把流程接到自己的题目上。每个示范都附可编辑的 LaTeX 源码、实验记录和复核命令。
 
-[快速开始](#五分钟试跑) · [安装可选 Skill](docs/skill.md) · [接入新课题](docs/project.md) · [分阶段工具表](docs/08-tools.md) · [English](README.en.md) · [MIT](LICENSE)
+[下载 v1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [快速开始](#五分钟试跑) · [安装可选 Skill](docs/skill.md) · [接入新课题](docs/project.md) · [分阶段工具表](docs/08-tools.md) · [English](README.en.md) · [MIT](LICENSE)
 
 | 选择一篇看实测 | 论文 | 源码与实验 | 为什么修改 |
 |---|---|---|---|
 | **计算机视觉**　少数类别识别不好，只是训练图像太少吗？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/vision/showcase/main.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/vision/showcase/latex-source.zip) · [480 组结果](vision/showcase/metrics.csv) · [从图片重建](vision/README.md) | [盲测与复审](evaluation/vision/README.md) |
 | **自然语言处理**　每类只有四条例句，模型有多可靠？ | [85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) | [源码 ZIP](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [400 组结果](study/showcase/metrics.csv) · [从文本重建](study/README.md) | [评测与修订](evaluation/report.md) |
+
+**[匿名重建通过](evaluation/vision/reproduction.md)**　视觉案例在新克隆中从四份原始输入重新编码和训练。主实验与补充对照共 520 万个预测位置逐一相同，85 页文字、书签与 120 dpi 渲染均一致。
 
 ## 少数类别识别不好，只是训练图像太少吗？
 

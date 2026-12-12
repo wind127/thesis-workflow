@@ -1,6 +1,6 @@
 # 第二轮评测　从文本分类换到计算机视觉
 
-[论文](../../vision/showcase/main.pdf) · [原预案](../../vision/plan.md) · [补充实验](../../vision/amendment.md) · [初评](peer-review.md) · [方法复核](method-review.md) · [复审](revision.md)
+[匿名复现与下载指纹](reproduction.md) · [论文](../../vision/showcase/main.pdf) · [原预案](../../vision/plan.md) · [补充实验](../../vision/amendment.md) · [初评](peer-review.md) · [方法复核](method-review.md) · [复审](revision.md)
 
 ## 测试的对象
 
