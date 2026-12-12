@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "name": "integrate",
+      "script": "examples/mini-study/integrate.py",
+      "inputs": ["examples/mini-study/design.json"],
+      "outputs": ["estimates.json"]
+    },
+    {
+      "name": "report",
+      "script": "examples/mini-study/report.py",
+      "inputs": ["examples/mini-study/design.json"],
+      "outputs": ["report.md"]
+    },
+    {
+      "name": "audit",
+      "script": "examples/mini-study/audit.py",
+      "inputs": ["examples/mini-study/design.json"],
+      "outputs": []
+    }
+  ]
+}

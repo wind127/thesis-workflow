@@ -1,0 +1,7 @@
+{
+  "panels": [12, 24, 48, 96],
+  "cycles": 24,
+  "base": 100,
+  "amplitude": 30,
+  "quadratic": 12
+}
