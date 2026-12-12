@@ -1,0 +1,19 @@
+{
+  "id": "digits-occlusion-v1",
+  "source": "sklearn.datasets.load_digits",
+  "fold_seed": 127,
+  "fold_count": 5,
+  "validation_offset": 1,
+  "side": [0, 2, 3],
+  "methods": ["NZ", "NV", "CZ", "CV"],
+  "primary_contrast": "NV minus NZ, side 3, equal image weights",
+  "paired_bootstrap": {"unit": "image", "seed": 127, "replicates": 2000},
+  "primary_coverage_target": 0.9,
+  "coverage_grid": [0.7, 0.8, 0.9, 0.95, 1.0],
+  "rejection_cost": 0.2,
+  "questions": [
+    "已知遮挡区域时，忽略其距离项能否提高全位置平均正确率？",
+    "平均收益是否掩盖特定位置、类别或原图上的反向变化？",
+    "在验证集定阈值能否维持覆盖率并降低指定代价？"
+  ]
+}
