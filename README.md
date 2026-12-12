@@ -2,9 +2,11 @@
 
 **从一个研究问题到 85 页中文论文，完整跑一次。** 在这次人工智能研究示范中，AI 助手完成了研究设计、实验、绘图、写作、独立复算、评审修订和正式编译。你可以直接读论文，也可以在普通电脑上重跑实验，核对每次预测怎样变成图表和结论。
 
-**[下载 85 页论文 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) · [一键复算指南](study/README.md) · [查看 400 组结果](study/showcase/metrics.csv) · [对照审稿前后](study/showcase/review.md) · [获取完整任务书](study/goal.md)**
+**[下载 85 页论文 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) · [下载可直接编译的 LaTeX 源码包](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [复算指南](study/README.md) · [查看 400 组结果](study/showcase/metrics.csv) · [对照审稿前后](study/showcase/review.md) · [获取完整任务书](study/goal.md)**
 
 [![《少样本文本分类中预训练语言模型的表示适配与置信度校准研究》封面、学习曲线与可靠性曲线](study/showcase/preview.png)](study/showcase/thesis.pdf)
+
+**[匿名克隆复测通过](study/README.md#匿名复现实测)**　从空缓存下载公开数据和模型，重新得到相同的 151.6 万次分类预测、400 组指标、85 页逐页文字和书签。
 
 ### 每种意图只有四条例句，怎样判断模型有没有进步？
 

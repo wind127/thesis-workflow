@@ -1,10 +1,12 @@
 # 少样本文本分类中预训练语言模型的表示适配与置信度校准研究
 
-**[下载 85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) · [浏览各章](manuscript/) · [400 组指标](showcase/metrics.csv) · [查看审稿前后](showcase/review.md) · [复算记录](showcase/run.json) · [从头研究的任务书](goal.md)**
+**[下载 85 页 PDF](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/thesis.pdf) · [下载 LaTeX 源码包](https://raw.githubusercontent.com/wind127/thesis-workflow/main/study/showcase/latex-source.zip) · [浏览各章](manuscript/) · [400 组指标](showcase/metrics.csv) · [查看审稿前后](showcase/review.md) · [复算记录](showcase/run.json) · [从头研究的任务书](goal.md)**
 
 一个用户说“支付被拒”，另一个说“转账被拒”。每种意图只标注四条例句，应该用几条句向量的平均方向代表该类，还是让模型联合学习所有类别的边界？知道哪种方法判得更准，能推断它的置信度也更可靠吗？
 
 [![示范论文第 1、50、63 页，分别展示封面、学习曲线和可靠性曲线](showcase/preview.png)](showcase/thesis.pdf)
+
+只想改稿或查看排版，可以下载 [LaTeX 源码包](showcase/latex-source.zip)。解压后在文件夹中用 XeLaTeX 编译 main.tex 三遍即可。包内已附实测数据生成的摘要、表格和矢量图，离线排印无需 Python 或模型。
 
 ## 怎样阅读这次实验
 
@@ -68,6 +70,36 @@ python -X utf8 ../../tools/study_preview.py main.pdf preview.png
 4. **检查平均值遗漏的信息。** [逐行比较工具](../tools/paired.py) 以“种子-记录号”配对 75,800 次预测，与矩阵计算交叉核对。两个测试集实际共 7,580 条记录。按类求和、权向量单位化、正则扫描与排除重复是看到主结果后的分析，未据此更改主参数。
 5. **审阅并修订。** [初稿和修订](showcase/review.md) 保留了程序怎样把只给均值的段落改成可复核的主比较。首次研究另有独立 AI 复算，发现有必要把“误判减少”分成纠正和转向别的错误类别。还限定了强正则化结论指预测类别，权重本身趋于零。43 条来源经书目信息核验，未将其表述为逐篇通读或人类同行评审。
 6. **排印并验收。** [运行记录](showcase/run.json) 给出各步用时、源码和输入摘要。展示版使用已下载的五个原文件，从零重算向量到 PDF 审核约 138 秒，不计下载、首次研究与写作时间。XeLaTeX 编译三遍，85 页共 12 幅图、29 张表、54 个书签。检查了全部 258 个内部链接的目标页范围、书签、空白和未解析引用。字号筛查提示 44 页含小于 8 pt 的片段，主要涉及公式上下标、近 8 pt 的字和对数轴指数。已查看页面缩略图及重点页，打印前请按目标纸张复核。
+
+## 匿名复现实测
+
+从 [fc00c57](https://github.com/wind127/thesis-workflow/commit/fc00c57e62464d1d9f1db1313766839cf2e22c6f) 匿名克隆，在同一台机器的全新 Python 3.12 环境中安装依赖，使用空缓存执行上面的复算命令。对照[展示版记录](showcase/run.json)与[空缓存运行记录](showcase/clean-run.json)，后者从准备方案到完成审查耗时 218.5 秒，含下载，不含环境安装。耗时随设备和网络变化。
+
+| 验收项 | 两次独立运行的对照结果 |
+| --- | --- |
+| 每个支持集与每条测试记录 | 成员、顺序、参考标签一致 |
+| 两组预测数组 | 900,000 和 616,000 次分类输出逐个一致 |
+| 分类与概率指标 | metrics.csv 及包含完整精度结果的 metrics.json 逐字节一致 |
+| 附加分析 | 逐条配对、语料统计、敏感性分析与校准汇总各文件逐字节一致 |
+| PDF | 均为 85 页，每页提取文字及书签一致。编译时间等元数据不同，文件摘要不同 |
+| 离线 LaTeX 包 | 独立解压，三次 XeLaTeX 编译，逐页文字和书签与展示版一致 |
+| 自动测试 | 48 项中通过 47 项。当前 Windows 环境无法创建符号链接，跳过 1 项 |
+
+两次记录中的 assets.json 文件换行不同，解析内容与五项输入摘要相同。以上属于同机重现，未验证所有硬件或 TeX 版本。复算后，在仓库根目录执行以下标准库检查即可对照指定的成员、预测摘要和公开指标。
+
+~~~python
+from pathlib import Path
+import json
+
+run = Path("local/paper")
+study = Path("study")
+reference = json.loads((study / "reference.json").read_text("utf8"))
+observed = json.loads((run / "evidence.json").read_text("utf8"))
+assert observed == reference
+for name in ("metrics.csv", "paired.json", "scores.json", "extension.json",
+             "profile.json", "calibration.json"):
+    print(name, (run / name).read_bytes() == (study / "showcase" / name).read_bytes())
+~~~
 
 ## 不运行模型也能核查
 

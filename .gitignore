@@ -27,6 +27,7 @@ __pycache__/
 *.tex
 !/study/manuscript/*.tex
 !/study/showcase/thesis.pdf
+!/study/showcase/latex-source.zip
 !/study/showcase/metrics.csv
 /local/
 /work/
