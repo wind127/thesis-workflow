@@ -1,0 +1,33 @@
+"""Check local documentation targets and reproducible examples without a network."""
+
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class DocsTest(unittest.TestCase):
+    def test_local_links(self):
+        pages = list(ROOT.glob("*.md"))
+        for name in ("docs", "templates", "prompts", "examples"):
+            pages.extend((ROOT / name).rglob("*.md"))
+        for page in pages:
+            content = page.read_text(encoding="utf-8")
+            for link in re.findall(r"\]\(([^)\s]+)\)", content):
+                if link.startswith(("http:", "https:", "#")):
+                    continue
+                with self.subTest(page=page.name, link=link):
+                    target = (page.parent / link.split("#")[0]).resolve()
+                    self.assertTrue(target.is_relative_to(ROOT))
+                    self.assertTrue(target.exists())
+
+    def test_readme_inventory(self):
+        text = (ROOT / "README.md").read_text("utf8")
+        guides = list((ROOT / "docs").glob("[0-9][0-9]-*.md"))
+        forms = list((ROOT / "templates").glob("*.md"))
+        prompts = sum(p.read_text("utf8").count("\n## ") for p in (ROOT / "prompts").glob("*.md"))
+        self.assertIn(f"{len(guides)} 篇指南", text)
+        self.assertIn(f"{len(forms)} 份工作表", text)
+        self.assertIn(f"{prompts} 组协作提示词", text)

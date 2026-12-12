@@ -1,2 +1,58 @@
-# thesis-workflow
-学位论文实战工作流 · 从选题、实验、绘图和写作到评审、修订与交付，含可运行的合成示例、模板和 AI 协作提示词。
+# 学位论文实战工作流
+
+从一个研究问题出发，跑实验、画图、写成段落，再拿着评审意见回到原始记录。这里整理了一篇实验型硕士论文从开题到多轮终审的工作方法，附 **7 篇指南、8 份工作表、22 组协作提示词**和一套可以在本机复算的例子。
+
+**[从你当前的进度开始](docs/00-workflow.md) · [看一次完整演练](examples/README.md) · [直接看实验报告](examples/report/report.md)**
+
+## 多判对一件，论文里可以怎么写？
+
+在 12 件合成零件上，规则甲判对 8 件，规则乙判对 9 件。单看准确率，乙高出 8.33 个百分点。对齐每个零件的编号后，还能看到另一件事。
+
+![合成案例。由甲改为乙，3 件从错转对，2 件从对转错。](examples/report/figure.svg)
+
+乙纠正了 3 个错误，也引入了 2 个新错误。怎样用一张表、一幅图和一段话讲清楚这件事？如果评审追问“能否证明第二个传感器有用”，该改文字还是补实验？[演练](examples/README.md)把原始读数、两份预测、配对复算、结果段和三条评语放在一起，读者可以逐件查证。
+
+## 运行示例
+
+使用 Python 3.10 或更高版本。核心工具只用标准库，无需 GPU、模型账号或真实研究资料。如果 Windows 终端中文显示异常，在 UTF-8 终端中将下文的 `python` 换成 `python -X utf8`。
+
+~~~shell
+git clone https://github.com/wind127/thesis-workflow.git
+cd thesis-workflow
+python tools/workflow.py demo local/demo
+python tools/workflow.py verify local/demo
+~~~
+
+打开 `local/demo/report.md`，核对图、表与[逐件记录](examples/report/paired.csv)。第二条 Python 命令会重新计分，重建图表与报告并核对 SHA-256 清单。重复演练时用新目录，已有目录不会被覆盖。
+
+## 把这套方法用到自己的论文
+
+想直接开始记录，可下载[工作表](templates/)或在仓库根目录执行以下命令，在仓库旁边创建独立目录。
+
+~~~shell
+python tools/workflow.py init ../my-thesis
+~~~
+
+先打开 `../my-thesis/plan.md`，写下一个问题、已有证据和一个可能推翻结论的结果。工具只创建本地目录并复制工作表。它不会初始化远端或上传材料。已有论文可按需挑选一行开始。
+
+| 目前的任务 | 操作指南 | 工作表 | 可复制指令 |
+| --- | --- | --- | --- |
+| 搭建项目，约定人和 AI 分别做什么 | [组织一次迭代](docs/00-workflow.md) | [协作约定](templates/collaboration.md) | [全部任务](prompts/) |
+| 讨论选题、开题变更、前期成果与目录 | [规划和检索](docs/01-planning.md) | [计划](templates/plan.md) · [引文](templates/literature.md) | [盘点与核引](prompts/planning.md) |
+| 补实验、短训选型、性能优化、全量运行、系统验证 | [实验设计与复算](docs/02-experiments.md) | [实验记录](templates/experiment.md) | [实验任务](prompts/experiments.md) |
+| 从预测出图，绘制架构、单例与界面，核印刷尺寸 | [图表制作](docs/03-figures.md) | [逐图记录](templates/figure.md) | [制图与核样](prompts/figures.md) |
+| 比较参考论文、分节规划、起草与最小修订 | [分节写作](docs/04-writing.md) | [小节工作表](templates/section.md) | [写作与复读](prompts/writing.md) |
+| 复算主张、审核全文、处理旧版意见与分歧 | [独立评审](docs/05-review.md) | [意见与复审](templates/review.md) | [评审与改稿](prompts/review.md) |
+| 从源稿编译，检查送审版，准备答辩和归档 | [正式交付](docs/06-delivery.md) | [交付清单](templates/delivery.md) | [答辩预演](prompts/review.md) |
+
+## 已经有实验结果或整篇稿件？
+
+- **有两份分类预测**可按 [CSV 示例](examples/README.md)运行 `compare`。它会拒绝重复、缺失和多出的 ID，再按同一批成员计算两种方法的准确率。其他指标按自己的实验定义另行实现。
+- **要确认返修针对哪版文件**可用 [snapshot.py](docs/snapshot.md)记录选定的源稿、图表、配置和 PDF，回稿后核对内容是否变化。
+- **要定位可疑页面**可用 [pdf_audit.py](docs/pdf-audit.md)检查文字层、图片覆盖、字号、占位词和内部跳转。此项另需 PyMuPDF，检测结果供人工复查。
+
+## 使用边界与贡献
+
+本项目公开方法和教学材料。原论文、真实数据、模型权重、参考原文及学校模板均不随仓库发布。示例数值不能作为研究结果。涉及学校格式、匿名、成果复用和 AI 使用时，按本人适用的正式要求处理。代码与文档统一采用 [MIT 许可](LICENSE)。
+
+欢迎通过 Issue 或 Pull Request 带来其他学科的工作方法、反例和可复算工具。请先看[贡献说明](CONTRIBUTING.md)，只提交有权公开的最小示例。

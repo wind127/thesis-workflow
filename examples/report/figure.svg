@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 274" width="760" height="274"
+     role="img" aria-labelledby="title desc">
+  <title id="title">合成教学示例 · 从方法甲到方法乙</title>
+  <desc id="desc">共 12 件，错转对 3 件，对转错 2 件。</desc>
+  <rect width="760" height="274" fill="#fafaf7"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" fill="#182d38">
+  <text x="42" y="51" font-size="25" font-weight="bold">从方法甲到方法乙，哪些判定变了？</text>
+  <text x="718" y="49" font-size="17" text-anchor="end" fill="#475969">合成教学示例</text>
+  <path d="M42 70H718 M151 84V209" stroke="#a6b4b5"/>
+  <text x="42" y="122">错转对</text>
+  <rect x="151" y="96" width="420.000" height="36" fill="#08766f"/>
+  <text x="587.000" y="122" font-weight="bold">3 件</text>
+  <text x="42" y="187">对转错</text>
+  <rect x="151" y="161" width="280.000" height="36" fill="#ae4c23"/>
+  <text x="447.000" y="187" font-weight="bold">2 件</text>
+  <text x="42" y="246" font-size="17" fill="#475969">共 12 件，仅显示判定正误发生变化的记录。两组计数使用相同尺度。</text>
+  </g>
+</svg>

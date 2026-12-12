@@ -1,0 +1,14 @@
+{
+  "demo": true,
+  "format": 1,
+  "sha256": {
+    "a.csv": "77ac5d3b0e4e24df700385ea9ebc6f85aa471dcd36939715cb4a4c155e6e1deb",
+    "b.csv": "271560212b0fcc7e635474fcaadf2006e69df4e36f312126e0f4bda4695e8de2",
+    "counts.json": "d93a940d04131e42d6983c33e39014dee8f365a8299e75c8fe28498d4df0c1ab",
+    "figure.svg": "4a89b0e70e73ddaab16d93cc9d075d478890f9de9bcc23bebe507b070164ce21",
+    "paired.csv": "69dc2abbd7f1424a4de36779717e389e16624a760932030041c272f53e31de0f",
+    "parts.csv": "88bf563173f4de076b58d031f4f1e4572345ddee1c72dc3a73629e167b18a50b",
+    "report.md": "64a6c5d639a85165adc7a468d44705fa5a7ee116e7b0fea3c064ff3158783ab7",
+    "truth.csv": "7493ab30f53176f515a2214efb1286ac0f457358da3d0fa5ff7bde18666905aa"
+  }
+}

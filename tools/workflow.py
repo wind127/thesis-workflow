@@ -1,0 +1,98 @@
+"""生成工作区、演示配对实验或复算已有结果。Python 3.10+，仅标准库。"""
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+from paired import build, demo_inputs
+
+ROOT = Path(__file__).resolve().parents[1]
+INPUTS = ("truth.csv", "a.csv", "b.csv")
+
+
+def save(directory, data):
+    directory.mkdir(parents=True, exist_ok=False)
+    # 完成标志最后写。运行中断则保留现场，用新目录重试。
+    for name, content in data.items():
+        target = directory / name
+        target.parent.mkdir(exist_ok=True)
+        with target.open("xb") as f:
+            f.write(content)
+
+
+def init(directory):
+    files = {p.name: p.read_bytes() for p in sorted((ROOT / "templates").glob("*.md"))}
+    if not files:
+        raise ValueError("找不到 templates 目录下的工作表")
+    files[".gitignore"] = b"private/\nruns/\nbuild/\n.env*\n*.key\n*.pem\n"
+    files["README.md"] = (
+        "# 我的研究记录\n\n从 [plan.md](plan.md) 开始。先写一个问题和一条可能推翻判断的证据。\n"
+        "按实验、图表和章节复制对应的记录表。首次使用前确认本目录和 Git 远端的可见范围。\n"
+        "原始资料放在 private/，逐项运行放在 runs/，预览放在 build/。这些目录默认忽略。\n"
+        "正式源稿放在 manuscript/，保留唯一入口。大改前后分别登记版本和证据位置。\n"
+    ).encode()
+    save(directory, files)
+    for name in ("private", "runs", "build", "manuscript"):
+        (directory / name).mkdir()
+
+
+def verify(directory):
+    def load(name):
+        path = directory / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"{name} 缺失或不是普通文件")
+        return path.read_bytes()
+
+    manifest = json.loads(load("manifest.json"))
+    if not isinstance(manifest, dict) or type(manifest.get("demo")) is not bool:
+        raise ValueError("无法识别清单")
+    # 只读固定名称，绝不把清单中的任意字符串当路径。
+    parts = load("parts.csv") if manifest["demo"] else None
+    expected = build({name: load(name) for name in INPUTS}, parts)
+    changed = [name for name, raw in expected.items() if load(name) != raw]
+    if changed:
+        raise ValueError("复算不一致，检查 " + ", ".join(changed))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, help_text in [
+        ("init", "复制工作表，创建本地工作区"),
+        ("demo", "运行仓库中的合成零件示例"),
+        ("compare", "比较两份单标签预测，会在新目录保存三份输入的副本"),
+        ("verify", "复算并逐字节核对报告与清单"),
+    ]:
+        sub = commands.add_parser(name, help=help_text)
+        if name == "compare":
+            for field in ("truth", "a", "b"):
+                sub.add_argument(field, type=Path)
+        sub.add_argument("directory", type=Path, help="核对目录" if name == "verify" else "新目录")
+    args = parser.parse_args()
+    directory = args.directory
+    try:
+        if args.command == "init":
+            init(directory)
+            print(f"工作表已复制到 {directory}")
+        elif args.command == "verify":
+            verify(directory)
+            print("逐条计数、图表、报告和 SHA-256 清单一致。")
+        else:
+            if args.command == "demo":
+                parts = (ROOT / "examples" / "parts.csv").read_bytes()
+                data = build(demo_inputs(parts), parts)
+            else:
+                paths = (args.truth, args.a, args.b)
+                data = build({k: p.read_bytes() for k, p in zip(INPUTS, paths)})
+            save(directory, data)
+            print(f"请打开 {directory / 'report.md'}，目录内含输入副本，请核对分享范围。")
+    except (ValueError, OSError, csv.Error) as exc:
+        print(f"未完成。{exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
