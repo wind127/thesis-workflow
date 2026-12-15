@@ -1,12 +1,35 @@
 # 学位论文实战工作流
 
-**结果分析怎么写，才不只是把表格念一遍？** 两个模型的宏平均 F1 只差 0.26 个百分点。 把五轮测试按图片逐条对齐，加权和重采样给出了 **8,814 对不同的预测**。翻到[视觉论文第 46–47 页](editions/vision/thesis.pdf)，看这两个结果怎样写进同一节。
+**宏平均 F1 只差 0.26 个百分点，两种方法却给出了 8,814 对不同的预测。结果分析该怎么写？**
 
-[看改稿前后](editions/README.md) · [五分钟试跑](#五分钟试跑) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md) · [English](README.en.md)
+如果你正在写学位论文，手上有一张实验表，却不知道这一节还能写什么，可以跟着两篇各 **85 页**的中文示范论文，从逐条预测追到图表、正文和审稿意见。
+
+[看改稿前后](editions/README.md) · [一键试跑](#五分钟试跑) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md) · [English](README.en.md)
 
 [![长尾图像分类论文封面、逐轮效果和等总量对照](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
-这里有两篇各 **85 页**的中文研究示范，附可编辑的 LaTeX、原始实验记录和复核命令。它们由 AI 辅助完成，供学习和复算，未经过学位评审。上面的例子来自 CIFAR-100 强长尾条件下的 ResNet-18。五轮共用同一批测试图像，[不同预测的次数](docs/long-form.md)不能当成独立图像数。
+**从第 46–47 页读起。** 研究者用 ResNet-18 在 CIFAR-100 强长尾条件下做了五轮测试，每轮都用同一批测试图像。把预测逐一对齐，1,953 次仅加权判对，2,041 次仅重采样判对，另有 4,820 次两者给出了不同的错误答案。[看这一节怎样写](editions/vision/thesis.pdf) · [看三段话如何安排证据](docs/long-form.md)
+
+## 五分钟试跑
+
+**一键部署 Prompt**　发给能在本机执行命令的 AI 助手。
+
+```text
+将 https://github.com/wind127/thesis-workflow 克隆到新目录，运行并恢复 mini-study，核对 8 次积分后给我报告路径。
+```
+
+**手动运行**　只需 Git 和 Python 3.10+。合成能耗算例自带解析解，无需模型、API 密钥或 LaTeX。
+
+```shell
+git clone https://github.com/wind127/thesis-workflow.git
+cd thesis-workflow
+python -X utf8 tools/project.py examples/mini-study/project.json local/first
+python -X utf8 tools/project.py examples/mini-study/project.json local/first --resume
+```
+
+打开 `local/first/report.md`，解析积分应为 **104.000 Wh**。第二次执行会核对输入和已有结果，跳过计算与写报告，只重跑最后的检查。终端应显示“已核对 8 次积分及对应的报告偏差”。
+
+## 两篇示范论文与可编辑源码
 
 | 选择一篇看实测 | 修订稿 | 修订源码与原实验 | 原版评审 |
 |---|---|---|---|
@@ -20,19 +43,6 @@
 - **已有研究脚本和稿件**　[接入自己的课题](docs/project.md)，按[分阶段工具表](docs/08-tools.md)挑选检查。
 
 修订稿沿用原实验。重建指南和 [v1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) 指纹对应原版。[核对原版附件](evaluation/vision/reproduction.md#附件指纹) · [查看 14 道换题测试与长文对读](evaluation/writing/README.md) · [MIT](LICENSE)
-
-## 五分钟试跑
-
-只需 Python 3.10+ 与 Git。无需模型、API 密钥或 LaTeX。先用含已知解析解的能耗计算示例体验从计算、成文到独立核对的过程。
-
-~~~shell
-git clone https://github.com/wind127/thesis-workflow.git
-cd thesis-workflow
-python -X utf8 tools/project.py examples/mini-study/project.json local/first
-python -X utf8 tools/project.py examples/mini-study/project.json local/first --resume
-~~~
-
-第二次执行会检查已完成工作的输入和结果，只重新执行末尾验证。准备换题时，先运行 `python -X utf8 tools/workflow.py init local/my-thesis` 创建研究工作表。参考[通用项目配置](docs/project.md)接入自己的实验、写作和审核脚本。
 
 两次研究的选题拆解、程序编写、文献阅读、写作和评审由 AI 助手在任务中完成。仓库命令会重新计算实验并编译已经写好的章节。**换题仍需为新问题设计实验和撰写正文。** 稿件供学习与复核，没有学位授予或人类评委背书。
 

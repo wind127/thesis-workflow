@@ -1,12 +1,35 @@
 # Thesis Workflow
 
-[简体中文](README.md) · [Try the example](#try-a-project-without-downloading-a-model) · [Start your own study](#start-your-own-study) · [Optional Codex skill](skills/thesis-workflow/SKILL.md) · [MIT](LICENSE)
+**A gap of 0.26 percentage points in macro F1 hid 8,814 disagreements. What belongs in the results section?**
 
-**A gap of just 0.26 percentage points in macro F1 hid 8,814 disagreements.** On long-tailed CIFAR-100, weighting and resampling produced similar average scores with ResNet-18. Matching predictions by test image and run told a different story. The same images appeared in five runs. See [PDF pages 46–47](editions/vision/thesis.pdf) and [the paired analysis](docs/long-form.md).
+For graduate students turning experiment logs into a thesis. Trace the numbers from individual predictions to a figure, a paragraph and a reviewer's question. Each of the two 85-page Chinese studies includes an English abstract, editable XeLaTeX sources and reproducible checks.
+
+[简体中文](README.md) · [Run the demo](#try-a-project-without-downloading-a-model) · [Start your own study](#start-your-own-study) · [Optional Codex skill](skills/thesis-workflow/SKILL.md) · [MIT](LICENSE)
 
 [![Revised image classification study with its cover, run-level comparisons and matched-budget controls.](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
-Follow a research question from the experiment plan through individual predictions, figures, review and a revised manuscript. Both demonstrations are 85-page Chinese research drafts with English abstracts, editable XeLaTeX sources and executable checks.
+**Start on [PDF pages 46–47](editions/vision/thesis.pdf).** On long-tailed CIFAR-100, weighting alone got 1,953 of those disagreements right and resampling alone got 2,041 right. Both missed the other 4,820. The [paired analysis](docs/long-form.md) follows ResNet-18 across five runs on the same test images.
+
+## Try a project without downloading a model
+
+**One-step setup prompt** for a coding agent with local terminal access
+
+```text
+In a new folder, run and resume mini-study from https://github.com/wind127/thesis-workflow and show the audit result and report path.
+```
+
+**Manual setup** requires only Python 3.10+ and Git. The synthetic example estimates energy from a power curve and checks the values against an analytic integral.
+
+```shell
+git clone https://github.com/wind127/thesis-workflow.git
+cd thesis-workflow
+python -X utf8 tools/project.py examples/mini-study/project.json local/first
+python -X utf8 tools/project.py examples/mini-study/project.json local/first --resume
+```
+
+Open `local/first/report.md` and look for **104.000 Wh**. With unchanged inputs and outputs, the second run skips the first two stages and checks all eight estimates again. Read each new project's configuration and Python stages before running them. The runner does not sandbox scripts.
+
+## Two worked studies
 
 The table links to the **revised editions**. The rebuild guides and v1.0.0 checksums cover the original experiments and papers. [Compare both editions](editions/README.md), [inspect paired AI readings](evaluation/writing/reading.md) or [plan a section](docs/long-form.md). The new editions reuse the public measurements. These are learning materials and have no degree approval.
 
@@ -16,19 +39,6 @@ The table links to the **revised editions**. The rebuild guides and v1.0.0 check
 | Few-shot intent classification | [PDF](editions/study/thesis.pdf) · [TeX](editions/study/latex-source.zip) | [Guide](study/README.md) | [400 runs](study/showcase/metrics.csv) · [Regression tests](evaluation/report.md) |
 
 [Release 1.0.0](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) · [Reproduction log](evaluation/vision/reproduction.md) · [SHA-256 checksums](SHA256SUMS) · [CI](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml)
-
-## Try a project without downloading a model
-
-Python 3.10+ and Git are sufficient for the example. It estimates energy from a synthetic power curve and checks the computed report against an analytic integral.
-
-~~~shell
-git clone https://github.com/wind127/thesis-workflow.git
-cd thesis-workflow
-python -X utf8 tools/project.py examples/mini-study/project.json local/first
-python -X utf8 tools/project.py examples/mini-study/project.json local/first --resume
-~~~
-
-Read each configuration and its Python stages before running them. The runner checks hashes for declared inputs and outputs on resume and executes the final audit again. It does not sandbox the scripts.
 
 ## Audit a published study offline
 
