@@ -4,25 +4,38 @@
 
 如果你正在写学位论文，手上有一张实验表，却不知道这一节还能写什么，可以跟着两篇各 **85 页**的中文示范论文，从逐条预测追到图表、正文和审稿意见。
 
-[看改稿前后](editions/README.md) · [一键试跑](#五分钟试跑) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md) · [English](README.en.md)
+[看改稿前后](editions/README.md) · [一键部署](#建立自己的课题工作区) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md) · [English](README.en.md)
 
 [![长尾图像分类论文封面、逐轮效果和等总量对照](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
 **从第 46–47 页读起。** 研究者用 ResNet-18 在 CIFAR-100 强长尾条件下做了五轮测试，每轮都用同一批测试图像。把预测逐一对齐，1,953 次仅加权判对，2,041 次仅重采样判对，另有 4,820 次两者给出了不同的错误答案。[看这一节怎样写](editions/vision/thesis.pdf) · [看三段话如何安排证据](docs/long-form.md)
 
-## 五分钟试跑
+## 建立自己的课题工作区
 
 **一键部署 Prompt**　发给能在本机执行命令的 AI 助手。
 
 ```text
-将 https://github.com/wind127/thesis-workflow 克隆到新目录，运行并恢复 mini-study，核对 8 次积分后给我报告路径。
+按 https://github.com/wind127/thesis-workflow 的 README 建好我的论文工作区并验证写作工具，缺配置再问我，给我开题入口。
 ```
 
-**手动运行**　只需 Git 和 Python 3.10+。合成能耗算例自带解析解，无需模型、API 密钥或 LaTeX。
+**部署与验收**　需要 Git 和 Python 3.10+。在本机私有目录中运行，无需模型、API 密钥或 LaTeX。工具和课题分开保存。保留已有文件和配置，目录重名时换用新目录。
 
 ```shell
 git clone https://github.com/wind127/thesis-workflow.git
 cd thesis-workflow
+python -X utf8 tools/workflow.py init ../my-thesis
+python -X utf8 tools/workflow.py brief
+```
+
+确认 `brief` 列出“章首”“结果分析”等任务，新工作区有 `plan.md`、`section.md`、`AGENTS.md` 和 `writing-checklist.md`。返回工具库和 `plan.md` 的绝对路径。部署时不查找、读取或上传个人稿件。
+
+打开 `my-thesis/plan.md`，写下研究问题、已有证据和一个可能推翻判断的结果。已有稿件可按[迁移说明](docs/04-writing.md#已有工作区怎样采用这些规则)选择要用的工作表。需要 Codex 技能时再按[安装说明](docs/skill.md)启用。
+
+## 五分钟试跑
+
+可选。在工具仓库根目录运行合成能耗算例，用解析解核对计算和报告。
+
+```shell
 python -X utf8 tools/project.py examples/mini-study/project.json local/first
 python -X utf8 tools/project.py examples/mini-study/project.json local/first --resume
 ```
@@ -142,13 +155,7 @@ python tools/workflow.py verify local/demo
 
 ## 按进度选择工作表和提示词
 
-想直接开始记录，可下载[工作表](templates/)或在仓库根目录执行以下命令，在仓库旁边创建独立目录。
-
-~~~shell
-python tools/workflow.py init ../my-thesis
-~~~
-
-先打开 `../my-thesis/plan.md`，写下一个问题、已有证据和一个可能推翻结论的结果。新目录还会带上可独立阅读的 `AGENTS.md` 与 `writing-checklist.md`。初始化不会覆盖已有目录，也不会上传文件。已有项目可按[迁移说明](docs/04-writing.md#已有工作区怎样采用这些规则)选用部分规则。已有论文可按需挑选一行开始。
+直接下载[工作表](templates/)，或使用[已建立的工作区](#建立自己的课题工作区)。根据当前任务选一行开始。
 
 | 目前的任务 | 操作指南 | 工作表 | 可复制指令 |
 | --- | --- | --- | --- |

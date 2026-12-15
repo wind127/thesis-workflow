@@ -4,25 +4,38 @@
 
 For graduate students turning experiment logs into a thesis. Trace the numbers from individual predictions to a figure, a paragraph and a reviewer's question. Each of the two 85-page Chinese studies includes an English abstract, editable XeLaTeX sources and reproducible checks.
 
-[简体中文](README.md) · [Run the demo](#try-a-project-without-downloading-a-model) · [Start your own study](#start-your-own-study) · [Optional Codex skill](skills/thesis-workflow/SKILL.md) · [MIT](LICENSE)
+[简体中文](README.md) · [Set up your workspace](#set-up-your-workspace) · [Start your own study](#start-your-own-study) · [Optional Codex skill](skills/thesis-workflow/SKILL.md) · [MIT](LICENSE)
 
 [![Revised image classification study with its cover, run-level comparisons and matched-budget controls.](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
 **Start on [PDF pages 46–47](editions/vision/thesis.pdf).** On long-tailed CIFAR-100, weighting alone got 1,953 of those disagreements right and resampling alone got 2,041 right. Both missed the other 4,820. The [paired analysis](docs/long-form.md) follows ResNet-18 across five runs on the same test images.
 
-## Try a project without downloading a model
+## Set up your workspace
 
 **One-step setup prompt** for a coding agent with local terminal access
 
 ```text
-In a new folder, run and resume mini-study from https://github.com/wind127/thesis-workflow and show the audit result and report path.
+Use https://github.com/wind127/thesis-workflow to set up and verify my thesis workspace, asking only for missing settings.
 ```
 
-**Manual setup** requires only Python 3.10+ and Git. The synthetic example estimates energy from a power curve and checks the values against an analytic integral.
+Use Git and Python 3.10+ in a private local directory. No model, API key or LaTeX installation is required. Choose fresh paths if the tool repository or workspace already exists. Keep earlier files and settings intact.
 
 ```shell
 git clone https://github.com/wind127/thesis-workflow.git
 cd thesis-workflow
+python -X utf8 tools/workflow.py init ../my-thesis
+python -X utf8 tools/workflow.py brief
+```
+
+Check that `brief` lists writing tasks and `my-thesis` contains `plan.md`, `section.md`, `AGENTS.md` and `writing-checklist.md`. Return the absolute paths of the tool repository and `plan.md`. Do not search for, read or upload manuscripts during setup.
+
+Open `my-thesis/plan.md` and write down a research question, the evidence you have and a result that would challenge your conclusion. The [Codex Skill](docs/skill.md) is optional.
+
+## Try a project without downloading a model
+
+Optionally run this synthetic example from the tool repository. It estimates energy from a power curve and checks the values against an analytic integral.
+
+```shell
 python -X utf8 tools/project.py examples/mini-study/project.json local/first
 python -X utf8 tools/project.py examples/mini-study/project.json local/first --resume
 ```
@@ -54,6 +67,6 @@ The visual study also exposed a limitation in the official split. Ten CIFAR-100 
 
 ## Start your own study
 
-Use `python -X utf8 tools/workflow.py init local/my-study` to get a new workspace. Follow the [project interface](docs/project.md) to supply the experiments, reporting code and checks appropriate to the research question. AI agents designed and wrote the studies during development. The commands regenerate results and typeset the supplied manuscripts. A new study requires its own research design, writing and critical review. Neither example has been evaluated for a degree.
+Follow the [project interface](docs/project.md) to supply the experiments, reporting code and checks appropriate to the research question. AI agents designed and wrote the studies during development. The commands regenerate results and typeset the supplied manuscripts. A new study requires its own research design, writing and critical review. Neither example has been evaluated for a degree.
 
 New workspaces include a [Chinese thesis writing standard](docs/writing-standard.md) and a [31-point review checklist](docs/writing-checklist.md). Run `python -X utf8 tools/workflow.py brief` to list section types. The command prints writing, revision or review instructions without reading your manuscript.
