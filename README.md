@@ -78,6 +78,16 @@ With four examples per intent, switching from unit prototypes to ridge regressio
 python -X utf8 tools/claims.py evaluation/claims.json --root .
 ```
 
+<details>
+<summary>Original Chinese table used by the claim checker</summary>
+
+| 四例分类的十轮均值 | 单位原型 | 岭回归 | 换用岭回归后纠正 | 同时新增错误 |
+| --- | ---: | ---: | ---: | ---: |
+| CLINC150 | 84.45% | 81.20% | 872 次 | 2,336 次 |
+| BANKING77 | 74.16% | 71.48% | 1,444 次 | 2,271 次 |
+
+</details>
+
 ## How to write up one extra correct item
 
 On 12 synthetic parts, Rule A scores 8/12 and Rule B scores 9/12 (+8.33 pp). Aligning predictions by part ID reveals that Rule B fixed 3 errors while breaking 2 previously correct items.
@@ -106,6 +116,13 @@ From proposal to defense, the repository ships **9 guides, 11 worksheets and 27 
 | Compilation, submission & defense | [Delivery](docs/06-delivery.md) | [Delivery checklist](templates/delivery.md) | [Defense prep](prompts/review.md) |
 | Cross-session handoff | [Handoff](docs/07-handoff.md) | [Task](templates/handoff.md) · [Figure](templates/figure-handoff.md) · [Decisions](templates/revision-decisions.md) | [Handoff](prompts/handoff.md) |
 | Tool & skill catalog by stage | [Tools by stage](docs/08-tools.md) | [Synthetic test](docs/tools-experiments.md) | [Skill usage](docs/tools-skills.md) |
+
+<details>
+<summary>Browse the original Chinese materials</summary>
+
+[9 篇指南](docs/00-workflow.md) · [11 份工作表](templates/) · [27 组协作提示词](prompts/)
+
+</details>
 
 ### Already have results or a draft?
 
