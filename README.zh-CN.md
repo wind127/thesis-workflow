@@ -1,8 +1,10 @@
 # 学位论文实战工作流
 
+[English](README.md) · **简体中文** · [看改稿前后](editions/README.md) · [一键部署](#建立自己的课题工作区) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md)
+
 **宏平均 F1 只差 0.26 个百分点，两种方法却给出了 8,814 对不同的预测。结果分析该怎么写？**
 
-[English](README.md) · [看改稿前后](editions/README.md) · [一键部署](#建立自己的课题工作区) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md)
+[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#使用边界与贡献) [![Python + XeLaTeX](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20XeLaTeX-3265bc?style=flat-square)](#建立自己的课题工作区) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) [![MIT](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Windows 和 Linux 自动检查](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml)
 
 如果你正在写学位论文，手上有一张实验表，却不知道这一节还能写什么，可以跟着两篇各 **85 页**的中文示范论文，从逐条预测追到图表、正文和审稿意见。
 
@@ -69,7 +71,7 @@ python -X utf8 tools/project.py examples/mini-study/project.json local/first --r
 
 **[原版匿名重建通过](evaluation/vision/reproduction.md)**　视觉案例在新克隆中从四份原始输入重新编码和训练。主实验与补充对照共 520 万个预测位置逐一相同，85 页文字、书签与 120 dpi 渲染均一致。
 
-[![Windows 和 Linux 自动检查](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml) · [本地检查方法](CONTRIBUTING.md#本地检查)
+[本地检查方法](CONTRIBUTING.md#本地检查)
 
 ## 少样本文本分类示范
 
