@@ -16,7 +16,7 @@ $experimental-design
 
 合格的回答应指出，12 件有 12 对预测，不能按 24 件算。3 件从错转对，2 件从对转错。乙还改变了判定规则与阈值。只比较这两列，无法把净增的一件归因于某个单独因素。详见[可复算的答案](../examples/README.md)。
 
-## 1　定目录，核文献
+## 1、定目录，核文献
 
 | 技能与出处 | 在论文里怎样用，为什么要用 | 可以接在技能名后的请求 |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ $experimental-design
 
 执行完要能拿到[计划与目录取舍](../templates/plan.md)和[逐句引文记录](../templates/literature.md)。确认期刊与 DOI 对应，仍不能证明这篇文献支持某项具体结论。
 
-## 2　设计实验，决定哪些值得再跑
+## 2、设计实验，决定哪些值得再跑
 
 有些技能直接从固定版本的仓库阅读，未作为独立命令安装。可把链接里的检查问题用于本地实验方案，按下表逐项记录。
 
@@ -40,7 +40,7 @@ $experimental-design
 
 最后一行是技能名。另一个同名的 [karpathy/autoresearch](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md) 是单独读过的研究项目，参考了固定预算和记录尝试的方式。实际代码、基线与计时方法见[实验工具](tools-experiments.md)。
 
-## 3　结果图、方法图和可编辑图册
+## 3、结果图、方法图和可编辑图册
 
 | 技能与出处 | 当时怎样用 | 请求示例 |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ $experimental-design
 
 不同版图册的制作路径有差别。见[从 CSV、TeX、SVG 到 PPTX](tools-figures.md)，其中有可以独立运行的绘图与编辑练习。
 
-## 4　写正文、审稿和返修
+## 4、写正文、审稿和返修
 
 | 技能与出处 | 当时怎样用 | 请求示例 |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ $experimental-design
 
 `research-writing-skill` 和 `academic-paper-review` 链接中的说明与本地所用文本一致。前者在[另一公开仓库](https://github.com/ai-tools-mtl/academic-skills/blob/main/research-writing-skill/SKILL.md)也有相同内容，无法凭此判断最初从哪一份安装。写作时另用本地写作逻辑 V2.0，公开版保留了[31 项写作核对要点](writing-checklist.md)。终审工具的[命令、示例和验收](tools-writing.md)可单独练习。
 
-## 5　文件处理和交付前的辅助技能
+## 5、文件处理和交付前的辅助技能
 
 这些步骤跨多个阶段。客户端配套技能采用当时环境提供的版本。找不到可核实的相同发行包时，下表给出功能文档、公开同类版本或本仓库中的等效操作。
 

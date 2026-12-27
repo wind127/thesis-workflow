@@ -2,7 +2,7 @@
 
 按你手里的材料选一段。这里记录了不同轮次的实际做法。示例换成了[合成零件](../examples/README.md)，可单独练习。实验图 F1 解释换规则后谁判对了，方法图 M1 解释零件怎样得到判定。作图时用到的 academic-plotting、nature-figure、paper-figure 等见[技能用法](tools-skills.md)。
 
-## 1　从预测生成实验图和三线表
+## 1、从预测生成实验图和三线表
 
 原项目先从逐条预测和训练历史提取一份数据快照，再用 [Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html) 画共享坐标的比较图，同时写出用 [booktabs](https://ctan.org/pkg/booktabs) 排版的 LaTeX 表。图例遮住标记时，只要改第二步。样本成员变了，就回到第一步重算。
 
@@ -37,7 +37,7 @@ plt.close(fig)
 
 应读出 3 件改善、2 件退步，表中甲乙各判对 8 件和 9 件。打印的表行放入 `\begin{tabular}{lrr}` 与 `\end{tabular}` 之间，导言区加载 `\usepackage{booktabs}`。图注说明只画改变对错的零件。仓库自带的 [SVG](../examples/report/figure.svg) 由标准库工具生成，和这个 PDF 例子可交叉检查。
 
-## 2　从规则画出方法图
+## 2、从规则画出方法图
 
 原稿中有一批机制图使用 [TikZ](https://ctan.org/pkg/pgf) 和共享样式排版，以便统一更新箭头、字体与线宽。单图使用 [standalone](https://ctan.org/pkg/standalone) 文档类，通过 [XeLaTeX](https://ctan.org/pkg/xetex) 生成单页 PDF。下面是 M1 的两条判定路径。将内容存为 `M1.tex`，在装有这些包的 TeX 环境执行 `xelatex -interaction=nonstopmode -halt-on-error M1.tex`。
 
@@ -68,7 +68,7 @@ plt.close(fig)
 
 还有一张独立审阅稿保留了 [draw.io](https://www.drawio.com/doc/faq/connectors) 和 SVG 两个入口。前者便于验证端口绑定，例如拖动评分框，观察三条输入是否跟随。后者便于逐个检查文字对象和路径。当时为这张 SVG 写了专用转换脚本，用 [fontTools](https://fonttools.readthedocs.io/en/latest/svgLib/path/index.html) 解析路径，再用 [ReportLab](https://docs.reportlab.com/reportlab/userguide/ch2_graphics/) 按实际图宽绘制矢量 PDF。例如将折线路径的移动、直线操作映射到 PDF 路径，单独绘制文字，再验证标签能否检索。遇到其他 SVG 特性要另查转换效果。
 
-## 3　找构图参考，再交可编辑 PPTX
+## 3、找构图参考，再交可编辑 PPTX
 
 原项目用[顶会主图库](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)及其中的 FigureForge 做过两件事。先按结构检索构图，观察相同对象怎样跨面板保持编号。再按自己的方法重画 SVG，转换为可分开修改的文本框和几何形状。参考图只用于分析布局。
 
@@ -122,7 +122,7 @@ deck.writeFile({ fileName: "rules.pptx" }).catch(err => {
 
 打开 `rules.pptx`，把第一行的 5 改为 6，另存副本后重开，检查第二行是否仍是 10。可从本仓库根目录运行 `python tools/pptx_audit.py rules.pptx`，将文件名换成实际路径，核对本例有一页、两个文字对象。对象数只能用于筛查。交付前还要检查当前软件的字体替换和导出效果。
 
-## 4　从成稿反查字体、图框与页码
+## 4、从成稿反查字体、图框与页码
 
 | 需要回答的问题 | 实际用过的工具和操作 | 复核示例 |
 | --- | --- | --- |

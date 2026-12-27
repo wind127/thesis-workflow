@@ -4,7 +4,7 @@
 
 下面按真正用到工具的环节展开。示例改用公开材料或假设文件名。标有“仓库练习”的命令使用本项目后来整理的教学工具，从 `thesis-workflow` 根目录运行。其余示例注明了需要自备的材料。
 
-## 1　确认目录，检查正文有没有跟着变
+## 1、确认目录，检查正文有没有跟着变
 
 几轮目录调整中，有讨论稿、旧目录和作者选定的 DOCX。先把每个旧标题对应到新标题，登记保留、拆分或移入的内容。定稿时用 [python-docx](https://python-docx.readthedocs.io/en/latest/) 按顺序取出确认稿里的标题，再用 [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/) 读取正式 PDF 的书签。两份列表一起看，才能发现标题相同但顺序调换、漏了一节或多出旧小节等问题。
 
@@ -23,7 +23,7 @@ print("\n".join(unified_diff(expected, actual, "outline", "bookmarks", lineterm=
 
 这一步只比标题文本和顺序。遇到章节编号格式差异，先核对两边的编号规则。再按父子层级点开书签，核对正文落点、绪论中的章节介绍和结构图。
 
-## 2　核对题录，再核对引文
+## 2、核对题录，再核对引文
 
 | 要解决的问题 | 当时的做法 | 可照做的例子 |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ $work | Select-Object title, DOI, volume, page
 
 题录能对上，仍要回到文章核对论述。比如原文只报告了实验室样本，就不能把它引作现场有效的证据。把两次核对分开填入[引文工作表](../templates/literature.md)，只读到摘要的地方保留这一限制。
 
-## 3　用参考论文规划一节，再回到底稿改原段
+## 3、用参考论文规划一节，再回到底稿改原段
 
 原工程有两套本地索引。用 PyMuPDF [提取页面文字和位置](https://pymupdf.readthedocs.io/en/latest/page.html)，回到原页校正跨页断段，记录段号、纸面页和文件页。一套索引放参考论文，先用 [ripgrep](https://github.com/BurntSushi/ripgrep) 按段落作用或规则编号搜速查表，再按段号读邻段。另一套放作者选定的底稿，用来找这次确实需要改的那几句。
 
@@ -55,7 +55,7 @@ python tools/paragraphs.py examples/paragraphs.csv --doc D1 --id P03 --context 1
 
 D1 分两段写判对总数和逐件变化，D2 合成一段并给出净差。若表格已经列了 8 件和 9 件，正文可把篇幅留给 3 件纠正、2 件新增错误。比较时按[同一段落任务](paragraphs.md)合计字数，别用单段中位数代替整节预算。
 
-## 4　在 BiWrite 看预览，从保存的主稿编译
+## 4、在 BiWrite 看预览，从保存的主稿编译
 
 | 环节 | 工具与实际操作 | 怎样确认 |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ pdftotext -f 1 -l 3 -layout build/formal/main.pdf -
 
 [Poppler](https://poppler.freedesktop.org/) 的 `pdftotext` 把前三个文件页输出到终端，便于查新旧题名。再打开这份 PDF 核对换行、段间距和图字。项目里能找到 BiWrite 的编译记录，仅凭编辑器内置某个 Skill，不能断定用它改过正文。
 
-## 5　冻结受审稿，逐项核对证据
+## 5、冻结受审稿，逐项核对证据
 
 终审使用 [thesis-review-logic 的定版代码](https://github.com/wind127/thesis-review-logic/tree/4787e10bbf45af54e2ad18d1d147b2db0ad46f0c)。它的 `thesis-review` Skill 组织审查分工，命令行工具登记文件摘要、生成待审项目并检查报告结构。前述写作逻辑只作为本地参考材料。审读和复算要另行完成。
 
@@ -102,7 +102,7 @@ python scripts/review.py report --project . --run review-runs/round1
 
 同期也把手工复核方法整理进 [thesis-review-kit](https://github.com/wind127/thesis-review-kit)。只拿到 PDF 时，可以照着[票据识别示例](https://github.com/wind127/thesis-review-kit/blob/main/examples/worked-review.md)试核一条摘要数字，登记原句、分母、表号、复算结果和修改后位置。这个配套项目便于练习五轮评审，终审用的程序是上面的 `thesis-review-logic`。
 
-## 6　把意见贴回原页，验收批注和修订稿
+## 6、把意见贴回原页，验收批注和修订稿
 
 原页批注由本地程序另做。在副本中给主问题、关联提示和待核项分配编号，同一问题可能出现在摘要、结果和总结三处。
 
