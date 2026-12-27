@@ -2,25 +2,23 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Set up your workspace](#set-up-your-workspace) · [Two worked studies](#two-worked-studies) · [Start your own study](#start-your-own-study) · [Optional Codex skill](docs/skill.md)
 
-**A gap of 0.26 percentage points in macro F1 hid 8,814 disagreements. What belongs in the results section?**
+**Two methods finished 0.26 percentage points apart on macro F1. They disagreed 8,814 times.**
 
-[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#scope-and-contributing) [![Python + XeLaTeX](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20XeLaTeX-3265bc?style=flat-square)](#set-up-your-workspace) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) [![MIT](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![CI](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml)
-
-For graduate students turning experiment logs into a thesis. Trace numbers from individual predictions to a figure, a paragraph and a reviewer's question. Each of the two 85-page Chinese studies includes an English abstract, editable XeLaTeX sources and reproducible checks.
+Writing a thesis from experiment logs? Follow one result from the individual predictions to the table, the paragraph and the reviewer’s question. Both 85-page Chinese studies include an English abstract, editable XeLaTeX sources and reproducible checks.
 
 [![Revised image classification study with its cover, run-level comparisons and matched-budget controls.](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
-**Start on [PDF pages 46–47](editions/vision/thesis.pdf).** On long-tailed CIFAR-100, weighting alone got 1,953 of those disagreements right and resampling alone got 2,041 right; both missed the other 4,820. The [paired analysis](docs/long-form.md) follows ResNet-18 across five runs on the same test images.
+**[Read pages 46–47](editions/vision/thesis.pdf).** Across five ResNet-18 runs on the same long-tailed CIFAR-100 test images, only weighting got 1,953 of those cases right, only resampling got 2,041 right and both were wrong in **4,820**. [See how to structure this analysis](docs/long-form.md).
 
 ## Set up your workspace
 
-**One-step setup prompt** for a coding agent with local terminal access:
+Paste this setup prompt into a coding assistant with local terminal access.
 
 ```text
-Use https://github.com/wind127/thesis-workflow to set up and verify my thesis workspace, asking only for missing settings.
+Create a private workspace with https://github.com/wind127/thesis-workflow, verify the writing tools and show me plan.md.
 ```
 
-Use Git and Python 3.10+ in a private local directory. No model, API key or LaTeX installation is required. Choose fresh paths if the tool repository or workspace already exists; keep earlier files intact.
+For manual setup, use Git and Python 3.10+ in a fresh private directory. Keep existing folders intact. You can start planning without LaTeX, a model or an API key.
 
 ```shell
 git clone https://github.com/wind127/thesis-workflow.git
@@ -29,7 +27,9 @@ python -X utf8 tools/workflow.py init ../my-thesis
 python -X utf8 tools/workflow.py brief
 ```
 
-Confirm that `brief` lists writing tasks and `my-thesis` contains `plan.md`, `section.md`, `AGENTS.md` and `writing-checklist.md`. Do not search for, read or upload manuscripts during setup. Open `my-thesis/plan.md` to record your research question, existing evidence and a falsifying result. The [Codex Skill](docs/skill.md) is optional.
+**Check the result.** The terminal should list writing tasks including `章首` (chapter opening) and `结果分析` (results analysis). Verify that `my-thesis` contains `plan.md`, `section.md`, `AGENTS.md` and `writing-checklist.md`. Report the tool and plan paths. Skip manuscript searches, reads and uploads during setup.
+
+Open `my-thesis/plan.md`. Write down one research question, the evidence you have and one result that could overturn your claim. The [Codex skill](docs/skill.md) is optional.
 
 ## Try a project without downloading a model
 
@@ -136,3 +136,7 @@ From proposal to defense, the repository ships **9 guides, 11 worksheets and 27 
 ## Scope and contributing
 
 This repository publishes research methods, teaching materials and two independent AI-assisted studies. Personal manuscripts, private datasets, raw corpora, model weights and university templates are excluded. Follow your own institution's rules on formatting, anonymity and AI disclosure. Code and documentation are under the [MIT license](LICENSE); linked projects keep their own licenses. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#scope-and-contributing) [![Python + XeLaTeX](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20XeLaTeX-3265bc?style=flat-square)](#set-up-your-workspace) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) [![MIT](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![CI](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml)

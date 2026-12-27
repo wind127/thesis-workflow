@@ -2,25 +2,23 @@
 
 [English](README.md) · **简体中文** · [看改稿前后](editions/README.md) · [一键部署](#建立自己的课题工作区) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md)
 
-**宏平均 F1 只差 0.26 个百分点，两种方法却给出了 8,814 对不同的预测。结果分析该怎么写？**
+**宏平均 F1 只差 0.26 个百分点，两种方法却有 8,814 次预测不一致。**
 
-[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#使用边界与贡献) [![Python + XeLaTeX](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20XeLaTeX-3265bc?style=flat-square)](#建立自己的课题工作区) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) [![MIT](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Windows 和 Linux 自动检查](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml)
-
-如果你正在写学位论文，手上有一张实验表，却不知道这一节还能写什么，可以跟着两篇各 **85 页**的中文示范论文，从逐条预测追到图表、正文和审稿意见。
+研究生写结果分析时，怎样把一张表写成有证据的段落？跟着两篇各 85 页的中文示范论文，从逐条预测追到图表、正文和审稿意见。两篇均附英文摘要、可编辑的 XeLaTeX 源码和复核步骤。
 
 [![长尾图像分类论文封面、逐轮效果和等总量对照](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
-**从第 46–47 页读起。** 研究者用 ResNet-18 在 CIFAR-100 强长尾条件下做了五轮测试，每轮都用同一批测试图像。把预测逐一对齐，1,953 次仅加权判对，2,041 次仅重采样判对，另有 4,820 次两者给出了不同的错误答案。[看这一节怎样写](editions/vision/thesis.pdf) · [看三段话如何安排证据](docs/long-form.md)
+**[翻到第 46–47 页](editions/vision/thesis.pdf)。** ResNet-18 在 CIFAR-100 强长尾条件下用同一批测试图像跑了五轮。把分歧逐条拆开，1,953 次仅加权判对，2,041 次仅重采样判对，另有 **4,820 次两者都错**。[看这三段怎样组织证据](docs/long-form.md)
 
 ## 建立自己的课题工作区
 
 **一键部署 Prompt**　发给能在本机执行命令的 AI 助手。
 
 ```text
-按 https://github.com/wind127/thesis-workflow 的 README.zh-CN.md 建好我的论文工作区并验证写作工具，缺配置再问我，给我开题入口。
+按 https://github.com/wind127/thesis-workflow 新建私有课题，验证写作工具并给我 plan.md 路径。
 ```
 
-**部署与验收**　需要 Git 和 Python 3.10+。在本机私有目录中运行，无需模型、API 密钥或 LaTeX。工具和课题分开保存。保留已有文件和配置，目录重名时换用新目录。
+手动部署只需 Git 和 Python 3.10+。在新建的本机私有目录中执行，保留已有配置和文件。开始规划课题无需 LaTeX、模型或密钥。
 
 ```shell
 git clone https://github.com/wind127/thesis-workflow.git
@@ -29,7 +27,7 @@ python -X utf8 tools/workflow.py init ../my-thesis
 python -X utf8 tools/workflow.py brief
 ```
 
-确认 `brief` 列出“章首”“结果分析”等任务，新工作区有 `plan.md`、`section.md`、`AGENTS.md` 和 `writing-checklist.md`。返回工具库和 `plan.md` 的绝对路径。部署时不查找、读取或上传个人稿件。
+**验证结果。** 终端应列出“章首”“结果分析”等任务，`my-thesis` 中应有 `plan.md`、`section.md`、`AGENTS.md` 和 `writing-checklist.md`。返回工具库和 `plan.md` 路径。部署时不查找、读取或上传个人稿件。
 
 打开 `my-thesis/plan.md`，写下研究问题、已有证据和一个可能推翻判断的结果。已有稿件可按[迁移说明](docs/04-writing.md#已有工作区怎样采用这些规则)选择要用的工作表。需要 Codex 技能时再按[安装说明](docs/skill.md)启用。
 
@@ -185,3 +183,7 @@ python tools/workflow.py verify local/demo
 本项目公开研究方法、教学材料和两项独立的人工智能研究示范。个人论文、私有数据、原始语料和图像数据集、模型权重、参考原文及学校模板均不随仓库发布。合成演练数值仅作讲解。实测结果的适用范围见[计算机视觉](vision/README.md)与[自然语言处理](study/README.md)实验说明。涉及学校格式、匿名、成果复用和 AI 使用时，按本人适用的正式要求处理。本仓库代码与文档统一采用 [MIT 许可](LICENSE)。外链项目、技能、软件和服务各有自己的许可或使用条款。
 
 欢迎通过 Issue 或 Pull Request 带来其他学科的工作方法、反例和可复算工具。请先看[贡献说明](CONTRIBUTING.md)，只提交有权公开的最小示例。
+
+---
+
+[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#使用边界与贡献) [![Python + XeLaTeX](https://img.shields.io/badge/stack-Python%203.10%2B%20%7C%20XeLaTeX-3265bc?style=flat-square)](#建立自己的课题工作区) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/thesis-workflow/releases/tag/v1.0.0) [![MIT](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Windows 和 Linux 自动检查](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml/badge.svg?branch=main)](https://github.com/wind127/thesis-workflow/actions/workflows/vision-v1.yml)
