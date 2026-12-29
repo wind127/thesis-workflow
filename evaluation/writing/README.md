@@ -68,8 +68,10 @@
 
 以下命令只用 Python 3.10 以上标准库。在仓库根目录运行。第一条实际调用 42 次任务指令，并在临时副本内注入故障。第二条检查文件摘要，重算两位评阅者的分数及补充统计。它不会重新请求 AI 评分。
 
+[当前回归记录](current.json)用于核对当前源码摘要和全部 61 项检查。[原评测的修订版记录](revised.json)保留送评时的源码摘要，由 `score.py` 对照 `observations.json` 核验。修复清单嵌套过深的报错后，两份记录仅有 `tools/workflow.py` 的摘要不同，42 组指令输出、5 个正常对照和 14 个故障试验的结果均相同。
+
 ~~~shell
-python -X utf8 evaluation/writing/probe.py --expect evaluation/writing/revised.json
+python -X utf8 evaluation/writing/probe.py --expect evaluation/writing/current.json
 python -X utf8 evaluation/writing/score.py
 python -X utf8 evaluation/writing/reading.py
 python -X utf8 evaluation/writing/reading.py --reader p
