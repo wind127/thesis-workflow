@@ -10,3 +10,15 @@
 解压各自的排版包后，在包含 main.tex 的目录运行三遍 XeLaTeX。完整研究的输入清单与脚本见源代码。重建命令使用已经撰写的章节。换题需另做研究设计、程序实现与写作。AI 评阅只供复核，没有学位评审效力。
 
 代码与原创文档按 MIT 发布。数据、模型与引用材料依各自条款使用。
+
+## Reproduce version 1.0.0
+
+Use the [source revision for this release](https://github.com/wind127/thesis-workflow/tree/1268da89254dc8f782076506476edbec79de2180). Choose the vision or NLP typesetting archive, compare its SHA-256 digest with [SHA256SUMS](SHA256SUMS) and extract it into a new folder. Install XeLaTeX with Chinese language support. Run these three passes from the directory containing `main.tex`.
+
+```sh
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+Open `main.pdf` and check the 85-page thesis. Inspect `main.log` for missing fonts or unresolved references. Typesetting uses the supplied chapters. For the experiment inputs and scripts, see the [vision study](https://github.com/wind127/thesis-workflow/tree/1268da89254dc8f782076506476edbec79de2180/vision) or [NLP study](https://github.com/wind127/thesis-workflow/tree/1268da89254dc8f782076506476edbec79de2180/study). AI reviews carry no institutional authority.

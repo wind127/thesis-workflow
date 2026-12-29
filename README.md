@@ -33,6 +33,14 @@ python -X utf8 tools/workflow.py brief
 
 In the plan, write down one research question, the evidence you have and one result that could overturn your claim. If you already have a draft, [choose the worksheets you need](docs/04-writing.md#已有工作区怎样采用这些规则). The [Codex skill](docs/skill.md) is optional.
 
+To check an existing results section, print its review checklist from the repository root.
+
+```bash
+python -X utf8 tools/workflow.py brief "结果分析" --mode "复核"
+```
+
+The first line should be `# 复核 · 结果分析`. The command prints instructions in Chinese without reading or editing your draft. Use the exact Chinese task name after `brief`. Omit it to list all 14 tasks. Choose `起草` (draft, the default), `改稿` (revise) or `复核` (review) for `--mode`.
+
 ## Try a project without downloading a model
 
 Optionally run this synthetic example from the tool repository. It estimates energy from a power curve and checks the values against an analytic integral.
