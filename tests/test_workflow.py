@@ -22,6 +22,10 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0 if ok else 1, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
+    def test_deeply_nested_manifest_is_a_clean_verification_error(self):
+        (self.path / "manifest.json").write_bytes(b"[" * 2000 + b"]" * 2000)
+        self.cli("verify", ".", ok=False)
+
     def test_demo(self):
         self.cli("demo", "演示")
         self.cli("verify", "演示")

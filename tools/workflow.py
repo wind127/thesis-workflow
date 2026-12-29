@@ -49,7 +49,10 @@ def verify(directory):
             raise ValueError(f"{name} 缺失或不是普通文件")
         return path.read_bytes()
 
-    manifest = json.loads(load("manifest.json"))
+    try:
+        manifest = json.loads(load("manifest.json"))
+    except RecursionError as exc:
+        raise ValueError("manifest.json 嵌套过深，请检查清单结构") from exc
     if not isinstance(manifest, dict) or type(manifest.get("demo")) is not bool:
         raise ValueError("无法识别清单")
     # 只读固定名称，绝不把清单中的任意字符串当路径。
