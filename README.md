@@ -63,6 +63,8 @@ The table links to the **revised editions**. The rebuild guides and [v1.0.0](htt
 
 ## Audit a published study offline
 
+For the image study, install the two packages once in a Python 3.12 virtual environment. The next two commands check the bundled results and replay the fault cases offline.
+
 ```shell
 python -m pip install numpy==1.26.4 PyMuPDF==1.25.5
 python -X utf8 vision/check.py vision/showcase
@@ -97,6 +99,24 @@ python -X utf8 tools/claims.py evaluation/claims.json --root .
 | BANKING77 | 74.16% | 71.48% | 1,444 次 | 2,271 次 |
 
 </details>
+
+### Check the release or rebuild the text study
+
+To check the archived results and both revised manuscripts offline, install the [study dependencies](study/requirements.txt). The checks use the published files and require neither a model nor LaTeX.
+
+```shell
+python -m pip install -r study/requirements.txt
+python -X utf8 tools/evaluate.py release
+python -X utf8 tools/edition.py check
+```
+
+For a full rebuild, follow the [model, data and XeLaTeX setup](study/README.md#从空目录复算). The first run downloads public inputs. Choose a fresh output folder.
+
+```shell
+python -X utf8 tools/workflow.py thesis local/paper
+```
+
+Open `local/paper/main.pdf`. This command reruns the published experiment and compiles the supplied chapters. For a different research question, [configure your own study](docs/project.md).
 
 ## How to write up one extra correct item
 

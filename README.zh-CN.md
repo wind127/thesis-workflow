@@ -79,7 +79,13 @@ python -X utf8 tools/project.py examples/mini-study/project.json local/first --r
 
 **[原版匿名重建通过](evaluation/vision/reproduction.md)**　视觉案例在新克隆中从四份原始输入重新编码和训练。主实验与补充对照共 520 万个预测位置逐一相同，85 页文字、书签与 120 dpi 渲染均一致。
 
-[本地检查方法](CONTRIBUTING.md#本地检查)
+在 Python 3.12 虚拟环境中安装下列两个包后，就能离线核对仓库内的图像分类结果，重放上文的故障与正常对照。另见[本地检查方法](CONTRIBUTING.md#本地检查)。
+
+~~~shell
+python -m pip install numpy==1.26.4 PyMuPDF==1.25.5
+python -X utf8 vision/check.py vision/showcase
+python -X utf8 evaluation/vision/replay.py
+~~~
 
 ## 少样本文本分类示范
 
@@ -95,9 +101,16 @@ python -X utf8 tools/project.py examples/mini-study/project.json local/first --r
 
 我们在副本里反转结果正负号、挪动矢量图上的点、删去正文页，再检查工具能否准确指出问题。同一批固定用例中，论文归档前的指定检查从检出 **4/23** 提升至 **23/23**，通用工具从 **8/10** 提升至 **10/10**。15 个正常对照均通过。该结果只反映这批回归样例。
 
-装好 [Python 依赖](study/requirements.txt) 后即可离线检查发布的 PDF、源码包、图表和首页数字，无需模型或 LaTeX。
+先用标准库对照 [400 组指标](study/showcase/metrics.csv)，核对首页和论文中的数字。
 
 ~~~shell
+python -X utf8 tools/claims.py evaluation/claims.json --root .
+~~~
+
+装好 [Python 依赖](study/requirements.txt) 后即可离线检查发布的 PDF、源码包、图表、首页数字与两篇修订稿，无需模型或 LaTeX。
+
+~~~shell
+python -m pip install -r study/requirements.txt
 python -X utf8 tools/evaluate.py release
 python -X utf8 tools/edition.py check
 ~~~
