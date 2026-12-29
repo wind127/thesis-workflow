@@ -1,6 +1,6 @@
 # 学位论文实战工作流
 
-[English](README.md) · **简体中文** · [看改稿前后](editions/README.md) · [一键部署](#建立自己的课题工作区) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md)
+[English](README.md) · **简体中文** · [快速开始](#快速开始) · [看改稿前后](editions/README.md) · [用在自己的论文上](#用在自己的论文上) · [安装可选 Skill](docs/skill.md)
 
 **宏平均 F1 只差 0.26 个百分点，两种方法却有 8,814 次预测不一致。**
 
@@ -8,17 +8,19 @@
 
 [![长尾图像分类论文封面、逐轮效果和等总量对照](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
-**[翻到第 46–47 页](editions/vision/thesis.pdf)。** ResNet-18 在 CIFAR-100 强长尾条件下用同一批测试图像跑了五轮。把分歧逐条拆开，1,953 次仅加权判对，2,041 次仅重采样判对，另有 **4,820 次两者都错**。[看这三段怎样组织证据](docs/long-form.md)
+**[翻到 PDF 第 46–47 页](editions/vision/thesis.pdf)（正文第 40–41 页）。** ResNet-18 在 CIFAR-100 强长尾条件下用同一批测试图像跑了五轮。把分歧逐条拆开，1,953 次仅加权判对，2,041 次仅重采样判对，另有 **4,820 次两者都错**。[看这三段怎样组织证据](docs/long-form.md)
 
-## 建立自己的课题工作区
+## 快速开始
 
 **一键部署 Prompt**　发给能在本机执行命令的 AI 助手。
 
 ```text
-按 https://github.com/wind127/thesis-workflow 新建私有课题，验证写作工具并给我 plan.md 路径。
+请按 https://github.com/wind127/thesis-workflow 的快速开始在本机新建私有课题工作区，核对全部 14 项写作任务，返回工具仓库和 plan.md 的路径，不查找、读取或上传个人稿件。
 ```
 
-手动部署只需 Git 和 Python 3.10+。在新建的本机私有目录中执行，保留已有配置和文件。开始规划课题无需 LaTeX、模型或密钥。
+### 建立自己的课题工作区
+
+手动操作只需 Git 和 Python 3.10+，请从本机的空白私有目录开始。规划课题无需 LaTeX、模型或密钥。
 
 ```shell
 git clone https://github.com/wind127/thesis-workflow.git
@@ -27,9 +29,9 @@ python -X utf8 tools/workflow.py init ../my-thesis
 python -X utf8 tools/workflow.py brief
 ```
 
-**验证结果。** 终端应列出“章首”“结果分析”等任务，`my-thesis` 中应有 `plan.md`、`section.md`、`AGENTS.md` 和 `writing-checklist.md`。返回工具库和 `plan.md` 路径。部署时不查找、读取或上传个人稿件。
+**验证结果。** 终端应列出“章首”“结果分析”等 14 项写作任务。在当前的 `thesis-workflow/` 目录中打开 **`../my-thesis/plan.md`**。新工作区与工具仓库同级，还包含 `section.md`、`AGENTS.md` 和 `writing-checklist.md`。如果 `../my-thesis` 已存在，请为新工作区另取目录名。
 
-打开 `my-thesis/plan.md`，写下研究问题、已有证据和一个可能推翻判断的结果。已有稿件可按[迁移说明](docs/04-writing.md#已有工作区怎样采用这些规则)选择要用的工作表。需要 Codex 技能时再按[安装说明](docs/skill.md)启用。
+在计划表中写下研究问题、已有证据和一个可能推翻判断的结果。已有稿件可按[迁移说明](docs/04-writing.md#已有工作区怎样采用这些规则)选择要用的工作表。需要 Codex 技能时再按[安装说明](docs/skill.md)启用。
 
 ## 五分钟试跑
 

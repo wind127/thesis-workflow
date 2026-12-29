@@ -1,6 +1,6 @@
 # Thesis Workflow
 
-**English** · [简体中文](README.zh-CN.md) · [Set up your workspace](#set-up-your-workspace) · [Two worked studies](#two-worked-studies) · [Start your own study](#start-your-own-study) · [Optional Codex skill](docs/skill.md)
+**English** · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Two worked studies](#two-worked-studies) · [Start your own study](#start-your-own-study) · [Optional Codex skill](docs/skill.md)
 
 **Two methods finished 0.26 percentage points apart on macro F1. They disagreed 8,814 times.**
 
@@ -8,17 +8,19 @@ Writing a thesis from experiment logs? Follow one result from the individual pre
 
 [![Revised image classification study with its cover, run-level comparisons and matched-budget controls.](editions/vision/preview.png)](editions/vision/thesis.pdf)
 
-**[Read pages 46–47](editions/vision/thesis.pdf).** Across five ResNet-18 runs on the same long-tailed CIFAR-100 test images, only weighting got 1,953 of those cases right, only resampling got 2,041 right and both were wrong in **4,820**. [See how to structure this analysis](docs/long-form.md).
+**[Read PDF pages 46–47](editions/vision/thesis.pdf) (printed pages 40–41).** Across five ResNet-18 runs on the same long-tailed CIFAR-100 test images, only weighting got 1,953 of those cases right, only resampling got 2,041 right and both were wrong in **4,820**. [See how to structure this analysis](docs/long-form.md).
 
-## Set up your workspace
+## Quick start
 
-Paste this setup prompt into a coding assistant with local terminal access.
+Paste this into a coding assistant with local terminal access.
 
 ```text
-Create a private workspace with https://github.com/wind127/thesis-workflow, verify the writing tools and show me plan.md.
+Follow the Quick start at https://github.com/wind127/thesis-workflow in a new private folder, verify all 14 writing tasks and report the repository and plan.md paths without searching for, reading or uploading personal manuscripts.
 ```
 
-For manual setup, use Git and Python 3.10+ in a fresh private directory. Keep existing folders intact. You can start planning without LaTeX, a model or an API key.
+### Set up your workspace
+
+To run it yourself, start in an empty private folder with Git and Python 3.10+. Planning needs no LaTeX, model or API key.
 
 ```shell
 git clone https://github.com/wind127/thesis-workflow.git
@@ -27,9 +29,9 @@ python -X utf8 tools/workflow.py init ../my-thesis
 python -X utf8 tools/workflow.py brief
 ```
 
-**Check the result.** The terminal should list writing tasks including `章首` (chapter opening) and `结果分析` (results analysis). Verify that `my-thesis` contains `plan.md`, `section.md`, `AGENTS.md` and `writing-checklist.md`. Report the tool and plan paths. Skip manuscript searches, reads and uploads during setup.
+**Check the result.** The terminal lists 14 tasks in Chinese, including `章首` (chapter opening) and `结果分析` (results analysis). From `thesis-workflow/`, open **`../my-thesis/plan.md`**. The new workspace sits beside the repository and also contains `section.md`, `AGENTS.md` and `writing-checklist.md`. If `../my-thesis` already exists, choose a new name for the workspace.
 
-Open `my-thesis/plan.md`. Write down one research question, the evidence you have and one result that could overturn your claim. The [Codex skill](docs/skill.md) is optional.
+In the plan, write down one research question, the evidence you have and one result that could overturn your claim. If you already have a draft, [choose the worksheets you need](docs/04-writing.md#已有工作区怎样采用这些规则). The [Codex skill](docs/skill.md) is optional.
 
 ## Try a project without downloading a model
 
