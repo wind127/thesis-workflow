@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 
@@ -96,6 +97,85 @@ class ProjectTests(unittest.TestCase):
         self.launch(ok=False)
         self.assertEqual(len(self.done()), 1)
         self.launch(resume=True, ok=False)
+
+    def test_later_stage_cannot_change_earlier_inputs(self):
+        (self.rep / "data").mkdir()
+        (self.rep / "data/a.txt").write_bytes(b"original")
+        first = self.stage("first", "(out/'result').write_bytes(b'ok')", ["result"],
+                           inputs=["data/*.txt"])
+        edit = self.stage("edit", "Path('data/b.txt').write_bytes(b'new')\n"
+                          "(out/'draft').write_bytes(b'draft')", ["draft"])
+        last = self.stage("last", "(out/'checked').touch()", [])
+        self.save(first, edit, last)
+        self.launch(ok=False)
+        self.assertEqual([x["name"] for x in self.done()], ["first"])
+        self.assertFalse((self.out / "checked").exists())
+        self.assertNotIn("运行", self.launch(resume=True, ok=False))
+
+    def test_later_stage_cannot_change_earlier_cache(self):
+        (self.rep / "cache").mkdir()
+        (self.rep / "cache/archive").write_bytes(b"original")
+        assets = {"archive": ["https://example.com/archive", hashlib.sha256(b"original").hexdigest()]}
+        (self.rep / "assets.json").write_text(json.dumps(assets), "utf8")
+        first = self.stage("first", "(out/'result').write_bytes(b'ok')", ["result"],
+                           cache={"dir": "cache", "manifest": "assets.json"})
+        audit = self.stage("audit", "Path('cache/archive').write_bytes(b'changed')", [])
+        self.save(first, audit)
+        self.launch(ok=False)
+        self.assertEqual([x["name"] for x in self.done()], ["first"])
+
+    def test_concurrent_resume_does_not_launch_a_second_writer(self):
+        stage = self.stage("work", """import time
+ready = out / 'ready'
+if ready.exists():
+    (out/'twice').touch()
+else:
+    ready.touch()
+    deadline = time.monotonic() + 30
+    while not (out/'go').exists():
+        if time.monotonic() > deadline:
+            sys.exit(2)
+        time.sleep(0.02)
+(out/'result').write_bytes(b'ok')
+""", ["result"])
+        self.save(stage)
+        process = subprocess.Popen(
+            [sys.executable, "-X", "utf8", self.rep / "tools/project.py", self.config, self.out],
+            cwd=self.rep.parent, encoding="utf8", stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            deadline = time.monotonic() + 15
+            while not (self.out / "ready").exists() and process.poll() is None and time.monotonic() < deadline:
+                time.sleep(0.02)
+            self.assertTrue((self.out / "ready").exists())
+            self.assertNotIn("运行", self.launch(resume=True, ok=False))
+            self.assertFalse((self.out / "twice").exists())
+            self.assertEqual(self.done(), [])
+        finally:
+            if self.out.is_dir():
+                (self.out / "go").touch()
+            stdout, stderr = process.communicate(timeout=40)
+        self.assertEqual(process.returncode, 0, stdout + stderr)
+        self.assertIn("跳过 work", self.launch(resume=True))
+
+    def test_resume_preserves_incompatible_directory(self):
+        self.save(self.stage("work", "pass", []))
+        self.out.mkdir()
+        record = self.out / ".project.json"
+        old = b'{"stamp": {"runner": "older"}, "done": []}'
+        record.write_bytes(old)
+        self.launch(resume=True, ok=False)
+        self.assertEqual(list(self.out.iterdir()), [record])
+        self.assertEqual(record.read_bytes(), old)
+
+    def test_reject_incompatible_output_paths_before_starting(self):
+        cases = ([".PROJECT.LOCK"], [".project.json/part"], ["tables", "Tables/one.csv"],
+                 ["images/one.svg", "images"], ["é.tex", "e\u0301.tex"])
+        for index, paths in enumerate(cases):
+            with self.subTest(paths=paths):
+                self.out = self.rep.parent / f"trial-{index}"
+                self.save(self.stage("work", "pass", paths))
+                self.launch(ok=False)
+                self.assertFalse(self.out.exists())
 
     def test_script_traversal_and_unknown_fields(self):
         for stage in ({"script": "../offsite.py"}, {"script": "nested/../cmd.py"},

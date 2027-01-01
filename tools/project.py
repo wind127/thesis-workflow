@@ -1,5 +1,8 @@
 """按显式指定的可信项目配置运行仓库内 Python 脚本，保留可核验的阶段记录。"""
 import argparse
+from contextlib import contextmanager
+from functools import cache
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,11 +12,13 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 
 from snapshot import fingerprint, relative_name, unique_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ".project.json"
+LOCK = ".project.lock"
 
 
 def require(ok, reason):
@@ -42,7 +47,7 @@ def checked(path, *, directory=False, missing=False):
 
 def read(path):
     checked(path)
-    return json.loads(path.read_text("utf-8"), object_pairs_hook=unique_keys)
+    return json.loads(path.read_text("utf-8-sig"), object_pairs_hook=unique_keys)
 
 
 def digest(path):
@@ -57,13 +62,35 @@ def save(path, state):
     os.replace(tmp.name, path)
 
 
+@contextmanager
+def exclusive_run(out):
+    # The record is atomically replaced, so its file handle cannot be the lock.
+    path = out / LOCK
+    checked(path, missing=True)
+    with path.open("a+b") as handle:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise ValueError("无法独占输出目录，请检查其他运行进程或文件系统锁支持") from exc
+        # Closing the handle also releases the lock after failure or interruption.
+        yield
+
+
 def config(path):
     require(path.is_relative_to(ROOT) and path.suffix == ".json", "请指定仓库内可信的 JSON 配置")
-    obj = read(path)
+    checked(path)
+    raw = path.read_bytes()
+    obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_keys)
     require(isinstance(obj, dict) and set(obj) == {"version", "stages"}
             and type(obj["version"]) is int and obj["version"] == 1
             and isinstance(obj["stages"], list) and obj["stages"], "项目格式错误")
-    names, owned = set(), {RECORD}
+    names, owned, folders = set(), {RECORD, LOCK}, set()
     for i, stage in enumerate(obj["stages"]):
         require(isinstance(stage, dict) and {"name", "script", "outputs"} <= set(stage)
                 <= {"name", "script", "inputs", "outputs", "cache"}, "阶段字段错误")
@@ -76,18 +103,21 @@ def config(path):
                 "输入和输出必须是列表")
         require(stage["outputs"] or i == len(obj["stages"]) - 1, "只有末尾核验阶段可不声明产物")
         for out in stage["outputs"]:
-            key = relative_name(out).casefold()
-            require(key not in owned, "多个阶段不能写同名产物")
+            key = unicodedata.normalize("NFC", relative_name(out)).casefold()
+            parents = {p.as_posix() for p in Path(key).parents}
+            require(key not in owned and key not in folders and owned.isdisjoint(parents),
+                    "产物重名或与目录、运行记录冲突")
+            folders.update(parents)
             owned.add(key)
         if "cache" in stage:
             cache = stage["cache"]
             require(isinstance(cache, dict) and set(cache) == {"dir", "manifest"}, "缓存格式错误")
             relative_name(cache["dir"])
             relative_name(cache["manifest"])
-    return obj["stages"]
+    return obj["stages"], hashlib.sha256(raw).hexdigest()
 
 
-def dependencies(stage):
+def dependencies(stage, file_hash):
     paths = [stage["script"]]
     if "cache" in stage:
         paths.append(stage["cache"]["manifest"])
@@ -102,10 +132,10 @@ def dependencies(stage):
             paths.extend(matches)
         else:
             paths.append(relative_name(item))
-    return {name: digest(ROOT / name) for name in paths}
+    return {name: file_hash(ROOT / name) for name in paths}
 
 
-def assets(stage, *, allow_missing=False):
+def assets(stage, file_hash, *, allow_missing=False):
     if "cache" not in stage:
         return {}
     cache = stage["cache"]
@@ -116,47 +146,74 @@ def assets(stage, *, allow_missing=False):
         require(isinstance(pair, list) and len(pair) == 2 and isinstance(pair[1], str)
                 and re.fullmatch("[0-9a-fA-F]{64}", pair[1]), "缓存清单需要 SHA-256")
         if checked(path, missing=allow_missing):
-            require(digest(path) == pair[1].lower(), "缓存文件与声明的 SHA-256 不符")
+            require(file_hash(path) == pair[1].lower(), "缓存文件与声明的 SHA-256 不符")
     return {key: pair[1].lower() for key, pair in manifest.items()}
 
 
-def outputs(stage, out):
-    return {name: digest(out / name) for name in stage["outputs"]}
+def outputs(stage, out, file_hash):
+    return {name: file_hash(out / name) for name in stage["outputs"]}
+
+
+def verify_saved(stage, saved, out, file_hash):
+    require(isinstance(saved, dict) and saved.get("name") == stage["name"]
+            and saved.get("inputs") == dependencies(stage, file_hash)
+            and saved.get("cache") == assets(stage, file_hash)
+            and saved.get("outputs") == outputs(stage, out, file_hash),
+            f"{stage['name']} 的依赖或结果已变化，请新建目录")
+
+
+def runtime_stamp(path):
+    return {"python": sys.version, "config": digest(path),
+            "runner": digest(Path(__file__).resolve()),
+            "snapshot": digest(ROOT / "tools/snapshot.py")}
+
+
+def checkpoint(record, stamp, stages):
+    state = read(record)
+    require(isinstance(state, dict) and state.get("stamp") == stamp and
+            isinstance(state.get("done"), list) and len(state["done"]) <= len(stages),
+            "运行记录、解释器、配置或入口有变化，请新建目录")
+    return state
 
 
 def launch(path, out, resume):
-    stages = config(path)
-    stamp = {"python": sys.version, "config": digest(path),
-             "runner": digest(Path(__file__).resolve()),
-             "snapshot": digest(ROOT / "tools/snapshot.py")}
-    record = out / RECORD
+    stages, config_hash = config(path)
     if resume:
-        state = read(record)
-        require(isinstance(state, dict) and state.get("stamp") == stamp and
-                isinstance(state.get("done"), list) and len(state["done"]) <= len(stages),
-                "运行记录、解释器、配置或入口有变化，请新建目录")
+        if not checked(out / LOCK, missing=True):
+            # Do not create a lock file in an unrelated or older run.
+            checkpoint(out / RECORD, runtime_stamp(path), stages)
     else:
         checked(out, directory=True, missing=True)
         out.mkdir(parents=True, exist_ok=False)
+    with exclusive_run(out):
+        stamp = runtime_stamp(path)
+        require(stamp["config"] == config_hash, "读取时配置发生变化")
+        run_stages(stages, path, out, resume, stamp)
+
+
+def run_stages(stages, path, out, resume, stamp):
+    record = out / RECORD
+    if resume:
+        # Always read the current checkpoint while holding the lock.
+        state = checkpoint(record, stamp, stages)
+    else:
         state = {"stamp": stamp, "done": []}
         save(record, state)
 
+    # Share reads of common inputs only within one verification pass.
+    file_hash = cache(digest)
     for i, stage in enumerate(stages):
         name = stage["name"]
-        before = dependencies(stage)
         if i < len(state["done"]):
-            prev = state["done"][i]
-            require(isinstance(prev, dict) and prev.get("name") == name
-                    and prev.get("inputs") == before and prev.get("cache") == assets(stage)
-                    and prev.get("outputs") == outputs(stage, out),
-                    f"{name} 的依赖或结果已变化，请新建目录")
+            verify_saved(stage, state["done"][i], out, file_hash)
             if stage["outputs"]:
                 print(f"已核验，跳过 {name}", flush=True)
                 continue
             state["done"].pop()
             save(record, state)
         else:
-            assets(stage, allow_missing=True)
+            assets(stage, file_hash, allow_missing=True)
+        before = dependencies(stage, file_hash)
         for item in stage["outputs"]:
             checked(out / item, missing=True)
         print(f"运行 {name}", flush=True)
@@ -164,12 +221,13 @@ def launch(path, out, resume):
         result = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / stage["script"]), str(out)],
                                 cwd=ROOT, shell=False)
         require(result.returncode == 0, f"{name} 退出码 {result.returncode}，保留运行现场")
-        require(before == dependencies(stage) and stamp["config"] == digest(path),
-                f"{name} 运行时输入或配置发生变化")
+        file_hash = cache(digest)
+        require(before == dependencies(stage, file_hash) and stamp == runtime_stamp(path),
+                f"{name} 运行时输入、入口或配置发生变化")
         for earlier, saved in zip(stages[:i], state["done"]):
-            require(outputs(earlier, out) == saved["outputs"], f"{name} 改动了已完成的产物")
-        state["done"][i:] = [{"name": name, "inputs": before, "cache": assets(stage),
-                              "outputs": outputs(stage, out),
+            verify_saved(earlier, saved, out, file_hash)
+        state["done"][i:] = [{"name": name, "inputs": before, "cache": assets(stage, file_hash),
+                              "outputs": outputs(stage, out, file_hash),
                               "seconds": round(time.monotonic() - start, 3)}]
         save(record, state)
     print("所有阶段通过")
